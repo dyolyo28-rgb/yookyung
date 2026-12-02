@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-const browser=await chromium.launch();
+const browser=await chromium.launch(process.env.PLAYWRIGHT_USE_SYSTEM_CHROME==='1'?{channel:'chrome'}:{});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:8765/#work-07-detail');
