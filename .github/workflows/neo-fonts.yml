@@ -1,0 +1,21 @@
+name: Verify exact typography fonts
+on:
+  push:
+    branches: [neo-typography-fidelity]
+permissions:
+  contents: read
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright sharp
+      - run: npx playwright install --with-deps chromium
+      - name: Verify original fonts, text geometry, and motion regression
+        run: |
+          python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
+          node scripts/qa-neo-fonts.mjs
+          node scripts/qa-neo.mjs
