@@ -6,6 +6,7 @@ on:
       - .github/workflows/neo-visual.yml
       - scripts/capture-neo.mjs
       - scripts/download-neo-refinements.mjs
+      - scripts/qa-neo.mjs
       - index.html
       - assets/neo-*.css
       - assets/neo-*.js
@@ -34,3 +35,4 @@ jobs:
         run: |
           python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
           node scripts/capture-neo.mjs
+          node scripts/qa-neo.mjs

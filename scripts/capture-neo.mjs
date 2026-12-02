@@ -5,6 +5,7 @@ const page=await browser.newPage({viewport:{width:1440,height:1000}});
 await page.goto('http://127.0.0.1:8765/#work-07-detail');
 await page.locator('.neo-body').waitFor();
 await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.neo-body img')].map(img=>{img.loading='eager';return img.decode();}));});
+await page.emulateMedia({reducedMotion:'reduce'});
 await page.evaluate(()=>{
  const panel=document.querySelector('#project-detail');panel.scrollTop=0;
  panel.style.height=panel.scrollHeight+'px';panel.style.maxHeight='none';panel.style.overflow='visible';
