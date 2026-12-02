@@ -1,0 +1,28 @@
+name: Import portfolio design assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - neo-assets.json
+      - .github/workflows/neo-assets.yml
+permissions:
+  contents: write
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download and validate original design assets
+        run: node scripts/download-neo-assets.mjs
+      - name: Save design assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/neo-*
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add original typography essay assets and variable font'
+            git push
+          fi
