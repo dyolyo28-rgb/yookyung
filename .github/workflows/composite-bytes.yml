@@ -8,6 +8,22 @@ permissions:
 jobs:
   read:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        image: [CHAIR, POSTER]
+        part: [0, 1, 2, 3]
     steps:
-      - uses: actions/checkout@v4
-      - run: node scripts/export-composite-bytes.mjs
+      - name: Read approved image segment
+        env:
+          IMAGE: ${{ matrix.image }}
+          PART: ${{ matrix.part }}
+        run: |
+          node --input-type=module - <<'NODE'
+          const sources={"CHAIR":"https://www.figma.com/api/mcp/asset/738aaabd-bd1e-43a2-b4ce-7117c14b051f.png","POSTER":"https://www.figma.com/api/mcp/asset/656aed73-268a-40df-9c8a-688404b736db.png"};
+          const name=process.env.IMAGE,part=Number(process.env.PART);
+          const r=await fetch(sources[name]);if(!r.ok)throw Error('Asset '+r.status);
+          const encoded=Buffer.from(await r.arrayBuffer()).toString('base64'),length=Math.ceil(encoded.length/4);
+          console.log('ASSET_'+name+'_'+part+'_START');
+          console.log(encoded.slice(part*length,(part+1)*length));
+          console.log('ASSET_'+name+'_'+part+'_END');
+          NODE
