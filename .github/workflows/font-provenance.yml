@@ -1,0 +1,21 @@
+name: Verify public font provenance
+on:
+  push:
+    branches: [neo-font-provenance]
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify official public font package
+        run: |
+          curl --fail --location --max-time 60 'https://campaign.naver.com/nanumsquare_neo/download/NaverNanumSquareNeo.zip' -o /tmp/nanum.zip
+          python3 - <<'PY'
+          import zipfile,hashlib,json
+          with zipfile.ZipFile('/tmp/nanum.zip') as archive:
+            for item in archive.infolist():
+              if item.filename.lower().endswith('.otf') and '__MACOSX' not in item.filename:
+                data=archive.read(item.filename)
+                print('PUBLIC_FONT_PROVENANCE '+json.dumps({'name':item.filename,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}))
+          PY
