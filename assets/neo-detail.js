@@ -11,6 +11,9 @@
   const stage=article.querySelector('.neo-stage');
   const fit=()=>{article.style.setProperty('--neo-scale',String(article.clientWidth/1920));};
   fit();resize?.disconnect();resize=new ResizeObserver(fit);resize.observe(article);
+  article.dispatchEvent(new Event('neo-reset'));
+  const glyphs=q(article,'835:2781');
+  if('IntersectionObserver' in window){visibility?.disconnect();visibility=new IntersectionObserver(entries=>{for(const entry of entries)article.classList.toggle('neo-paused',!entry.isIntersecting);},{root:panel});visibility.observe(glyphs);}
   if(initialised.has(article))return;
   initialised.add(article);
   function interactive(element,label,onChange){
@@ -24,8 +27,8 @@
    element.addEventListener('blur',()=>{hover=false;pinned=false;paint();});
    element.addEventListener('click',()=>{pinned=!pinned;paint();});
    element.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pinned=!pinned;paint();}if(e.key==='Escape'){pinned=false;hover=false;paint();e.stopPropagation();}});
+   article.addEventListener('neo-reset',()=>{pinned=false;hover=false;paint();});
   }
-  const glyphs=q(article,'835:2781');
   glyphs.setAttribute('aria-label','한글 자음과 모음. 얇은 굵기에서 두꺼운 굵기로 반복해서 변화합니다.');
   const slots=[['862:2282',0,'ㅇ의 속공간'],['862:2283',1,'ㅁ의 속공간'],['862:2284',2,'ㅂ의 속공간'],['862:2291',3,'ㅊ의 필기감'],['862:2289',4,'위의 필기감']];
   for(const [id,index,label] of slots){
@@ -47,7 +50,6 @@
   q(article,'874:3039').textContent='나눔스퀘어 네오의 글자 형태와 여백, 크기를 탐구한 타이포그래피 에세이. 자간과 행간의 미세한 차이가 가독성과 시각적 인상에 미치는 영향을 비교하고, 서체의 구조적 특징을 그래픽과 인터랙션으로 표현했다.';
   const heroMenu=q(article,'834:2347');
   if(heroMenu){heroMenu.setAttribute('aria-hidden','true');heroMenu.style.pointerEvents='none';}
-  if('IntersectionObserver' in window){visibility=new IntersectionObserver(entries=>{for(const entry of entries)article.classList.toggle('neo-paused',!entry.isIntersecting);},{root:panel});visibility.observe(glyphs);}
  }
  addEventListener('hashchange',setup);
  addEventListener('resize',()=>{if(active)active.style.setProperty('--neo-scale',String(active.clientWidth/1920));});

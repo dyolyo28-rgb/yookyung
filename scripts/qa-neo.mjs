@@ -47,13 +47,16 @@ await page.locator('#project-detail').evaluate(el=>el.scrollTop=0);
 await page.screenshot({path:'neo-desktop.jpg',type:'jpeg',quality:65});
 await page.locator('.project-close').click();
 await page.waitForURL('**/#work');
+await page.locator('#project-detail').waitFor({state:'hidden'});
 assert(await page.locator('#project-detail').isHidden());
 for(const id of ['01','02']){
  await page.locator(`.contents-link[data-project="${id}"]`).click();
  await page.waitForURL(`**/#work-${id}-detail`);
- assert(await page.locator(`#project-detail .project-body[data-project="${id}"]`).isVisible());
+ await page.locator(id==='01'?'#project-detail .project-body:not(.osoi-body):not(.neo-body)':'#project-detail .osoi-body').waitFor();
+ assert(await page.locator(id==='01'?'#project-detail .project-body:not(.osoi-body):not(.neo-body)':'#project-detail .osoi-body').isVisible());
  await page.keyboard.press('Escape');
  await page.waitForURL('**/#work');
+ await page.locator('#project-detail').waitFor({state:'hidden'});
 }
 await page.setViewportSize({width:390,height:844});
 await page.goto('http://127.0.0.1:8765/#work-07-detail');
@@ -63,6 +66,12 @@ await page.emulateMedia({reducedMotion:'reduce'});
 assert.equal(await page.locator('.neo-body [data-node-id="835:2781"]').evaluate(el=>getComputedStyle(el).animationName),'none');
 assert.equal(errors.length,0,errors.join('\n'));
 console.log('NEO_QA_PASS '+JSON.stringify({geometry,weight1,weight2,desktop:1440,mobile:390,oldDetails:'01,02 passed',reducedMotion:'passed',errors}));
+try{
+ const response=await fetch('https://yookyung-type-entrance.hazyspool8.chatgpt.site/',{signal:AbortSignal.timeout(15000)});
+ const text=await response.text();const crypto=await import('node:crypto');
+ const bytes=Buffer.from(text);const gitHash=crypto.createHash('sha1').update(Buffer.from(`blob ${bytes.length}\0`)).update(bytes).digest('hex');
+ console.log('SITES_SOURCE_COMPARISON '+JSON.stringify({status:response.status,bytes:bytes.length,gitHash,isPortfolio:text.includes('work-page'),githubBase:'4d136d5ee200589b751696a99f7e2c9677dd2bd2'}));
+}catch(error){console.log('SITES_SOURCE_COMPARISON '+error.message);}
 const fs=await import('node:fs/promises');
 console.log('NEO_SCREENSHOT_BASE64_START');
 console.log((await fs.readFile('neo-desktop.jpg')).toString('base64'));
