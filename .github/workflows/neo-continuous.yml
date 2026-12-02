@@ -1,0 +1,26 @@
+name: Verify continuous demos and Regular typography
+on:
+  push:
+    branches: [neo-continuous-demos]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - name: Select browser
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo PLAYWRIGHT_USE_SYSTEM_CHROME=1 >> "$GITHUB_ENV"
+          else
+            npx playwright install chromium
+          fi
+      - name: Verify hover states, spacing, and regression
+        run: |
+          python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
+          node scripts/qa-neo.mjs

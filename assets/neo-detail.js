@@ -11,12 +11,13 @@
    if(entry.target===glyphs){glyphs.classList.toggle('neo-motion-paused',!entry.isIntersecting||document.hidden);continue;}
    const demo=demos.find(d=>d.element===entry.target);if(demo){demo.visible=entry.isIntersecting;demo.schedule();}
   }},{root:panel,threshold:.12});
-  function demo(element,label,{states=2,initial=0,duration=2400,automatic=true,hoverOnly=false,onChange=()=>{}}={}){
+  function demo(element,label,{states=2,initial=0,duration=2400,automatic=true,hoverOnly=false,autoplayOnly=false,onChange=()=>{}}={}){
    if(!element)return;
    const state={element,visible:false,timer:0,index:initial,manual:false};demos.push(state);
-   element.classList.add('neo-interactive');element.tabIndex=0;element.setAttribute('role','button');element.setAttribute('aria-label',label);
-   function paint(value){state.index=value;element.dataset.neoState=String(value);element.classList.toggle('neo-active',value>0);element.classList.toggle('neo-guides',value===2);element.setAttribute('aria-pressed',String(value>0));onChange(value);}
+   element.classList.add(autoplayOnly?'neo-autoplay':'neo-interactive');if(!autoplayOnly)element.tabIndex=0;element.setAttribute('role',autoplayOnly?'img':'button');element.setAttribute('aria-label',label);
+   function paint(value){state.index=value;element.dataset.neoState=String(value);element.classList.toggle('neo-active',value>0);element.classList.toggle('neo-guides',value===2);if(!autoplayOnly)element.setAttribute('aria-pressed',String(value>0));onChange(value);}
    state.schedule=()=>{clearTimeout(state.timer);if(!automatic||!running||!state.visible||state.manual||reduce.matches||document.hidden)return;state.timer=setTimeout(()=>{paint((state.index+1)%states);state.schedule();},duration);};
+   if(!autoplayOnly){
    element.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;state.manual=true;clearTimeout(state.timer);paint(hoverOnly?1:(state.index+1)%states);});
    element.addEventListener('pointerleave',()=>{state.manual=false;if(hoverOnly)paint(initial);state.schedule();});
    element.addEventListener('focus',()=>{state.manual=true;clearTimeout(state.timer);});
@@ -24,6 +25,7 @@
    const next=()=>{state.manual=true;clearTimeout(state.timer);paint((state.index+1)%states);};
    element.addEventListener('click',next);
    element.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();next();}else if(event.key==='Escape'){event.stopPropagation();state.manual=false;paint(initial);state.schedule();}});
+   }
    state.reset=()=>{state.manual=false;paint(initial);};state.paint=paint;paint(initial);
    return state;
   }
@@ -42,9 +44,9 @@
    const row=q(article,id);
    demo(row,label,{automatic:false,hoverOnly:true,onChange:value=>row.querySelectorAll('.neo-letter').forEach(el=>el.classList.toggle('neo-active',value>0))});
   }
-  demo(q(article,'862:2201'),'자간 넓게·좁게 비교',{duration:2600});
+  demo(q(article,'862:2201'),'자간 넓게·좁게 비교',{duration:2600,autoplayOnly:true});
   const leading=q(article,'862:2213'),percentage=q(article,'I862:2213;263:263');
-  demo(leading,'행간 120%·100% 비교',{duration:2800,onChange:index=>percentage.textContent=index?'100%':'120%'});
+  demo(leading,'행간 120%·100% 비교',{duration:2800,autoplayOnly:true,onChange:index=>percentage.textContent=index?'100%':'120%'});
   const scale=q(article,'835:3414');scale.classList.add('neo-scale-demo');
   q(article,'835:3550').classList.add('neo-scale-highlight');
   for(let i=1672;i<=1680;i++)if(i!==1673)q(article,'837:'+i)?.classList.add('neo-detail-guide');

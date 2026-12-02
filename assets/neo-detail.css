@@ -46,3 +46,8 @@
 
 /* Preserve breathing room after removing the shape-analysis heading. */
 .neo-canvas [data-node-id='862:2274']{top:3257px}
+
+/* Use the actual Regular face for all three body-leading samples. */
+.neo-canvas :is([data-node-id='835:3305'],[data-node-id='835:3311'],[data-node-id='835:3320']){font-family:NeoEssay,sans-serif;font-size:18px;font-weight:400;font-style:normal;font-synthesis:none}
+.neo-canvas [data-node-id='835:3305']{line-height:1.11}
+.neo-autoplay{cursor:default}

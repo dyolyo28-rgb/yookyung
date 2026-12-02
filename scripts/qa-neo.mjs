@@ -25,7 +25,7 @@ const boxes2=await glyph.locator('.neo-jamo-row>span').evaluateAll(elements=>ele
 assert.notEqual(weight1,weight2);
 for(let i=0;i<boxes1.length;i++){assert(Math.abs(boxes1[i].x-boxes2[i].x)<.1);assert(Math.abs(boxes1[i].y-boxes2[i].y)<.1);}
 await page.emulateMedia({reducedMotion:'reduce'});
-for(const id of ['862:2277','862:2285','862:2201','862:2213']){
+for(const id of ['862:2277','862:2285']){
  const element=page.locator(`.neo-body [data-node-id="${id}"]`);await element.scrollIntoViewIfNeeded();await element.focus();
  const before=await element.screenshot();const state=await element.getAttribute('data-neo-state');await element.press('Space');
  assert.notEqual(await element.getAttribute('data-neo-state'),state,id+' state');
@@ -35,8 +35,16 @@ const scale=page.locator('.neo-body [data-node-id="835:3414"]');await scale.scro
 const seen=new Set();for(let i=0;i<3;i++){seen.add(await scale.getAttribute('data-neo-state'));await scale.press('Space');}assert.equal(seen.size,3);
 await page.emulateMedia({reducedMotion:'no-preference'});
 await page.evaluate(()=>document.activeElement.blur());await page.mouse.move(1430,600);
-const first=page.locator('.neo-body [data-node-id="862:2201"]');await first.scrollIntoViewIfNeeded();
-await page.waitForTimeout(100);const autoBefore=await first.getAttribute('data-neo-state');await page.waitForTimeout(2750);assert.notEqual(await first.getAttribute('data-neo-state'),autoBefore,'Spacing demo should cycle without hover');
+const samples=await page.locator('[data-node-id="835:3305"], [data-node-id="835:3311"], [data-node-id="835:3320"]').evaluateAll(els=>els.map(el=>{const c=getComputedStyle(el);return {family:c.fontFamily,weight:c.fontWeight,size:c.fontSize,lineHeight:c.lineHeight,loaded:document.fonts.check('400 18px NeoEssay',el.textContent)};}));
+for(const sample of samples){assert(sample.family.includes('NeoEssay'));assert.equal(sample.weight,'400');assert.equal(sample.size,'18px');assert(sample.loaded);}assert(Math.abs(parseFloat(samples[0].lineHeight)-19.98)<.02);
+const bodySample=page.locator('[data-node-id="835:3298"]');await bodySample.scrollIntoViewIfNeeded();console.log('BODY_SAMPLE_IMAGE_START'+(await bodySample.screenshot({type:'jpeg',quality:90})).toString('base64')+'BODY_SAMPLE_IMAGE_END');console.log('BODY_SAMPLE_FONTS '+JSON.stringify(samples));
+const first=page.locator('.neo-body [data-node-id="862:2201"]');const leadingDemo=page.locator('.neo-body [data-node-id="862:2213"]');await first.scrollIntoViewIfNeeded();await page.mouse.move(1430,600);await page.waitForTimeout(100);
+const baseline=await Promise.all([first,leadingDemo].map(el=>el.getAttribute('data-neo-state')));
+await first.hover();await page.waitForTimeout(2900);
+const cycle1=await Promise.all([first,leadingDemo].map(el=>el.getAttribute('data-neo-state')));for(let i=0;i<2;i++)assert.notEqual(cycle1[i],baseline[i],'Both demos continue with the pointer over spacing');
+await leadingDemo.hover();await page.waitForTimeout(2900);
+const cycle2=await Promise.all([first,leadingDemo].map(el=>el.getAttribute('data-neo-state')));for(let i=0;i<2;i++)assert.notEqual(cycle2[i],cycle1[i],'Both demos continue with the pointer over leading');
+console.log('CONTINUOUS_DEMOS_PASS '+JSON.stringify({baseline,cycle1,cycle2}));
 await page.locator('.project-close').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});
 for(const id of ['01','02','07']){await page.locator(`.contents-link[data-project="${id}"]`).click();await page.waitForURL(`**/#work-${id}-detail`);await page.locator('#project-detail').waitFor({state:'visible'});await page.locator('.project-close').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});}
 await page.setViewportSize({width:390,height:844});await page.goto('http://127.0.0.1:8765/#work-07-detail');await page.locator('.neo-body').waitFor();assert.equal(Math.round((await page.locator('#project-detail').boundingBox()).width),390);
