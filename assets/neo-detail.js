@@ -11,14 +11,14 @@
    if(entry.target===glyphs){glyphs.classList.toggle('neo-motion-paused',!entry.isIntersecting||document.hidden);continue;}
    const demo=demos.find(d=>d.element===entry.target);if(demo){demo.visible=entry.isIntersecting;demo.schedule();}
   }},{root:panel,threshold:.12});
-  function demo(element,label,{states=2,initial=0,duration=2400,onChange=()=>{}}={}){
+  function demo(element,label,{states=2,initial=0,duration=2400,automatic=true,hoverOnly=false,onChange=()=>{}}={}){
    if(!element)return;
    const state={element,visible:false,timer:0,index:initial,manual:false};demos.push(state);
    element.classList.add('neo-interactive');element.tabIndex=0;element.setAttribute('role','button');element.setAttribute('aria-label',label);
    function paint(value){state.index=value;element.dataset.neoState=String(value);element.classList.toggle('neo-active',value>0);element.classList.toggle('neo-guides',value===2);element.setAttribute('aria-pressed',String(value>0));onChange(value);}
-   state.schedule=()=>{clearTimeout(state.timer);if(!running||!state.visible||state.manual||reduce.matches||document.hidden)return;state.timer=setTimeout(()=>{paint((state.index+1)%states);state.schedule();},duration);};
-   element.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;state.manual=true;clearTimeout(state.timer);paint((state.index+1)%states);});
-   element.addEventListener('pointerleave',()=>{state.manual=false;state.schedule();});
+   state.schedule=()=>{clearTimeout(state.timer);if(!automatic||!running||!state.visible||state.manual||reduce.matches||document.hidden)return;state.timer=setTimeout(()=>{paint((state.index+1)%states);state.schedule();},duration);};
+   element.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;state.manual=true;clearTimeout(state.timer);paint(hoverOnly?1:(state.index+1)%states);});
+   element.addEventListener('pointerleave',()=>{state.manual=false;if(hoverOnly)paint(initial);state.schedule();});
    element.addEventListener('focus',()=>{state.manual=true;clearTimeout(state.timer);});
    element.addEventListener('blur',()=>{state.manual=false;state.schedule();});
    const next=()=>{state.manual=true;clearTimeout(state.timer);paint((state.index+1)%states);};
@@ -37,7 +37,10 @@
    const el=q(article,id);if(!el)continue;el.classList.add('neo-letter');
    const base=el.querySelector('img');base.src=`assets/neo-letter-${index}-default.svg`;base.alt='';
    const overlay=document.createElement('img');overlay.src=`assets/neo-letter-${index}-active.svg`;overlay.alt='';overlay.className='neo-letter-alternate';overlay.width=251;overlay.height=251.371;overlay.loading='lazy';el.append(overlay);
-   demo(el,label+'의 두 상태 비교',{initial:1,duration:2200+index*100});
+  }
+  for(const [id,label] of [['862:2277','읽기에 편한 균형감 — 자형 분석 그래픽 보기'],['862:2285','필기감이 주는 친근감 — 자형 분석 그래픽 보기']]){
+   const row=q(article,id);
+   demo(row,label,{automatic:false,hoverOnly:true,onChange:value=>row.querySelectorAll('.neo-letter').forEach(el=>el.classList.toggle('neo-active',value>0))});
   }
   demo(q(article,'862:2201'),'자간 넓게·좁게 비교',{duration:2600});
   const leading=q(article,'862:2213'),percentage=q(article,'I862:2213;263:263');

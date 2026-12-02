@@ -25,7 +25,7 @@ const boxes2=await glyph.locator('.neo-jamo-row>span').evaluateAll(elements=>ele
 assert.notEqual(weight1,weight2);
 for(let i=0;i<boxes1.length;i++){assert(Math.abs(boxes1[i].x-boxes2[i].x)<.1);assert(Math.abs(boxes1[i].y-boxes2[i].y)<.1);}
 await page.emulateMedia({reducedMotion:'reduce'});
-for(const id of ['862:2282','862:2283','862:2284','862:2291','862:2289','862:2201','862:2213']){
+for(const id of ['862:2277','862:2285','862:2201','862:2213']){
  const element=page.locator(`.neo-body [data-node-id="${id}"]`);await element.scrollIntoViewIfNeeded();await element.focus();
  const before=await element.screenshot();const state=await element.getAttribute('data-neo-state');await element.press('Space');
  assert.notEqual(await element.getAttribute('data-neo-state'),state,id+' state');
@@ -35,8 +35,8 @@ const scale=page.locator('.neo-body [data-node-id="835:3414"]');await scale.scro
 const seen=new Set();for(let i=0;i<3;i++){seen.add(await scale.getAttribute('data-neo-state'));await scale.press('Space');}assert.equal(seen.size,3);
 await page.emulateMedia({reducedMotion:'no-preference'});
 await page.evaluate(()=>document.activeElement.blur());await page.mouse.move(1430,600);
-const first=page.locator('.neo-body [data-node-id="862:2282"]');await first.scrollIntoViewIfNeeded();
-await page.waitForTimeout(100);const autoBefore=await first.getAttribute('data-neo-state');await page.waitForTimeout(2350);assert.notEqual(await first.getAttribute('data-neo-state'),autoBefore,'Visible shape should cycle without hover');
+const first=page.locator('.neo-body [data-node-id="862:2201"]');await first.scrollIntoViewIfNeeded();
+await page.waitForTimeout(100);const autoBefore=await first.getAttribute('data-neo-state');await page.waitForTimeout(2750);assert.notEqual(await first.getAttribute('data-neo-state'),autoBefore,'Spacing demo should cycle without hover');
 await page.locator('.project-close').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});
 for(const id of ['01','02','07']){await page.locator(`.contents-link[data-project="${id}"]`).click();await page.waitForURL(`**/#work-${id}-detail`);await page.locator('#project-detail').waitFor({state:'visible'});await page.locator('.project-close').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});}
 await page.setViewportSize({width:390,height:844});await page.goto('http://127.0.0.1:8765/#work-07-detail');await page.locator('.neo-body').waitFor();assert.equal(Math.round((await page.locator('#project-detail').boundingBox()).width),390);
