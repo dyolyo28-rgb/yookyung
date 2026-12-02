@@ -1,0 +1,3 @@
+import fs from 'node:fs/promises';
+const assets=[{"url":"https://www.figma.com/api/mcp/asset/738aaabd-bd1e-43a2-b4ce-7117c14b051f.png","path":"assets/neo-mockup-chair.png"},{"url":"https://www.figma.com/api/mcp/asset/656aed73-268a-40df-9c8a-688404b736db.png","path":"assets/neo-mockup-poster.png"}];
+for(const {url,path} of assets){const r=await fetch(url);if(!r.ok)throw Error(`${path}: ${r.status}`);const b=Buffer.from(await r.arrayBuffer());if(!b.length||!b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))throw Error('Invalid PNG');await fs.writeFile(path,b);console.log(path+' '+b.length+' bytes');}

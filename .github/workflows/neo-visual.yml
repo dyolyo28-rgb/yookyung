@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/neo-visual.yml
       - scripts/capture-neo.mjs
+      - scripts/download-neo-refinements.mjs
       - index.html
       - assets/neo-*.css
       - assets/neo-*.js
@@ -18,6 +19,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Preserve original Figma mockup composites
+        run: |
+          node scripts/download-neo-refinements.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: figma-mockup-composites
+          path: |
+            assets/neo-mockup-chair.png
+            assets/neo-mockup-poster.png
       - run: npm install --no-save playwright sharp
       - run: npx playwright install --with-deps chromium
       - name: Capture every detail section
