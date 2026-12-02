@@ -1,0 +1,18 @@
+name: Compare current published source
+on:
+  push:
+    branches: [visual-communication-detail]
+    paths: [.github/workflows/source-audit.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read current public Sites HTML
+        run: |
+          curl --fail --location --max-time 30 'https://yookyung-type-entrance.hazyspool8.chatgpt.site/' -o /tmp/site.html
+          echo SOURCE_HTML_BASE64_START
+          base64 -w0 /tmp/site.html
+          echo
+          echo SOURCE_HTML_BASE64_END
