@@ -18,4 +18,11 @@ jobs:
               if item.filename.lower().endswith('.otf') and '__MACOSX' not in item.filename:
                 data=archive.read(item.filename)
                 print('PUBLIC_FONT_PROVENANCE '+json.dumps({'name':item.filename,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}))
+
+                      for item in archive.infolist():
+                        if item.filename.lower().endswith(('.txt','.md')) and '__MACOSX' not in item.filename:
+                          data=archive.read(item.filename)
+                          print('LICENSE_FILE '+item.filename)
+                          print(data.decode('utf-8',errors='replace'))
+
           PY
