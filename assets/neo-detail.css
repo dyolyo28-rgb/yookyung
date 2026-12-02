@@ -25,7 +25,7 @@
 .neo-scale-demo .neo-detail-guide{opacity:0;transition:opacity .6s ease}
 .neo-scale-demo.neo-guides .neo-detail-guide{opacity:1}
 .neo-canvas [data-node-id='862:2201'] p,.neo-canvas [data-node-id='862:2201']>div{transition:left .75s ease,right .75s ease,width .75s ease,inset .75s ease}
-.neo-canvas [data-node-id='862:2201'].neo-active [data-node-id='862:2203']{left:18.5%;right:-2.87%}
+.neo-canvas [data-node-id='862:2201'].neo-active [data-node-id='862:2203']{left:calc(47.35% + (27.19% - 196.963px)/2);right:auto}
 .neo-canvas [data-node-id='862:2201'].neo-active [data-node-id='862:2204']{right:52.84%;top:20.32%;bottom:22.84%}
 .neo-canvas [data-node-id='862:2201'].neo-active [data-node-id='862:2205']{left:74.57%;right:8.89%}
 .neo-canvas [data-node-id='862:2201'].neo-active :is([data-node-id='862:2207'],[data-node-id='862:2208']){right:8.89%}
@@ -38,3 +38,8 @@
 .neo-canvas [data-node-id='862:2213'].neo-active [data-node-id='I862:2213;263:261']{top:17.43%;bottom:17.84%}
 .neo-canvas [data-node-id='835:2781'].neo-motion-paused{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.neo-canvas [data-node-id='835:2781']{animation:none;font-variation-settings:'wght' 700}.neo-canvas *,.neo-canvas *:before{transition:none!important}}
+
+/* Keep each glyph inside its own white interval; Figma's tracking belongs to the diagram, not these single-character text boxes. */
+.neo-canvas [data-node-id='862:2201']>p{letter-spacing:0;white-space:nowrap;overflow-wrap:normal;z-index:1}
+.neo-canvas [data-node-id='862:2202']{left:calc(16.69% + (28% - 200.693px)/2);right:auto;width:200.693px;text-align:center}
+.neo-canvas [data-node-id='862:2203']{left:calc(56.24% + (27.19% - 196.963px)/2);right:auto;width:196.963px;text-align:center}
