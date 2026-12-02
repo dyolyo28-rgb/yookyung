@@ -1,0 +1,26 @@
+name: Audit typography detail visuals
+on:
+  push:
+    branches: [neo-detail-refinement]
+    paths:
+      - .github/workflows/neo-visual.yml
+      - scripts/capture-neo.mjs
+      - index.html
+      - assets/neo-*.css
+      - assets/neo-*.js
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright sharp
+      - run: npx playwright install --with-deps chromium
+      - name: Capture every detail section
+        run: |
+          python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
+          node scripts/capture-neo.mjs
