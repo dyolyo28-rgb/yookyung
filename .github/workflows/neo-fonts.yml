@@ -13,7 +13,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save playwright sharp
-      - run: npx playwright install --with-deps chromium
+      - name: Select available browser
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo PLAYWRIGHT_USE_SYSTEM_CHROME=1 >> "$GITHUB_ENV"
+          else
+            npx playwright install chromium
+          fi
       - name: Verify original fonts, text geometry, and motion regression
         run: |
           python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
