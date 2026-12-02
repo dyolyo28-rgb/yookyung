@@ -43,3 +43,6 @@
 .neo-canvas [data-node-id='862:2201']>p{letter-spacing:0;white-space:nowrap;overflow-wrap:normal;z-index:1}
 .neo-canvas [data-node-id='862:2202']{left:calc(16.69% + (28% - 200.693px)/2);right:auto;width:200.693px;text-align:center}
 .neo-canvas [data-node-id='862:2203']{left:calc(56.24% + (27.19% - 196.963px)/2);right:auto;width:196.963px;text-align:center}
+
+/* Preserve breathing room after removing the shape-analysis heading. */
+.neo-canvas [data-node-id='862:2274']{top:3257px}
