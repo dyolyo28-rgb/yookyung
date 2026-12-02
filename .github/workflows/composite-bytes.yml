@@ -1,0 +1,13 @@
+name: Read original mockup bytes
+on:
+  push:
+    branches: [neo-detail-refinement]
+    paths: [.github/workflows/composite-bytes.yml]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/export-composite-bytes.mjs

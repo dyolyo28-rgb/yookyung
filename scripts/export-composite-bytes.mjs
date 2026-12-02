@@ -1,0 +1,2 @@
+const assets=[{"url":"https://www.figma.com/api/mcp/asset/738aaabd-bd1e-43a2-b4ce-7117c14b051f.png","name":"CHAIR"},{"url":"https://www.figma.com/api/mcp/asset/656aed73-268a-40df-9c8a-688404b736db.png","name":"POSTER"}];
+for(const {url,name} of assets){const r=await fetch(url);if(!r.ok)throw Error('Asset '+r.status);const b=Buffer.from(await r.arrayBuffer());console.log('ASSET_'+name+'_START');console.log(b.toString('base64'));console.log('ASSET_'+name+'_END');}
