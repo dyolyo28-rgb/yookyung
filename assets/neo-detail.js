@@ -8,7 +8,7 @@
   const fit=()=>article.style.setProperty('--neo-scale',String(article.clientWidth/1920));
   const resize=new ResizeObserver(fit);
   const observer=new IntersectionObserver(entries=>{for(const entry of entries){
-   if(entry.target===glyphs){glyphs.classList.toggle('neo-motion-paused',!entry.isIntersecting||document.hidden);continue;}
+   if(entry.target===glyphs)continue;
    const demo=demos.find(d=>d.element===entry.target);if(demo){demo.visible=entry.isIntersecting;demo.schedule();}
   }},{root:panel,threshold:.12});
   function demo(element,label,{states=2,initial=0,duration=2400,automatic=true,hoverOnly=false,autoplayOnly=false,onChange=()=>{}}={}){
@@ -16,12 +16,12 @@
    const state={element,visible:false,timer:0,index:initial,manual:false};demos.push(state);
    element.classList.add(autoplayOnly?'neo-autoplay':'neo-interactive');if(!autoplayOnly)element.tabIndex=0;element.setAttribute('role',autoplayOnly?'img':'button');element.setAttribute('aria-label',label);
    function paint(value){state.index=value;element.dataset.neoState=String(value);element.classList.toggle('neo-active',value>0);element.classList.toggle('neo-guides',value===2);if(!autoplayOnly)element.setAttribute('aria-pressed',String(value>0));onChange(value);}
-   state.schedule=()=>{clearTimeout(state.timer);if(!automatic||!running||!state.visible||state.manual||reduce.matches||document.hidden)return;state.timer=setTimeout(()=>{paint((state.index+1)%states);state.schedule();},duration);};
+   state.schedule=()=>{clearTimeout(state.timer);if(!automatic||!running||(!state.visible&&!autoplayOnly)||state.manual||(reduce.matches&&!autoplayOnly)||document.hidden)return;state.timer=setTimeout(()=>{paint((state.index+1)%states);state.schedule();},duration);};
    if(!autoplayOnly){
    element.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;state.manual=true;clearTimeout(state.timer);paint(hoverOnly?1:(state.index+1)%states);});
    element.addEventListener('pointerleave',()=>{state.manual=false;if(hoverOnly)paint(initial);state.schedule();});
    element.addEventListener('focus',()=>{state.manual=true;clearTimeout(state.timer);});
-   element.addEventListener('blur',()=>{state.manual=false;state.schedule();});
+   element.addEventListener('blur',()=>{state.manual=false;if(hoverOnly)paint(initial);state.schedule();});
    const next=()=>{state.manual=true;clearTimeout(state.timer);paint((state.index+1)%states);};
    element.addEventListener('click',next);
    element.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();next();}else if(event.key==='Escape'){event.stopPropagation();state.manual=false;paint(initial);state.schedule();}});
@@ -50,13 +50,13 @@
   const scale=q(article,'835:3414');scale.classList.add('neo-scale-demo');
   q(article,'835:3550').classList.add('neo-scale-highlight');
   for(let i=1672;i<=1680;i++)if(i!==1673)q(article,'837:'+i)?.classList.add('neo-detail-guide');
-  demo(scale,'기본·스케일 강조·디테일 가이드 세 단계 비교',{states:3,initial:2,duration:2400});
+  demo(scale,'스케일과 디테일 그래픽 보기',{states:3,initial:0,automatic:false,hoverOnly:true,onChange:value=>scale.classList.toggle('neo-guides',value>0)});
   q(article,'874:3039').textContent='나눔스퀘어 네오의 글자 형태와 여백, 크기를 탐구한 타이포그래피 에세이. 자간과 행간의 미세한 차이가 가독성과 시각적 인상에 미치는 영향을 비교하고, 서체의 구조적 특징을 그래픽과 인터랙션으로 표현했다.';
   const menu=q(article,'834:2347');if(menu){menu.setAttribute('aria-hidden','true');menu.style.pointerEvents='none';}
   return {
-   start(){running=true;fit();resize.observe(article);observer.observe(glyphs);for(const d of demos){d.reset();observer.observe(d.element);}glyphs.classList.remove('neo-motion-paused');},
+   start(){running=true;fit();resize.observe(article);observer.observe(glyphs);for(const d of demos){d.reset();observer.observe(d.element);d.schedule();}glyphs.classList.remove('neo-motion-paused');},
    stop(){running=false;resize.disconnect();observer.disconnect();for(const d of demos)clearTimeout(d.timer);glyphs.classList.add('neo-motion-paused');},
-   refresh(){for(const d of demos){if(reduce.matches)d.reset();d.schedule();}glyphs.classList.toggle('neo-motion-paused',document.hidden);},
+   refresh(){for(const d of demos){if(reduce.matches&&!d.element.classList.contains('neo-autoplay'))d.reset();d.schedule();}},
   };
  }
  function route(){const article=panel.hidden?null:panel.querySelector('.neo-body');if(current?.article===article)return;current?.controller.stop();current=null;if(!article)return;let controller=articles.get(article);if(!controller){controller=mount(article);articles.set(article,controller);}current={article,controller};controller.start();}
