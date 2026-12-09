@@ -1,0 +1,23 @@
+@font-face{font-family:Portfolio Helvetica Light;src:local('HelveticaNeueLTStd-Lt'),local('Helvetica Neue LT Std 45 Light');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:Portfolio Helvetica Medium;src:local('HelveticaNeueLTStd-Md'),local('Helvetica Neue LT Std 65 Medium');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Portfolio Helvetica Roman;src:local('HelveticaLTStd-Roman'),local('Helvetica LT Std');font-weight:400;font-style:normal;font-display:swap}
+.viewport{height:100svh;min-height:540px;display:block;overflow:hidden;background:#fff}
+.viewport>.frame{width:100%!important;height:100%!important}
+.scene.trail-hero{width:100%;height:100%;min-height:0;transform:none!important;isolation:isolate;background:#fff}
+.hero-logo{position:absolute;top:clamp(18px,1.71875vw,33px);right:2.23958%;z-index:2;color:#000;text-decoration:none;font-family:Portfolio Helvetica Light,'Helvetica Neue',Manrope,Arial,sans-serif;font-size:clamp(72px,10.24469vw,196.698px);font-weight:300;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.hero-role{position:absolute;left:1.875%;top:84.6713%;z-index:2;margin:0;font-family:Portfolio Helvetica Roman,Helvetica,Arial,sans-serif;font-size:clamp(28px,3.314115vw,63.631px);font-weight:400;line-height:1.11;letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
+.trail-hero>.intro{left:26.5625%;top:85.27778%;width:auto;margin:0;z-index:2;font-family:Pretendard,sans-serif;font-size:clamp(12px,.9375vw,18px);font-weight:400;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
+body:not(.viewing-work)>.main-header{background:transparent;pointer-events:none}
+body:not(.viewing-work)>.main-header>nav{max-width:none}
+body:not(.viewing-work) .main-header .nav,body:not(.viewing-work) .header-email{top:clamp(18px,1.71875vw,33px);font-family:Portfolio Helvetica Medium,Helvetica,Arial,sans-serif;font-size:clamp(14px,.9375vw,18px);font-weight:500;line-height:1.3;letter-spacing:-.02em;color:#000;pointer-events:auto}
+body:not(.viewing-work) .main-header .work{left:1.875%;right:auto}
+body:not(.viewing-work) .main-header .about{left:5.9375%;right:auto}
+body:not(.viewing-work) .main-header .main{left:auto;right:1.875%}
+body.hero-at-top .main-header .main{visibility:hidden;pointer-events:none}
+.header-email{position:absolute;left:10.3125%;color:#000;text-decoration:underline;text-underline-offset:2px;z-index:3}
+body.viewing-work .header-email{display:none}
+.hero-logo:focus-visible,.header-email:focus-visible{outline:1px solid #000;outline-offset:6px}
+@media(max-width:1100px) and (min-width:651px){body:not(.viewing-work) .main-header .about{left:90px}body:not(.viewing-work) .header-email{left:156px}}
+@media(max-width:650px){.viewport{height:100svh;min-height:600px}.scene.trail-hero{height:100%;min-height:0}.hero-logo{top:90px;right:20px;font-size:clamp(72px,24vw,126px)}.hero-role{left:20px;top:auto;bottom:102px;font-size:clamp(28px,7.4vw,42px)}.trail-hero>.intro{left:20px;top:auto;bottom:34px;font-size:12px;width:auto;line-height:1.4}.trail-hero>.intro br{display:initial}body:not(.viewing-work) .main-header .work{left:20px}body:not(.viewing-work) .main-header .about{left:76px}body:not(.viewing-work) .header-email{left:140px;font-size:12px;top:20px}body:not(.viewing-work) .main-header .nav{top:18px;font-size:14px}body:not(.viewing-work) .main-header .main{right:20px;top:54px;font-size:12px}}
+
+.main-header .nav.is-chip-active{color:transparent!important}
