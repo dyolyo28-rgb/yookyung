@@ -1,0 +1,27 @@
+name: Prepare updated FICA graphics and videos
+on:
+  push:
+    branches: [fica-media-refine-20261211]
+    paths: ['assets/fica/*.mp4', 'scripts/import-fica-refinement.mjs']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: contains(github.event.head_commit.message, 'Add nine silent FICA videos')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Import replacement images and verify media references
+        run: node scripts/import-fica-refinement.mjs
+      - name: Save original replacement assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/fica
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add updated original FICA image assets'
+            git push
+          fi
