@@ -1,0 +1,24 @@
+name: Preserve original capstone package lettering
+on:
+  push:
+    branches: [capstone-chak-detail]
+    paths: [.github/workflows/capstone-final.yml, scripts/finalize-capstone.mjs]
+permissions:
+  contents: write
+jobs:
+  polish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save cheerio sharp playwright
+      - run: node scripts/finalize-capstone.mjs
+      - name: Save exact campaign artwork
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/chak
+          git commit -m 'Preserve original sticker package typography and outline artwork'
+          git push
