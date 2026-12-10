@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23.4419" height="23.4419" viewBox="0 0 23.4419 23.4419" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 231">
+<circle id="Ellipse 9" cx="11.7209" cy="11.7209" r="11.7209" fill="#161616"/>
+<g id="bell" clip-path="url(#clip0_0_661)">
+<path id="Vector" d="M13.919 10.1439C13.919 9.56105 13.6875 9.00206 13.2754 8.58991C12.8632 8.17777 12.3042 7.94623 11.7214 7.94623C11.1385 7.94623 10.5795 8.17777 10.1674 8.58991C9.75524 9.00206 9.5237 9.56105 9.5237 10.1439C9.5237 12.7079 8.42486 13.4404 8.42486 13.4404H15.0179C15.0179 13.4404 13.919 12.7079 13.919 10.1439Z" fill="#E0E0E0" stroke-width="0.732559" stroke-linecap="round" stroke-linejoin="round" stroke="#E0E0E0"/>
+<path id="Vector_2" d="M12.3558 14.9033C12.2913 15.0144 12.1988 15.1066 12.0875 15.1707C11.9763 15.2348 11.8501 15.2685 11.7217 15.2685C11.5932 15.2685 11.4671 15.2348 11.3558 15.1707C11.2445 15.1066 11.152 15.0144 11.0876 14.9033" stroke-width="0.732559" stroke-linecap="round" stroke-linejoin="round" stroke="#E0E0E0"/>
+</g>
+<circle id="Ellipse 36" cx="16.1164" cy="6.4793" r="1.8314" fill="#F3FF47"/>
+</g>
+<defs>
+<clipPath id="clip0_0_661">
+<rect width="8.79071" height="8.79071" fill="white" transform="translate(7.32611 7.21281)"/>
+</clipPath>
+</defs>
+</svg>
