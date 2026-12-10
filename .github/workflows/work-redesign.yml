@@ -1,0 +1,19 @@
+name: Verify work redesign and logo transition
+on:
+  push:
+    branches: [work-sidebar-redesign]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - name: Verify work, shared sidebar, and logo transition
+        run: |
+          python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
+          node scripts/qa-work-redesign.mjs
