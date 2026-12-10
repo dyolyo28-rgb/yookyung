@@ -1,0 +1,13 @@
+.cap-chat{background:#e7fff8}
+.cap-chat-list{position:absolute;left:47px;top:43.7375px;width:818px;height:411.465px;font-family:Pretendard,Arial,sans-serif;font-weight:500;font-style:normal;color:#262626;transform:translateY(0)}
+.cap-chat-profile{position:absolute;left:0;top:0;width:79.589px;height:79.589px}
+.cap-chat-profile .cap-chat-avatar{position:absolute;left:0;top:0;width:79.589px;height:79.589px}
+.cap-chat-profile .cap-chat-face{position:absolute;left:13.26px;top:28.19px;width:53.063px;height:24.864px}
+.cap-chat-header{position:absolute;left:97.28px;top:0;height:42px;white-space:nowrap;font-size:30.951px;line-height:1.35;letter-spacing:-.1548px}
+.cap-chat-header time{position:absolute;left:185.69px;top:6.5px;color:#666;font-size:26.53px;line-height:1.1;letter-spacing:-.1326px}
+.cap-chat-bubble{position:absolute;width:507.746px;height:79.589px;padding:18.79px 35.37px;box-sizing:border-box;background:#f2f2f2;border-radius:39.795px;font-size:30.951px;line-height:1.35;letter-spacing:-.1548px;white-space:nowrap;transform-origin:left top}
+.cap-chat-first{left:97.28px;top:59.69px}
+.cap-chat-second{left:97.28px;top:156.97px;border-top-left-radius:8.843px}
+.cap-chat-reply{position:absolute;left:354.25px;top:289.61px;width:463.746px;height:121.854px;transform-origin:right top}
+.cap-chat-sent{left:0;top:0;width:463.746px;background:#262626;color:#fff;border-bottom-right-radius:8.843px}
+.cap-chat-reply>time{position:absolute;right:0;top:92.85px;font-size:26.53px;line-height:1.1;letter-spacing:-.1326px;color:#666;white-space:nowrap}

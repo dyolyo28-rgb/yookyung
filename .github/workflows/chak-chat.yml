@@ -1,0 +1,28 @@
+name: Fix Better Together chat layout and motion
+on:
+  push:
+    branches: [chak-chat-layout-fix]
+    paths: [scripts/fix-chak-chat.mjs, scripts/qa-chak-chat.mjs, chat-fix.css, chat-fix.js, .github/workflows/chak-chat.yml]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save cheerio sharp playwright
+      - run: node scripts/fix-chak-chat.mjs
+      - name: Verify chat sequence, spacing, profile, and mobile layout
+        run: |
+          python3 -m http.server 8765 >/tmp/chak-server.log 2>&1 &
+          node scripts/qa-chak-chat.mjs
+      - name: Commit corrected static showcase
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/chak index.html
+          git commit -m 'Fix overlapping chat bubbles and restore sequential message arrivals'
+          git push
