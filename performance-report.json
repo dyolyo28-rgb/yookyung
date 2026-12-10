@@ -1,0 +1,474 @@
+{
+  "images": [
+    {
+      "from": "assets/chak/print-1108-6431.png",
+      "to": "assets/chak/print-1108-6431.lossless.webp",
+      "before": 24938,
+      "after": 15014
+    },
+    {
+      "from": "assets/chak/print-1116-6643.png",
+      "to": "assets/chak/print-1116-6643.lossless.webp",
+      "before": 21027,
+      "after": 8650
+    },
+    {
+      "from": "assets/chak/print-1129-5087.png",
+      "to": "assets/chak/print-1129-5087.lossless.webp",
+      "before": 126600,
+      "after": 86718
+    },
+    {
+      "from": "assets/chak/print-1129-5129.png",
+      "to": "assets/chak/print-1129-5129.lossless.webp",
+      "before": 339063,
+      "after": 222062
+    },
+    {
+      "from": "assets/chak/print-1129-6358.png",
+      "to": "assets/chak/print-1129-6358.lossless.webp",
+      "before": 70677,
+      "after": 40522
+    },
+    {
+      "from": "assets/chak/print-1129-7553.png",
+      "to": "assets/chak/print-1129-7553.lossless.webp",
+      "before": 58137,
+      "after": 33596
+    },
+    {
+      "from": "assets/chak/print-1149-8812.png",
+      "to": "assets/chak/print-1149-8812.lossless.webp",
+      "before": 375084,
+      "after": 217724
+    },
+    {
+      "from": "assets/chak/print-1166-10781.png",
+      "to": "assets/chak/print-1166-10781.lossless.webp",
+      "before": 197537,
+      "after": 119220
+    },
+    {
+      "from": "assets/chak/print-1166-10782.png",
+      "to": "assets/chak/print-1166-10782.lossless.webp",
+      "before": 72046,
+      "after": 44130
+    },
+    {
+      "from": "assets/chak/print-1180-14276.png",
+      "to": "assets/chak/print-1180-14276.lossless.webp",
+      "before": 123982,
+      "after": 75418
+    },
+    {
+      "from": "assets/detail-brand-tape.png",
+      "to": "assets/detail-brand-tape.lossless.webp",
+      "before": 391840,
+      "after": 232308
+    },
+    {
+      "from": "assets/detail-coins.png",
+      "to": "assets/detail-coins.lossless.webp",
+      "before": 34617,
+      "after": 12468
+    },
+    {
+      "from": "assets/detail-dieline.png",
+      "to": "assets/detail-dieline.lossless.webp",
+      "before": 569347,
+      "after": 393442
+    },
+    {
+      "from": "assets/detail-final-wall-updated.png",
+      "to": "assets/detail-final-wall-updated.lossless.webp",
+      "before": 1759050,
+      "after": 800318
+    },
+    {
+      "from": "assets/detail-final-wall.png",
+      "to": "assets/detail-final-wall.lossless.webp",
+      "before": 480709,
+      "after": 333398
+    },
+    {
+      "from": "assets/detail-hero-updated.png",
+      "to": "assets/detail-hero-updated.lossless.webp",
+      "before": 3662818,
+      "after": 1788534
+    },
+    {
+      "from": "assets/detail-hero.png",
+      "to": "assets/detail-hero.lossless.webp",
+      "before": 460414,
+      "after": 304860
+    },
+    {
+      "from": "assets/detail-laptop.png",
+      "to": "assets/detail-laptop.lossless.webp",
+      "before": 22773,
+      "after": 8498
+    },
+    {
+      "from": "assets/detail-open-box.png",
+      "to": "assets/detail-open-box.lossless.webp",
+      "before": 19207,
+      "after": 6108
+    },
+    {
+      "from": "assets/detail-package.png",
+      "to": "assets/detail-package.lossless.webp",
+      "before": 704483,
+      "after": 479454
+    },
+    {
+      "from": "assets/detail-posters-wall.png",
+      "to": "assets/detail-posters-wall.lossless.webp",
+      "before": 532741,
+      "after": 346920
+    },
+    {
+      "from": "assets/detail-record.png",
+      "to": "assets/detail-record.lossless.webp",
+      "before": 23553,
+      "after": 10308
+    },
+    {
+      "from": "assets/detail-visual-gallery.png",
+      "to": "assets/detail-visual-gallery.lossless.webp",
+      "before": 129457,
+      "after": 46636
+    },
+    {
+      "from": "assets/neo-3225611231-p-warped.png",
+      "to": "assets/neo-3225611231-p-warped.lossless.webp",
+      "before": 2331655,
+      "after": 1021098
+    },
+    {
+      "from": "assets/neo-3225611232-p-warped.png",
+      "to": "assets/neo-3225611232-p-warped.lossless.webp",
+      "before": 203308,
+      "after": 105894
+    },
+    {
+      "from": "assets/neo-chomchom-poster.png",
+      "to": "assets/neo-chomchom-poster.lossless.webp",
+      "before": 846788,
+      "after": 521092
+    },
+    {
+      "from": "assets/neo-chomchom-tape.png",
+      "to": "assets/neo-chomchom-tape.lossless.webp",
+      "before": 586577,
+      "after": 306106
+    },
+    {
+      "from": "assets/neo-chomchom-wall.png",
+      "to": "assets/neo-chomchom-wall.lossless.webp",
+      "before": 1053820,
+      "after": 742628
+    },
+    {
+      "from": "assets/neo-image248.png",
+      "to": "assets/neo-image248.lossless.webp",
+      "before": 2920186,
+      "after": 1615856
+    },
+    {
+      "from": "assets/neo-image251.png",
+      "to": "assets/neo-image251.lossless.webp",
+      "before": 1185331,
+      "after": 827030
+    },
+    {
+      "from": "assets/neo-image253.png",
+      "to": "assets/neo-image253.lossless.webp",
+      "before": 586577,
+      "after": 306106
+    },
+    {
+      "from": "assets/neo-image267.png",
+      "to": "assets/neo-image267.lossless.webp",
+      "before": 1230062,
+      "after": 527364
+    },
+    {
+      "from": "assets/neo-image268.png",
+      "to": "assets/neo-image268.lossless.webp",
+      "before": 1770943,
+      "after": 925178
+    },
+    {
+      "from": "assets/neo-image269.png",
+      "to": "assets/neo-image269.lossless.webp",
+      "before": 2803780,
+      "after": 1650684
+    },
+    {
+      "from": "assets/neo-image271.png",
+      "to": "assets/neo-image271.lossless.webp",
+      "before": 2107969,
+      "after": 1094788
+    },
+    {
+      "from": "assets/neo-image272.png",
+      "to": "assets/neo-image272.lossless.webp",
+      "before": 1867645,
+      "after": 844210
+    },
+    {
+      "from": "assets/neo-image273.png",
+      "to": "assets/neo-image273.lossless.webp",
+      "before": 2518094,
+      "after": 1293122
+    },
+    {
+      "from": "assets/neo-mac-book-air15-inch.png",
+      "to": "assets/neo-mac-book-air15-inch.lossless.webp",
+      "before": 4585986,
+      "after": 1933270
+    },
+    {
+      "from": "assets/neo-mockup-chair.png",
+      "to": "assets/neo-mockup-chair.lossless.webp",
+      "before": 3109567,
+      "after": 2080864
+    },
+    {
+      "from": "assets/neo-mockup-poster.png",
+      "to": "assets/neo-mockup-poster.lossless.webp",
+      "before": 3865656,
+      "after": 2656082
+    },
+    {
+      "from": "assets/neo-paper-and-business-card-mockup-with-paper-clip.png",
+      "to": "assets/neo-paper-and-business-card-mockup-with-paper-clip.lossless.webp",
+      "before": 1871105,
+      "after": 1120238
+    },
+    {
+      "from": "assets/neo-rectangle459.png",
+      "to": "assets/neo-rectangle459.lossless.webp",
+      "before": 518076,
+      "after": 268364
+    },
+    {
+      "from": "assets/osoi-image110.png",
+      "to": "assets/osoi-image110.lossless.webp",
+      "before": 579577,
+      "after": 372194
+    },
+    {
+      "from": "assets/osoi-image111.png",
+      "to": "assets/osoi-image111.lossless.webp",
+      "before": 1962365,
+      "after": 1191870
+    },
+    {
+      "from": "assets/osoi-image112.png",
+      "to": "assets/osoi-image112.lossless.webp",
+      "before": 1498542,
+      "after": 928102
+    },
+    {
+      "from": "assets/osoi-image115.png",
+      "to": "assets/osoi-image115.lossless.webp",
+      "before": 668627,
+      "after": 439836
+    },
+    {
+      "from": "assets/osoi-image116.png",
+      "to": "assets/osoi-image116.lossless.webp",
+      "before": 487704,
+      "after": 312300
+    },
+    {
+      "from": "assets/osoi-image117.png",
+      "to": "assets/osoi-image117.lossless.webp",
+      "before": 1567886,
+      "after": 1067264
+    },
+    {
+      "from": "assets/osoi-image118.png",
+      "to": "assets/osoi-image118.lossless.webp",
+      "before": 1388072,
+      "after": 765068
+    },
+    {
+      "from": "assets/osoi-image121.png",
+      "to": "assets/osoi-image121.lossless.webp",
+      "before": 1459883,
+      "after": 931424
+    },
+    {
+      "from": "assets/osoi-image145.png",
+      "to": "assets/osoi-image145.lossless.webp",
+      "before": 473067,
+      "after": 297906
+    },
+    {
+      "from": "assets/osoi-image174.png",
+      "to": "assets/osoi-image174.lossless.webp",
+      "before": 565716,
+      "after": 356286
+    },
+    {
+      "from": "assets/osoi-new-collection-v2.png",
+      "to": "assets/osoi-new-collection-v2.lossless.webp",
+      "before": 2529823,
+      "after": 1343736
+    },
+    {
+      "from": "assets/osoi-new-collection.png",
+      "to": "assets/osoi-new-collection.lossless.webp",
+      "before": 1825898,
+      "after": 963334
+    },
+    {
+      "from": "assets/osoi-rectangle24.png",
+      "to": "assets/osoi-rectangle24.lossless.webp",
+      "before": 117432,
+      "after": 74994
+    },
+    {
+      "from": "assets/osoi-rectangle25.png",
+      "to": "assets/osoi-rectangle25.lossless.webp",
+      "before": 32864,
+      "after": 19860
+    },
+    {
+      "from": "assets/osoi-rectangle38.png",
+      "to": "assets/osoi-rectangle38.lossless.webp",
+      "before": 1311759,
+      "after": 831410
+    },
+    {
+      "from": "assets/osoi-rectangle40.png",
+      "to": "assets/osoi-rectangle40.lossless.webp",
+      "before": 1674318,
+      "after": 1088340
+    },
+    {
+      "from": "assets/osoi-rectangle45.png",
+      "to": "assets/osoi-rectangle45.lossless.webp",
+      "before": 4553666,
+      "after": 2008586
+    },
+    {
+      "from": "assets/osoi-rectangle46.png",
+      "to": "assets/osoi-rectangle46.lossless.webp",
+      "before": 7900485,
+      "after": 3304606
+    },
+    {
+      "from": "assets/osoi-rectangle47.png",
+      "to": "assets/osoi-rectangle47.lossless.webp",
+      "before": 4773142,
+      "after": 1974722
+    },
+    {
+      "from": "assets/osoi-rectangle48.png",
+      "to": "assets/osoi-rectangle48.lossless.webp",
+      "before": 3029729,
+      "after": 1221788
+    },
+    {
+      "from": "assets/osoi-rectangle49.png",
+      "to": "assets/osoi-rectangle49.lossless.webp",
+      "before": 8775012,
+      "after": 3663462
+    },
+    {
+      "from": "assets/osoi-rectangle50.png",
+      "to": "assets/osoi-rectangle50.lossless.webp",
+      "before": 6780166,
+      "after": 3189954
+    },
+    {
+      "from": "assets/osoi-rectangle51.png",
+      "to": "assets/osoi-rectangle51.lossless.webp",
+      "before": 10152112,
+      "after": 3837612
+    },
+    {
+      "from": "assets/osoi-rectangle52.png",
+      "to": "assets/osoi-rectangle52.lossless.webp",
+      "before": 4365573,
+      "after": 1814374
+    },
+    {
+      "from": "assets/work-boxes.png",
+      "to": "assets/work-boxes.lossless.webp",
+      "before": 506234,
+      "after": 335934
+    },
+    {
+      "from": "assets/work-osoi.png",
+      "to": "assets/work-osoi.lossless.webp",
+      "before": 351548,
+      "after": 218558
+    }
+  ],
+  "fonts": [
+    {
+      "from": "assets/neo-otf-900.woff",
+      "to": "assets/neo-otf-900.woff2",
+      "before": 658800,
+      "after": 354552,
+      "glyphs": 12250
+    },
+    {
+      "from": "assets/neo-otf-300.woff",
+      "to": "assets/neo-otf-300.woff2",
+      "before": 615408,
+      "after": 325168,
+      "glyphs": 12250
+    },
+    {
+      "from": "assets/bebas-neue-regular.otf",
+      "to": "assets/bebas-neue-regular.woff2",
+      "before": 70364,
+      "after": 23768,
+      "glyphs": 486
+    },
+    {
+      "from": "assets/neo-otf-700.woff",
+      "to": "assets/neo-otf-700.woff2",
+      "before": 681660,
+      "after": 373592,
+      "glyphs": 12250
+    },
+    {
+      "from": "assets/freesentation-regular.ttf",
+      "to": "assets/freesentation-regular.woff2",
+      "before": 2695384,
+      "after": 836112,
+      "glyphs": 14180
+    },
+    {
+      "from": "assets/neo-otf-800.woff",
+      "to": "assets/neo-otf-800.woff2",
+      "before": 696460,
+      "after": 379756,
+      "glyphs": 12250
+    },
+    {
+      "from": "assets/helvetica-extended-medium.ttf",
+      "to": "assets/helvetica-extended-medium.woff2",
+      "before": 43356,
+      "after": 15504,
+      "glyphs": 215
+    },
+    {
+      "from": "assets/neo-otf-400.woff",
+      "to": "assets/neo-otf-400.woff2",
+      "before": 682244,
+      "after": 372780,
+      "glyphs": 12250
+    }
+  ],
+  "imageBytesBefore": 115494425,
+  "imageBytesAfter": 58019800,
+  "fontBytesBefore": 6143676,
+  "fontBytesAfter": 2681232
+}
