@@ -7,7 +7,7 @@ let next = 0;
 await Promise.all(Array.from({length: 6}, async () => {
   while (next < manifest.length) {
     const asset = manifest[next++];
-    if (!/^assets\/fica\/[a-f0-9]+\.(svg|png)$/.test(asset.path)) throw Error('Unexpected asset path');
+    if (!/^assets\/fica\/(?:[a-f0-9]+|poster-[0-9-]+)\.(svg|png)$/.test(asset.path)) throw Error('Unexpected asset path');
     let failure;
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
