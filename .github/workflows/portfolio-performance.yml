@@ -1,0 +1,35 @@
+name: Optimize portfolio without visual changes
+on:
+  push:
+    branches: [portfolio-performance]
+    paths: [scripts/optimize-portfolio.mjs, scripts/optimize-portfolio-fonts.py, scripts/qa-portfolio-performance.mjs, .github/workflows/portfolio-performance.yml]
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve exact baseline for comparisons
+        run: |
+          mkdir -p /tmp/portfolio-before
+          git archive HEAD | tar -x -C /tmp/portfolio-before
+      - run: npm install --no-save sharp esbuild playwright
+      - run: python3 -m pip install --target /tmp/portfolio-font-tools fonttools brotli
+      - run: PYTHONPATH=/tmp/portfolio-font-tools python3 scripts/optimize-portfolio-fonts.py
+      - run: node scripts/optimize-portfolio.mjs
+      - name: Compare before and after loading, idle CPU, and all project screens
+        run: |
+          python3 -m http.server 8766 --directory /tmp/portfolio-before >/tmp/portfolio-before.log 2>&1 &
+          python3 -m http.server 8765 >/tmp/portfolio-after.log 2>&1 &
+          node scripts/qa-portfolio-performance.mjs
+      - name: Save verified optimized assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html assets performance-report.json
+          git commit -m 'Losslessly optimize portfolio images, fonts, loading, and idle animation work'
+          git push
