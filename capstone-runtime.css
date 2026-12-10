@@ -6,6 +6,8 @@ html,body{margin:0;background:white;color:#000;font-family:Pretendard,Arial,sans
 .cap-stage{position:relative;width:100%;overflow:hidden}.cap-art{position:absolute;left:0;top:0;transform:scale(var(--cap-scale,1));transform-origin:0 0}.cap-art>div{width:100%;height:100%}
 .cap-art p{margin:0}.cap-art img{display:block}.cap-art video{background:transparent}
 [data-motion-target]{animation-play-state:paused!important}.is-playing [data-motion-target]{animation-play-state:running!important}
+[data-name="Infinite card track"]{animation:cap-card-loop 20s linear infinite;animation-play-state:paused;will-change:translate}.is-playing [data-name="Infinite card track"]{animation-play-state:running}
+@keyframes cap-card-loop{to{translate:0 var(--cap-loop-distance)}}
 [data-node-id="1135:4305"] [data-name="대화 목록"]{top:260px!important;transition:translate .9s cubic-bezier(.22,1,.36,1)}
 [data-node-id="1135:4305"] .opacity-0{opacity:1}
 [data-node-id="1135:4305"] [data-name="받은 메시지"],[data-node-id="1135:4305"] [data-name="보낸 메시지"]{opacity:0;translate:0 35px}

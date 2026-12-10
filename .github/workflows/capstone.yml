@@ -2,7 +2,7 @@ name: Build and verify capstone detail
 on:
   push:
     branches: [capstone-chak-detail]
-    paths: [capstone-design.json, capstone-runtime.css, capstone-runtime.js, scripts/build-capstone.mjs, scripts/qa-capstone.mjs, scripts/process-capstone-media.mjs, .github/workflows/capstone.yml, index.html]
+    paths: [capstone-design.json, capstone-runtime.css, capstone-runtime.js, scripts/build-capstone.mjs, scripts/qa-capstone.mjs, scripts/qa-capstone-media.mjs, scripts/process-capstone-media.mjs, .github/workflows/capstone.yml, index.html]
 permissions:
   contents: write
 jobs:
@@ -20,6 +20,14 @@ jobs:
         run: |
           python3 -m http.server 8765 >/tmp/capstone-server.log 2>&1 &
           node scripts/qa-capstone.mjs
+      - name: Optimize approved draft video assets and compare formats
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/process-capstone-media.mjs
+      - name: Verify actual playback and lazy video requests
+        run: |
+          python3 -m http.server 8766 >/tmp/capstone-media-server.log 2>&1 &
+          node scripts/qa-capstone-media.mjs
       - name: Save static capstone assets
         run: |
           git config user.name 'github-actions[bot]'
