@@ -1,0 +1,31 @@
+name: Build and verify capstone detail
+on:
+  push:
+    branches: [capstone-chak-detail]
+    paths: [capstone-design.json, capstone-runtime.css, capstone-runtime.js, scripts/build-capstone.mjs, scripts/qa-capstone.mjs, scripts/process-capstone-media.mjs, .github/workflows/capstone.yml, index.html]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save esbuild react react-dom cheerio sharp tailwindcss @tailwindcss/cli playwright
+      - name: Compile original design into static HTML and CSS
+        run: node scripts/build-capstone.mjs
+      - name: Validate capstone layout
+        run: |
+          python3 -m http.server 8765 >/tmp/capstone-server.log 2>&1 &
+          node scripts/qa-capstone.mjs
+      - name: Save static capstone assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/chak
+          if ! git diff --cached --quiet; then
+            git commit -m 'Compile capstone showcase with original optimized design assets'
+            git push
+          fi

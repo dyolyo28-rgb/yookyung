@@ -1,0 +1,16 @@
+html,body{margin:0;background:white;color:#000;font-family:Pretendard,Arial,sans-serif;overflow-x:hidden}body{container-type:inline-size}
+.cap-content{padding:2.239583cqw 1.875cqw 6cqw}
+.cap-description{width:49.350649%;font-size:1.041667cqw;line-height:1.5;letter-spacing:-.02em;margin:0 0 2.5cqw}
+.cap-description h3{font:inherit;font-weight:600;margin:0 0 .625cqw}.cap-description p{margin:0}
+.cap-group{display:grid;gap:1.25cqw;margin-bottom:2.5cqw}.cap-group:last-child{margin-bottom:0}
+.cap-stage{position:relative;width:100%;overflow:hidden}.cap-art{position:absolute;left:0;top:0;transform:scale(var(--cap-scale,1));transform-origin:0 0}.cap-art>div{width:100%;height:100%}
+.cap-art p{margin:0}.cap-art img{display:block}.cap-art video{background:transparent}
+[data-motion-target]{animation-play-state:paused!important}.is-playing [data-motion-target]{animation-play-state:running!important}
+[data-node-id="1135:4305"] [data-name="대화 목록"]{top:260px!important;transition:translate .9s cubic-bezier(.22,1,.36,1)}
+[data-node-id="1135:4305"] .opacity-0{opacity:1}
+[data-node-id="1135:4305"] [data-name="받은 메시지"],[data-node-id="1135:4305"] [data-name="보낸 메시지"]{opacity:0;translate:0 35px}
+.is-playing [data-node-id="1135:4305"] [data-name="받은 메시지"],.is-playing [data-node-id="1135:4305"] [data-name="보낸 메시지"]{animation:cap-message 7s cubic-bezier(.22,1,.36,1) infinite}
+.is-playing [data-node-id="1135:4305"] [data-name="보낸 메시지"]{animation-delay:1.1s}
+@keyframes cap-message{0%,3%{opacity:0;translate:0 35px}13%,84%{opacity:1;translate:0 0}96%,100%{opacity:0;translate:0 -16px}}
+@media(max-width:760px){.cap-description{width:100%;font-size:12px;margin-bottom:20px}.cap-description h3{margin-bottom:8px}.cap-content{padding-top:30px}.cap-group{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){[data-motion-target],.is-playing [data-motion-target]{animation:none!important}.is-playing [data-node-id="1135:4305"] [data-name="받은 메시지"],.is-playing [data-node-id="1135:4305"] [data-name="보낸 메시지"]{animation:none;opacity:1;translate:none}}
