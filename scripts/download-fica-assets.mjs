@@ -14,7 +14,7 @@ await Promise.all(Array.from({length: 6}, async () => {
         const response = await fetch(asset.url, {signal: AbortSignal.timeout(60000)});
         if (!response.ok) throw Error('HTTP ' + response.status);
         const bytes = Buffer.from(await response.arrayBuffer());
-        if (asset.path.endsWith('.png') && bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw Error('Invalid PNG');
+        if (asset.path.endsWith('.png')) { const head=bytes.subarray(0,16); const valid=head.subarray(0,8).toString('hex')==='89504e470d0a1a0a'||head.subarray(0,3).toString('hex')==='ffd8ff'||(head.toString('ascii',0,4)==='RIFF'&&head.toString('ascii',8,12)==='WEBP')||head.toString('ascii',0,3)==='GIF'; if(!valid) throw Error('Unsupported image signature '+head.toString('hex')); }
         if (asset.path.endsWith('.svg') && !bytes.toString('utf8').includes('<svg')) throw Error('Invalid SVG');
         await fs.mkdir(path.dirname(asset.path), {recursive:true});
         await fs.writeFile(asset.path, bytes);

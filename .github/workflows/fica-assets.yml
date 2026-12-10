@@ -5,6 +5,7 @@ on:
     paths:
       - assets/fica/asset-manifest.json
       - assets/fica/*.gif
+      - scripts/download-fica-assets.mjs
       - .github/workflows/fica-assets.yml
 permissions:
   contents: write
