@@ -4,6 +4,7 @@ html:has(body.viewing-work){scrollbar-width:none}html:has(body.viewing-work)::-w
 .work-heading{box-sizing:border-box;width:calc(100% - var(--work-sidebar));margin:0;padding:var(--work-top) 0 0 var(--work-edge);font-family:Portfolio Helvetica Roman,Helvetica,Arial,sans-serif;font-size:clamp(40px,3.854167vw,74px);font-weight:400;line-height:1.11;letter-spacing:-.03em;outline:none}
 .work-header{display:none}
 .work-layout{display:block;width:calc(100% - var(--work-sidebar));max-width:none;margin:0;padding:clamp(12px,.930208vw,17.86px) clamp(16px,1.25vw,24px) 110px var(--work-edge)}
+.work-layout>*{min-width:0}
 .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,1.25vw,24px);row-gap:clamp(28px,1.875vw,36px)}
 .work-thumb,.work-card:first-child .work-thumb{border-radius:0;aspect-ratio:756/427}
 .work-card:nth-child(n+5) .work-thumb{border-radius:clamp(12px,1.041667vw,20px)}
