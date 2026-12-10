@@ -1,0 +1,74 @@
+[
+  {
+    "hash": "b58ae7f678a9283c0a0419bf05835be436477841",
+    "original": 45936192,
+    "optimized": 4329731,
+    "duration": 25.166667,
+    "width": 540,
+    "height": 960
+  },
+  {
+    "hash": "995963763e2d24059885e3b8d59a7f976a999548",
+    "original": 29764143,
+    "optimized": 5930944,
+    "duration": 17.75,
+    "width": 540,
+    "height": 960
+  },
+  {
+    "hash": "ea7c9b44a554532c0a42d7a5fcae6f0624bba816",
+    "original": 11601054,
+    "optimized": 1297555,
+    "duration": 14.291667,
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "hash": "541c4de0fe0025509831d923c8bd7345815bdad9",
+    "original": 17215494,
+    "optimized": 2490614,
+    "duration": 10.333333,
+    "width": 540,
+    "height": 960
+  },
+  {
+    "hash": "0e87a19214b9746a063baba07b0ba15efecc8edc",
+    "original": 1620962,
+    "optimized": 1609021,
+    "duration": 15.375,
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "hash": "b1a1ef99fb2538772a3c9ac1744dd9c82f0ff70d",
+    "original": 1384937,
+    "optimized": 1187083,
+    "duration": 12.416667,
+    "width": 1280,
+    "height": 640
+  },
+  {
+    "hash": "ba0a671c9d56237eac693b4cf72797df62c57bdc",
+    "original": 458169,
+    "optimized": 264045,
+    "duration": 7.916667,
+    "width": 540,
+    "height": 1178
+  },
+  {
+    "hash": "fb61d452983fdb1fb239cf16104be125cd9a5c56",
+    "original": 342846,
+    "optimized": 260162,
+    "duration": 5.208333,
+    "width": 540,
+    "height": 1178
+  },
+  {
+    "hash": "915501cfe62aad85b0bdfa56868ed1ee1adac850",
+    "original": 636926,
+    "optimized": 217332,
+    "duration": 7.333333,
+    "width": 332,
+    "height": 720
+  }
+]
