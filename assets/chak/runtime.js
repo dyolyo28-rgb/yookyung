@@ -33,7 +33,10 @@ document.querySelectorAll('[data-node-id="1143:8437"]').forEach(bar=>{
 });
 const resize=()=>{stages.forEach(s=>s.style.setProperty('--cap-scale',s.clientWidth/1848));tabs.forEach(t=>t.place());parent.postMessage({type:'chak-height',height:Math.ceil(document.querySelector('.cap-content').getBoundingClientRect().height)},location.origin);};
 new ResizeObserver(resize).observe(document.body);document.fonts.ready.then(resize);addEventListener('load',resize);
+let lastLogoViewport={top:0,bottom:0,active:false};
 const update=({top,bottom,active})=>{
+ lastLogoViewport={top,bottom,active};
+ document.querySelectorAll('.cap-logo-motion').forEach(frame=>{const b=frame.getBoundingClientRect();frame.contentWindow?.postMessage({type:'chak-logo-visibility',visible:!!active&&b.bottom>top&&b.top<bottom},location.origin);});
  stages.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle('is-playing',!!active&&b.bottom>top&&b.top<bottom);});
  for(const gif of document.querySelectorAll('[data-gif-src]')){const b=gif.getBoundingClientRect();if(active&&b.bottom>top-400&&b.top<bottom+400&&gif.dataset.gifSrc){gif.src=gif.dataset.gifSrc;delete gif.dataset.gifSrc;}}
  chatLoops.forEach(({root,animations})=>{const b=root.getBoundingClientRect(),visible=active&&b.bottom>top&&b.top<bottom;animations.forEach(a=>{if(visible&&a.playState==='paused')a.play();else if(!visible)a.pause();});});
@@ -42,5 +45,6 @@ const update=({top,bottom,active})=>{
 };
 addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='chak-viewport')return;update(e.data);});
 if(parent===window){const standalone=()=>update({top:0,bottom:innerHeight,active:true});addEventListener('scroll',standalone,{passive:true});standalone();}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.type==='chak-logo-ready'&&[...document.querySelectorAll('.cap-logo-motion')].some(f=>f.contentWindow===e.source))update(lastLogoViewport);});
 resize();
 })();

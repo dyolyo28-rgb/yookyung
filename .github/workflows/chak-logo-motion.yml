@@ -1,0 +1,19 @@
+name: Verify Chak logo motion integration
+on:
+  push:
+    branches: [chak-logo-motion-integration]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright sharp
+      - name: Compare original SVG motion and verify entry playback
+        run: |
+          python3 -m http.server 8765 >/tmp/chak-server.log 2>&1 &
+          node qa/logo-motion.mjs
