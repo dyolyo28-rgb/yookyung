@@ -1,0 +1,31 @@
+name: Restore original Chak motion and media
+on:
+  push:
+    branches: [chak-restore-motion-media]
+    paths: [scripts/restore-chak.mjs, scripts/restore-chak-qa.mjs, hand-original.css, .github/workflows/chak-restore.yml]
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save cheerio sharp playwright
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Convert actual More Than a Record phone recording to GIF
+        run: ffmpeg -i assets/chak/915501cfe62aad85b0bdfa56868ed1ee1adac850.mp4 -vf "fps=14,scale=332:-1:flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=sierra2_4a" -loop 0 assets/chak/more-phone.gif
+      - run: node scripts/restore-chak.mjs
+      - name: Verify original high-five, GIF, phone videos, and navigation
+        run: |
+          python3 -m http.server 8765 >/tmp/chak-server.log 2>&1 &
+          node scripts/restore-chak-qa.mjs
+      - name: Save verified static site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/chak index.html
+          git commit -m 'Restore Figma high-five motion, phone GIF, and original video screens'
+          git push
