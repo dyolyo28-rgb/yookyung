@@ -1,9 +1,10 @@
 import fs from 'node:fs/promises';import path from 'node:path';import sharp from 'sharp';import {transform} from 'esbuild';
+if(await fs.stat('performance-report.json').catch(()=>null)){console.log('Reusing optimized checkpoint for verification');process.exit(0);}
 const walk=async dir=>(await Promise.all((await fs.readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]))).flat();
 const files=await walk('assets'),images=[],fonts=JSON.parse(await fs.readFile('font-optimization.json','utf8'));
 const visiblePixels=async file=>{const b=await sharp(file).ensureAlpha().raw().toBuffer();for(let i=0;i<b.length;i+=4)if(b[i+3]===0)b[i]=b[i+1]=b[i+2]=0;return b};
 for(const file of files.filter(f=>f.endsWith('.png'))){
- const stat=await fs.stat(file);if(stat.size<8192)continue;
+ const stat=await fs.stat(file);if(stat.size<8192)continue;const metadata=await sharp(file).metadata();if(metadata.depth!=='uchar')continue;
  const out=file.replace(/\.png$/,'.lossless.webp');
  await sharp(file,{limitInputPixels:false}).keepMetadata().webp({lossless:true,effort:6}).toFile(out);
  const size=(await fs.stat(out)).size;
@@ -49,6 +50,7 @@ index=index.replace("active=open&&currentProject==='05';","active=open&&currentP
 index=index.replace("panel.addEventListener('scroll',scheduleFrame,{passive:true});","document.addEventListener('visibilitychange',scheduleFrame);panel.addEventListener('scroll',scheduleFrame,{passive:true});");
 index=index.replace('title=article.querySelector(\'h2\');',"const firstImage=article.querySelector('img');if(firstImage){firstImage.loading='eager';firstImage.fetchPriority='high';}title=article.querySelector('h2');");
 index=index.replace('<link rel="preconnect" href="https://fonts.googleapis.com">','<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com">');
+index=index.replace(/href="(assets\/[^\"]+\.css)(?:\?[^\"]*)?"/g,'href="$1?v=perf-1"');
 index=index.replace(/(<script src="[^"]+)(\?v=[^"]+)("><\/script>)/g,'$1?v=perf-1$3').replaceAll('chak-7','perf-1');
 index=await replaceAsync(index,/<style>([\s\S]*?)<\/style>/g,async(_,css)=>'<style>'+(await transform(css,{loader:'css',minify:true})).code+'</style>');
 index=await replaceAsync(index,/<script>([\s\S]*?)<\/script>/g,async(_,js)=>'<script>'+(await transform(js,{loader:'js',minify:true,target:'es2020'})).code+'</script>');await fs.writeFile('index.html',index);

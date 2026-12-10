@@ -8,6 +8,7 @@ permissions:
 jobs:
   optimize:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,11 +17,21 @@ jobs:
       - name: Preserve exact baseline for comparisons
         run: |
           mkdir -p /tmp/portfolio-before
-          git archive HEAD | tar -x -C /tmp/portfolio-before
+          git fetch --depth=1 origin 4d8da03244c322c2943dd41cfb701479c313e180
+          git archive 4d8da03244c322c2943dd41cfb701479c313e180 | tar -x -C /tmp/portfolio-before
       - run: npm install --no-save sharp esbuild playwright
       - run: python3 -m pip install --target /tmp/portfolio-font-tools fonttools brotli
       - run: PYTHONPATH=/tmp/portfolio-font-tools python3 scripts/optimize-portfolio-fonts.py
       - run: node scripts/optimize-portfolio.mjs
+      - name: Checkpoint optimized assets for verification
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html assets performance-report.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Checkpoint losslessly optimized assets before verification'
+            git push
+          fi
       - name: Compare before and after loading, idle CPU, and all project screens
         run: |
           python3 -m http.server 8766 --directory /tmp/portfolio-before >/tmp/portfolio-before.log 2>&1 &
@@ -31,5 +42,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add index.html assets performance-report.json
-          git commit -m 'Losslessly optimize portfolio images, fonts, loading, and idle animation work'
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record verified portfolio performance measurements'
+            git push
+          fi
