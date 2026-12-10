@@ -470,5 +470,45 @@
   "imageBytesBefore": 115494425,
   "imageBytesAfter": 58019800,
   "fontBytesBefore": 6143676,
-  "fontBytesAfter": 2681232
+  "fontBytesAfter": 2681232,
+  "measurements": {
+    "main": {
+      "before": {
+        "bytes": 5133887,
+        "requests": 25,
+        "idleFrames": 61
+      },
+      "after": {
+        "bytes": 255016,
+        "requests": 12,
+        "idleFrames": 0
+      }
+    }
+  },
+  "visualComparisons": [
+    {
+      "hash": "#main",
+      "ratio": 0.0000014467592592592592
+    },
+    {
+      "hash": "#work",
+      "ratio": 0
+    },
+    {
+      "hash": "#work-01-detail",
+      "ratio": 0
+    },
+    {
+      "hash": "#work-02-detail",
+      "ratio": 0
+    },
+    {
+      "hash": "#work-07-detail",
+      "ratio": 0
+    },
+    {
+      "hash": "#work-05-detail",
+      "ratio": 0.001641836071660633
+    }
+  ]
 }
