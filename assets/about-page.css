@@ -33,6 +33,6 @@ body.viewing-about>.site-footer{display:block}
 
 .about-content,.about-info-block,.about-table,.about-table dt,.about-table dd{min-width:0}
 .about-expertise h2{align-self:start;line-height:1.2;overflow:visible}
-.about-expertise .about-table>div{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:20px;height:auto;min-height:2.96875vw}
+.about-expertise .about-table>div{height:auto;min-height:2.96875vw}
 .about-expertise .about-table dt,.about-expertise .about-table dd{white-space:normal;overflow-wrap:break-word;line-height:1.6}
-@media(max-width:760px){.about-expertise .about-table>div{grid-template-columns:minmax(110px,1fr) minmax(0,1.65fr);gap:16px;min-height:54px}}
+@media(max-width:760px){.about-expertise .about-table>div{min-height:54px}}
