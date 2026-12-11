@@ -1,0 +1,473 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="./display-fit.js?v=stable-37"></script><link rel="preload" href="./assets/PretendardVariable.ttf" as="font" type="font/ttf" crossorigin><title>ROVE · 자원 체험</title><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./prototype.css?v=stable-37"><script src="./prototype.js?v=ambient-38" defer></script></head><body data-screen="resource"><main class="prototype-stage" aria-label="ROVE 자원 대시보드"><div class="prototype-canvas" style="background-color:#f8f7f3;overflow:clip;position:relative;border-radius:32px;width:100%;height:100%" data-node-id="965:1550" data-name="자원 / 전력 · 최종 화면">
+      <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;left:129px;top:44px" data-node-id="965:1562" data-name="차량·전원 상태">
+        <div style="align-content:stretch;display:flex;gap:7px;align-items:center;position:relative;flex-shrink:0" data-node-id="965:1563" data-name="차량 상태 · 주차 중">
+          <div style="position:relative;flex-shrink:0;width:20px;height:20px" data-node-id="965:1564" data-name="주차 중 아이콘">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:20px;height:20px" src="./assets/proto-resource-img.svg" />
+          </div>
+          <p style="word-break:break-word;font-weight:500;line-height:22px;font-style:normal;position:relative;flex-shrink:0;color:#4b473c;font-size:16px;letter-spacing:-0.32px;white-space:nowrap" data-node-id="965:1567">
+            주차 중
+          </p>
+        </div>
+      </div>
+      <div style="position:absolute;align-content:stretch;display:flex;gap:20px;align-items:center;left:calc(84.62% + 4.15px);top:40px" data-node-id="965:1568" data-name="연결 상태와 디스플레이 배터리">
+        <div style="align-content:stretch;display:flex;gap:4px;align-items:center;position:relative;flex-shrink:0" data-node-id="965:1569" data-name="전원 상태 · 외부 전원 연결">
+          <div style="position:relative;flex-shrink:0;width:20px;height:20px" data-node-id="965:1570" data-name="외부 전원 연결 아이콘">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:20px;height:20px" src="./assets/proto-resource-img1.svg" />
+          </div>
+          <p style="word-break:break-word;font-weight:500;line-height:22px;font-style:normal;position:relative;flex-shrink:0;color:#4b473c;font-size:16px;letter-spacing:-0.32px;white-space:nowrap" data-node-id="965:1572">
+            외부 전원 연결
+          </p>
+        </div>
+        <div style="align-content:stretch;display:flex;gap:3px;align-items:center;position:relative;flex-shrink:0" data-node-id="965:1573" data-name="디스플레이 배터리 · 82% 시안 예시">
+          <p style="word-break:break-word;font-weight:500;line-height:24px;font-style:normal;position:relative;flex-shrink:0;color:#4b473c;font-size:16px;letter-spacing:-0.32px;white-space:nowrap" data-node-id="965:1574">
+            82%
+          </p>
+          <div style="position:relative;flex-shrink:0;width:32px;height:32px" data-node-id="965:1575" data-name="battery-android-6">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:32px;height:32px" src="./assets/proto-resource-imgBatteryAndroid6.svg" />
+          </div>
+        </div>
+      </div>
+      <p style="word-break:break-word;position:absolute;font-weight:600;line-height:29px;left:40px;font-style:normal;color:#4b473c;font-size:22px;top:40px;letter-spacing:-0.44px;white-space:nowrap" data-node-id="965:1577">
+        00:12
+      </p>
+      <div style="position:absolute;background-color:white;border-width:1px;border-color:#e1e7e3;border-style:solid;align-content:stretch;display:flex;gap:12px;align-items:center;left:50%;padding-left:16px;padding-right:16px;padding-top:8px;padding-bottom:8px;border-radius:999px;top:27px;transform:translateX(-50%)" data-node-id="965:1578">
+        <div style="align-content:stretch;display:flex;flex-direction:column;height:48px;align-items:center;justify-content:center;padding:10px;position:relative;border-radius:999px;flex-shrink:0;width:120px" data-node-id="965:1579">
+          <p style="word-break:break-word;font-weight:500;line-height:28px;font-style:normal;position:relative;flex-shrink:0;color:#424e47;font-size:20px;letter-spacing:-0.4px;white-space:nowrap" data-node-id="965:1580">
+            홈
+          </p>
+        </div>
+        <div style="background-color:#ffe192;align-content:stretch;display:flex;flex-direction:column;height:48px;align-items:center;justify-content:center;padding:10px;position:relative;border-radius:999px;flex-shrink:0;width:120px" data-node-id="965:1581">
+          <p style="word-break:break-word;font-weight:500;line-height:28px;font-style:normal;position:relative;flex-shrink:0;font-size:20px;color:black;letter-spacing:-0.4px;white-space:nowrap" data-node-id="965:1582">
+            자원
+          </p>
+        </div>
+        <div style="align-content:stretch;display:flex;flex-direction:column;height:48px;align-items:center;justify-content:center;padding:10px;position:relative;border-radius:999px;flex-shrink:0;width:120px" data-node-id="965:1583">
+          <p style="word-break:break-word;font-weight:500;line-height:28px;font-style:normal;position:relative;flex-shrink:0;color:#424e47;font-size:20px;letter-spacing:-0.4px;white-space:nowrap" data-node-id="965:1584">
+            차량 설비
+          </p>
+        </div>
+        <div style="align-content:stretch;display:flex;flex-direction:column;height:48px;align-items:center;justify-content:center;padding:10px;position:relative;border-radius:999px;flex-shrink:0;width:120px" data-node-id="965:1585">
+          <p style="word-break:break-word;font-weight:500;line-height:28px;font-style:normal;position:relative;flex-shrink:0;color:#424e47;font-size:20px;letter-spacing:-0.4px;white-space:nowrap" data-node-id="965:1586">
+            출발 준비
+          </p>
+        </div>
+      </div>
+      <div style="position:absolute;background-color:#2e2a20;border-color:#e7e2d6;border-width:0.924px;border-style:solid;height:201px;left:40px;overflow:clip;border-radius:29.582px;top:155px;width:375px" data-node-id="965:1587">
+        <div style="position:absolute;display:contents;left:-659.12px;top:calc(100% + 23.64px)" data-node-id="965:1588">
+          <div style="position:absolute;left:-658.2px;width:226.749px;height:226.749px;top:calc(100% + 22.71px)" data-node-id="965:1589">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:226.749px;height:226.749px" src="./assets/proto-resource-imgEllipse161.svg" />
+          </div>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:22.186px;left:-585.63px;font-style:normal;color:#c8c1b0;font-size:14.791px;top:calc(100% + 157.68px);letter-spacing:-0.2958px;white-space:nowrap" data-node-id="965:1590">
+            사용 가능 시간
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:600;line-height:92.444px;left:-587.02px;font-style:normal;color:#fffcf4;font-size:62.862px;top:calc(100% + 82.8px);letter-spacing:-1.2572px;white-space:nowrap" data-node-id="965:1591">
+            17
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:36.977px;left:-517.68px;font-style:normal;color:#c8c1b0;font-size:25.884px;top:calc(100% + 123.48px);letter-spacing:-0.5177px;white-space:nowrap" data-node-id="965:1592">
+            h
+          </p>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-544.83px;width:205.06px;height:205.06px;top:calc(100% + 33.56px);transform:translateX(-50%)" data-node-id="965:1593">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 0 3.17%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="205.06" src="./assets/proto-resource-imgEllipse146.png" width="198.567" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-544.83px;width:205.06px;height:205.06px;top:calc(100% + 33.56px);transform:translateX(-50%)" data-node-id="965:1594">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 13.17% 3.67%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="178.051" src="./assets/proto-resource-imgEllipse147.png" width="197.537" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="word-break:break-word;position:absolute;display:flex;flex-direction:column;font-weight:300;justify-content:center;line-height:0;left:31.08px;font-style:normal;font-size:58px;color:white;top:145.58px;letter-spacing:-1.16px;white-space:nowrap;transform:translateY(-50%)" data-node-id="965:1595">
+          <p style="line-height:1.3">17</p>
+        </div>
+        <p style="word-break:break-word;position:absolute;font-weight:400;line-height:0;left:86.08px;font-style:normal;color:#e5e5e3;font-size:0px;top:142.08px;letter-spacing:-0.32px;white-space:pre" data-node-id="965:1596">
+          <span style="line-height:1.3;font-size:24px">h</span>
+          <span style="line-height:1.3;font-size:16px">  사용 예상 시간</span>
+        </p>
+        <div style="position:absolute;align-content:stretch;display:flex;gap:12px;align-items:center;left:31.08px;top:26.08px" data-node-id="965:1597">
+          <div style="height:22.768px;position:relative;flex-shrink:0;width:17.542px" data-node-id="965:1598" data-name="Vector">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:17.5424px;height:22.7683px" src="./assets/proto-resource-imgVector.svg" />
+          </div>
+          <p style="word-break:break-word;font-weight:600;line-height:27.733px;font-style:normal;position:relative;flex-shrink:0;font-size:22px;color:white;letter-spacing:-0.44px;white-space:nowrap" data-node-id="965:1599">
+            잔여 전력
+          </p>
+        </div>
+        <p style="word-break:break-word;position:absolute;font-weight:400;line-height:40.675px;left:280.08px;font-style:normal;font-size:30px;color:white;top:135.08px;letter-spacing:-0.6px;white-space:nowrap" data-node-id="965:1600">
+          66%
+        </p>
+      </div>
+      <div style="position:absolute;background-color:white;border-color:#e7e2d6;border-width:0.924px;border-style:solid;height:201px;left:calc(23.08% + 61.77px);overflow:clip;border-radius:29.582px;top:155px;width:365px" data-node-id="965:1601">
+        <p style="word-break:break-word;position:absolute;font-weight:600;line-height:27.733px;left:31.08px;font-style:normal;color:#29271f;font-size:22px;top:25.89px;letter-spacing:-0.44px;white-space:nowrap" data-node-id="965:1602">
+          외부 전원 공급
+        </p>
+        <div style="position:absolute;display:contents;left:-574.12px;top:calc(100% + 23.64px)" data-node-id="965:1603">
+          <div style="position:absolute;left:-573.2px;width:226.749px;height:226.749px;top:calc(100% + 22.71px)" data-node-id="965:1604">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:226.749px;height:226.749px" src="./assets/proto-resource-imgEllipse161.svg" />
+          </div>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:22.186px;left:-500.63px;font-style:normal;color:#c8c1b0;font-size:14.791px;top:calc(100% + 157.68px);letter-spacing:-0.2958px;white-space:nowrap" data-node-id="965:1605">
+            사용 가능 시간
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:600;line-height:92.444px;left:-502.02px;font-style:normal;color:#fffcf4;font-size:62.862px;top:calc(100% + 82.8px);letter-spacing:-1.2572px;white-space:nowrap" data-node-id="965:1606">
+            17
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:36.977px;left:-432.68px;font-style:normal;color:#c8c1b0;font-size:25.884px;top:calc(100% + 123.48px);letter-spacing:-0.5177px;white-space:nowrap" data-node-id="965:1607">
+            h
+          </p>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-459.83px;width:205.06px;height:205.06px;top:calc(100% + 33.56px);transform:translateX(-50%)" data-node-id="965:1608">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 0 3.17%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="205.06" src="./assets/proto-resource-imgEllipse146.png" width="198.567" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-459.83px;width:205.06px;height:205.06px;top:calc(100% + 33.56px);transform:translateX(-50%)" data-node-id="965:1609">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 13.17% 3.67%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="178.051" src="./assets/proto-resource-imgEllipse147.png" width="197.537" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="word-break:break-word;position:absolute;display:flex;flex-direction:column;font-weight:300;justify-content:center;line-height:0;left:33.49px;font-style:normal;color:#29271f;font-size:58px;top:143.58px;letter-spacing:-1.16px;white-space:nowrap;transform:translateY(-50%)" data-node-id="965:1610">
+          <p style="line-height:1.3">0.80</p>
+        </div>
+        <p style="word-break:break-word;position:absolute;font-weight:400;line-height:1.3;left:153.49px;font-style:normal;color:#716b5f;font-size:16px;top:148.08px;letter-spacing:-0.32px;white-space:nowrap" data-node-id="965:1611">
+          kW 연결됨
+        </p>
+      </div>
+      <div style="position:absolute;background-color:white;border-color:#e7e2d6;border-width:0.924px;border-style:solid;height:201px;left:calc(46.15% + 73.54px);overflow:clip;border-radius:29.582px;top:155px;width:366px" data-node-id="965:1612">
+        <p style="word-break:break-word;position:absolute;font-weight:600;line-height:27.733px;left:31.08px;font-style:normal;color:#29271f;font-size:22px;top:25.89px;letter-spacing:-0.44px;white-space:nowrap" data-node-id="965:1613">
+          생활 설비 이용
+        </p>
+        <div style="position:absolute;display:contents;left:-490.12px;top:calc(100% + 23.64px)" data-node-id="965:1614">
+          <div style="position:absolute;left:-489.2px;width:226.749px;height:226.749px;top:calc(100% + 22.71px)" data-node-id="965:1615">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:226.749px;height:226.749px" src="./assets/proto-resource-imgEllipse161.svg" />
+          </div>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:22.186px;left:-416.63px;font-style:normal;color:#c8c1b0;font-size:14.791px;top:calc(100% + 157.68px);letter-spacing:-0.2958px;white-space:nowrap" data-node-id="965:1616">
+            사용 가능 시간
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:600;line-height:92.444px;left:-418.02px;font-style:normal;color:#fffcf4;font-size:62.862px;top:calc(100% + 82.8px);letter-spacing:-1.2572px;white-space:nowrap" data-node-id="965:1617">
+            17
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:36.977px;left:-348.68px;font-style:normal;color:#c8c1b0;font-size:25.884px;top:calc(100% + 123.48px);letter-spacing:-0.5177px;white-space:nowrap" data-node-id="965:1618">
+            h
+          </p>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-375.82px;width:205.06px;height:205.06px;top:calc(100% + 33.56px);transform:translateX(-50%)" data-node-id="965:1619">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 0 3.17%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="205.06" src="./assets/proto-resource-imgEllipse146.png" width="198.567" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-375.82px;width:205.06px;height:205.06px;top:calc(100% + 33.56px);transform:translateX(-50%)" data-node-id="965:1620">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 13.17% 3.67%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="178.051" src="./assets/proto-resource-imgEllipse147.png" width="197.537" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="word-break:break-word;position:absolute;display:flex;flex-direction:column;font-weight:300;justify-content:center;line-height:0;left:33.49px;font-style:normal;color:#29271f;font-size:58px;top:143.58px;letter-spacing:-1.16px;white-space:nowrap;transform:translateY(-50%)" data-node-id="965:1621">
+          <p style="line-height:1.3">0.39</p>
+        </div>
+        <p style="word-break:break-word;position:absolute;font-weight:400;line-height:1.3;left:153.49px;font-style:normal;color:#716b5f;font-size:16px;top:148.08px;letter-spacing:-0.32px;white-space:nowrap" data-node-id="965:1622">
+          kW
+        </p>
+      </div>
+      <div style="position:absolute;background-color:white;border-color:#e7e2d6;border-width:0.924px;border-style:solid;height:201px;left:calc(69.23% + 86.31px);overflow:clip;border-radius:29.582px;top:155px;width:366px" data-node-id="965:1623">
+        <p style="word-break:break-word;position:absolute;font-weight:600;line-height:27.733px;left:31.08px;font-style:normal;color:#29271f;font-size:22px;top:25.89px;letter-spacing:-0.44px;white-space:nowrap" data-node-id="965:1624">
+          충전
+        </p>
+        <div style="position:absolute;display:contents;left:-475.12px;top:calc(100% + 23.64px)" data-node-id="965:1625">
+          <div style="position:absolute;left:-474.2px;width:226.749px;height:226.749px;top:calc(100% + 22.71px)" data-node-id="965:1626">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:226.749px;height:226.749px" src="./assets/proto-resource-imgEllipse161.svg" />
+          </div>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:22.186px;left:-401.63px;font-style:normal;color:#c8c1b0;font-size:14.791px;top:calc(100% + 157.68px);letter-spacing:-0.2958px;white-space:nowrap" data-node-id="965:1627">
+            사용 가능 시간
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:600;line-height:92.444px;left:-403.02px;font-style:normal;color:#fffcf4;font-size:62.862px;top:calc(100% + 82.8px);letter-spacing:-1.2572px;white-space:nowrap" data-node-id="965:1628">
+            17
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:36.977px;left:-333.68px;font-style:normal;color:#c8c1b0;font-size:25.884px;top:calc(100% + 123.48px);letter-spacing:-0.5177px;white-space:nowrap" data-node-id="965:1629">
+            h
+          </p>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-360.82px;width:205.06px;height:205.06px;top:calc(100% + 33.56px);transform:translateX(-50%)" data-node-id="965:1630">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 0 3.17%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="205.06" src="./assets/proto-resource-imgEllipse146.png" width="198.567" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-360.82px;width:205.06px;height:205.06px;top:calc(100% + 33.56px);transform:translateX(-50%)" data-node-id="965:1631">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 13.17% 3.67%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="178.051" src="./assets/proto-resource-imgEllipse147.png" width="197.537" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="word-break:break-word;position:absolute;display:flex;flex-direction:column;font-weight:300;justify-content:center;line-height:0;left:33.49px;font-style:normal;color:#29271f;font-size:58px;top:143.58px;letter-spacing:-1.16px;white-space:nowrap;transform:translateY(-50%)" data-node-id="965:1632">
+          <p style="line-height:1.3">0.41</p>
+        </div>
+        <p style="word-break:break-word;position:absolute;font-weight:400;line-height:1.3;left:136.08px;font-style:normal;color:#716b5f;font-size:16px;top:148.08px;letter-spacing:-0.32px;white-space:nowrap" data-node-id="965:1633">
+          kW
+        </p>
+      </div>
+      <div style="position:absolute;background-color:white;border-color:#e7e2d6;border-width:0.924px;border-style:solid;height:486px;left:calc(69.23% - 4.69px);overflow:clip;border-radius:29.582px;top:374px;width:457px" data-node-id="965:1634">
+        <p style="word-break:break-word;position:absolute;font-weight:600;line-height:27.733px;left:28.66px;font-style:normal;color:#29271f;font-size:22px;top:25.89px;letter-spacing:-0.44px;white-space:nowrap" data-node-id="965:1635">
+          사용 목록
+        </p>
+        <div style="position:absolute;display:contents;left:-659.12px;top:222.79px" data-node-id="965:1636">
+          <div style="position:absolute;left:-658.2px;width:226.749px;height:226.749px;top:223.72px" data-node-id="965:1637">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:226.749px;height:226.749px" src="./assets/proto-resource-imgEllipse161.svg" />
+          </div>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:22.186px;left:-585.63px;font-style:normal;color:#c8c1b0;font-size:14.791px;top:358.69px;letter-spacing:-0.2958px;white-space:nowrap" data-node-id="965:1638">
+            사용 가능 시간
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:600;line-height:92.444px;left:-587.02px;font-style:normal;color:#fffcf4;font-size:62.862px;top:283.81px;letter-spacing:-1.2572px;white-space:nowrap" data-node-id="965:1639">
+            17
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:36.977px;left:-517.68px;font-style:normal;color:#c8c1b0;font-size:25.884px;top:324.48px;letter-spacing:-0.5177px;white-space:nowrap" data-node-id="965:1640">
+            h
+          </p>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-544.83px;width:205.06px;height:205.06px;top:234.56px;transform:translateX(-50%)" data-node-id="965:1641">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 0 3.17%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="205.06" src="./assets/proto-resource-imgEllipse146.png" width="198.567" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-544.83px;width:205.06px;height:205.06px;top:234.56px;transform:translateX(-50%)" data-node-id="965:1642">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 13.17% 3.67%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="178.051" src="./assets/proto-resource-imgEllipse147.png" width="197.537" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="word-break:break-word;position:absolute;font-weight:400;line-height:1.3;left:29.08px;font-style:normal;color:#716b5f;font-size:16px;top:60.08px;letter-spacing:-0.32px;white-space:nowrap" data-node-id="965:1643">
+          합계 0.39 kW
+        </p>
+      </div>
+      <div style="position:absolute;background-color:white;border-color:#e7e2d6;border-width:0.924px;border-style:solid;height:486px;left:40px;overflow:clip;border-radius:29.582px;top:374px;width:1048px" data-node-id="965:1644">
+        <p style="word-break:break-word;position:absolute;font-weight:600;line-height:27.733px;left:28.66px;font-style:normal;color:#29271f;font-size:22px;top:25.89px;letter-spacing:-0.44px;white-space:nowrap" data-node-id="965:1645">
+          시간별 전력 소비
+        </p>
+        <div style="position:absolute;display:contents;left:-659.12px;top:222.79px" data-node-id="965:1646">
+          <div style="position:absolute;left:-658.2px;width:226.749px;height:226.749px;top:223.72px" data-node-id="965:1647">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:226.749px;height:226.749px" src="./assets/proto-resource-imgEllipse161.svg" />
+          </div>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:22.186px;left:-585.63px;font-style:normal;color:#c8c1b0;font-size:14.791px;top:358.69px;letter-spacing:-0.2958px;white-space:nowrap" data-node-id="965:1648">
+            사용 가능 시간
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:600;line-height:92.444px;left:-587.02px;font-style:normal;color:#fffcf4;font-size:62.862px;top:283.81px;letter-spacing:-1.2572px;white-space:nowrap" data-node-id="965:1649">
+            17
+          </p>
+          <p style="word-break:break-word;position:absolute;font-weight:500;line-height:36.977px;left:-517.68px;font-style:normal;color:#c8c1b0;font-size:25.884px;top:324.48px;letter-spacing:-0.5177px;white-space:nowrap" data-node-id="965:1650">
+            h
+          </p>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-544.83px;width:205.06px;height:205.06px;top:234.56px;transform:translateX(-50%)" data-node-id="965:1651">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 0 3.17%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="205.06" src="./assets/proto-resource-imgEllipse146.png" width="198.567" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-544.83px;width:205.06px;height:205.06px;top:234.56px;transform:translateX(-50%)" data-node-id="965:1652">
+            <div style="flex:none;transform:rotate(-90deg)">
+              <div style="position:relative;width:205.06px;height:205.06px">
+                <div style="position:absolute;inset:0 0 13.17% 3.67%">
+                  <img alt="" style="display:block;max-width:none;width:100%;height:100%" height="178.051" src="./assets/proto-resource-imgEllipse147.png" width="197.537" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="word-break:break-word;position:absolute;font-weight:400;line-height:1.3;left:29.08px;font-style:normal;color:#716b5f;font-size:16px;top:60.08px;letter-spacing:-0.32px;white-space:nowrap" data-node-id="965:1653">
+          12시간 합계 4.92 kWh
+        </p>
+        <div style="word-break:break-word;position:absolute;display:contents;font-weight:400;line-height:1.25;left:30.08px;font-style:normal;color:#716b5f;font-size:14px;top:174.08px;letter-spacing:-0.28px;white-space:nowrap" data-node-id="965:1654">
+          <p style="position:absolute;left:32px;top:411px" data-node-id="965:1655">
+            0.0
+          </p>
+          <p style="position:absolute;left:32px;top:351px" data-node-id="965:1656">
+            0.2
+          </p>
+          <p style="position:absolute;left:32px;top:291px" data-node-id="965:1657">
+            0.4
+          </p>
+          <p style="position:absolute;left:32px;top:231px" data-node-id="965:1658">
+            0.6
+          </p>
+          <p style="position:absolute;left:31px;top:175px" data-node-id="1126:11324">
+            0.8
+          </p>
+          <p style="position:absolute;left:103px;top:436px" data-node-id="965:1659">
+            13
+          </p>
+          <p style="position:absolute;left:183.36px;top:436px" data-node-id="965:1660">
+            14
+          </p>
+          <p style="position:absolute;left:263.73px;top:436px" data-node-id="965:1661">
+            15
+          </p>
+          <p style="position:absolute;left:344.09px;top:436px" data-node-id="965:1662">
+            16
+          </p>
+          <p style="position:absolute;left:424.95px;top:436px" data-node-id="965:1663">
+            17
+          </p>
+          <p style="position:absolute;left:504.82px;top:436px" data-node-id="965:1664">
+            18
+          </p>
+          <p style="position:absolute;left:585.18px;top:436px" data-node-id="965:1665">
+            19
+          </p>
+          <p style="position:absolute;left:664.55px;top:436px" data-node-id="965:1666">
+            20
+          </p>
+          <p style="position:absolute;left:745.91px;top:436px" data-node-id="965:1667">
+            21
+          </p>
+          <p style="position:absolute;left:825.27px;top:436px" data-node-id="965:1668">
+            22
+          </p>
+          <p style="position:absolute;left:905.64px;top:436px" data-node-id="965:1669">
+            23
+          </p>
+          <p style="position:absolute;left:986px;top:436px" data-node-id="965:1670">
+            00
+          </p>
+        </div>
+        <div style="position:absolute;background-color:rgba(217,213,204,0.35);height:1px;left:83.08px;top:182.08px;width:937px" data-node-id="1128:6" data-name="Grid / 0.8 kWh" ></div>
+        <div style="position:absolute;background-color:rgba(217,213,204,0.35);height:1px;left:83.08px;top:242.08px;width:937px" data-node-id="1128:5" data-name="Grid / 0.6 kWh" ></div>
+        <div style="position:absolute;background-color:rgba(217,213,204,0.35);height:1px;left:83.08px;top:302.08px;width:937px" data-node-id="1128:4" data-name="Grid / 0.4 kWh" ></div>
+        <div style="position:absolute;background-color:rgba(217,213,204,0.35);height:1px;left:83.08px;top:362.08px;width:937px" data-node-id="1128:3" data-name="Grid / 0.2 kWh" ></div>
+        <div style="position:absolute;background-color:rgba(207,201,190,0.5);height:1px;left:83.08px;top:422.08px;width:937px" data-node-id="1128:2" data-name="Grid / 0.0 kWh" ></div>
+        <div style="position:absolute;align-content:stretch;display:flex;gap:27.364px;align-items:flex-end;left:83.08px;top:185.08px" data-node-id="965:1671">
+          <div style="background-color:#f0efe9;height:118px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1672" data-name="시간별 소비량 / 13시 0.39 kWh" ></div>
+          <div style="background-color:#f0efe9;height:100px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1674" data-name="시간별 소비량 / 14시 0.33 kWh" ></div>
+          <div style="background-color:#f0efe9;height:84px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1673" data-name="시간별 소비량 / 15시 0.28 kWh" ></div>
+          <div style="background-color:#f0efe9;height:69px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1675" data-name="시간별 소비량 / 16시 0.23 kWh" ></div>
+          <div style="background-color:#f0efe9;height:92px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1676" data-name="시간별 소비량 / 17시 0.31 kWh" ></div>
+          <div style="background-color:#f0efe9;height:118px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1677" data-name="시간별 소비량 / 18시 0.39 kWh" ></div>
+          <div style="background-color:#ffe192;height:237px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1678" data-name="시간별 소비량 / 19시 0.79 kWh" ></div>
+          <div style="background-color:#f0efe9;height:199px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1679" data-name="시간별 소비량 / 20시 0.66 kWh" ></div>
+          <div style="background-color:#f0efe9;height:149px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1680" data-name="시간별 소비량 / 21시 0.50 kWh" ></div>
+          <div style="background-color:#f0efe9;height:107px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1681" data-name="시간별 소비량 / 22시 0.36 kWh" ></div>
+          <div style="background-color:#f0efe9;height:76px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1682" data-name="시간별 소비량 / 23시 0.25 kWh" ></div>
+          <div style="background-color:#f0efe9;height:130px;position:relative;border-top-left-radius:999px;border-top-right-radius:999px;flex-shrink:0;width:53px" data-node-id="965:1683" data-name="시간별 소비량 / 00시 0.43 kWh" ></div>
+        </div>
+        <div style="position:absolute;background-color:#f8f7f3;border-width:1px;border-color:#e1e7e3;border-style:solid;align-content:stretch;display:flex;gap:4.312px;height:43.125px;align-items:center;justify-content:center;left:739.08px;overflow:clip;border-radius:21.562px;top:31.08px;width:276px" data-node-id="965:1686" data-name="기간 선택">
+          <div style="background-color:#29271f;align-content:stretch;display:flex;height:34.5px;align-items:center;justify-content:center;overflow:clip;position:relative;border-radius:17.25px;flex-shrink:0;width:86.25px" data-node-id="965:1687" data-name="12시간">
+            <p style="word-break:break-word;font-weight:500;line-height:1.25;font-style:normal;position:relative;flex-shrink:0;font-size:17.25px;color:white;letter-spacing:-0.345px;white-space:nowrap" data-node-id="965:1688">
+              12시간
+            </p>
+          </div>
+          <div style="align-content:stretch;display:flex;height:34.5px;align-items:center;justify-content:center;overflow:clip;position:relative;border-radius:17.25px;flex-shrink:0;width:86.25px" data-node-id="965:1689" data-name="24시간">
+            <p style="word-break:break-word;font-weight:500;line-height:1.25;font-style:normal;position:relative;flex-shrink:0;color:#716b5f;font-size:17.25px;letter-spacing:-0.345px;white-space:nowrap" data-node-id="965:1690">
+              24시간
+            </p>
+          </div>
+          <div style="align-content:stretch;display:flex;height:34.5px;align-items:center;justify-content:center;overflow:clip;position:relative;border-radius:17.25px;flex-shrink:0;width:86.25px" data-node-id="965:1691" data-name="7일">
+            <p style="word-break:break-word;font-weight:500;line-height:1.25;font-style:normal;position:relative;flex-shrink:0;color:#716b5f;font-size:17.25px;letter-spacing:-0.345px;white-space:nowrap" data-node-id="965:1692">
+              7일
+            </p>
+          </div>
+        </div>
+        <div style="position:absolute;display:contents;left:549.26px;top:140.08px" data-node-id="1109:11309">
+          <div style="position:absolute;background-color:#29271f;align-content:stretch;display:flex;height:33px;align-items:center;justify-content:center;left:550.18px;padding:10px;border-radius:999px;top:141px;width:85px" data-node-id="1109:11307">
+            <p style="word-break:break-word;font-weight:500;line-height:1.25;font-style:normal;position:relative;flex-shrink:0;font-size:15px;color:white;letter-spacing:-0.3px;white-space:nowrap" data-node-id="1109:11306">
+              0.79 kWh
+            </p>
+          </div>
+          <div style="position:absolute;display:flex;height:7px;align-items:center;justify-content:center;left:587.18px;top:171px;width:10px" data-node-id="1109:11308">
+            <div style="flex:none;transform:rotate(180deg)">
+              <div style="height:7px;position:relative;width:10px">
+                <div style="position:absolute;bottom:25%;left:12.29%;right:12.29%;top:4.08%">
+                  <img alt="" style="display:block;max-width:none;width:7.54112px;height:4.96419px" src="./assets/proto-resource-imgPolygon1.svg" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:10px;height:52px;align-items:flex-start;left:calc(69.23% + 25.31px);overflow:clip;top:540px;width:488px" data-node-id="965:1693" data-name="냉난방">
+        <div style="word-break:break-word;align-content:stretch;display:flex;height:26px;align-items:flex-start;justify-content:space-between;line-height:1.25;font-style:normal;overflow:clip;position:relative;flex-shrink:0;width:394px;white-space:nowrap" data-node-id="965:1694" data-name="설비와 소비값">
+          <p style="font-weight:500;position:relative;flex-shrink:0;color:#29271f;font-size:20px;letter-spacing:-0.4px" data-node-id="965:1695">
+            냉난방
+          </p>
+          <p style="font-weight:400;position:relative;flex-shrink:0;color:#716b5f;font-size:18px;letter-spacing:-0.36px" data-node-id="965:1696">
+            0.24 kW · 62%
+          </p>
+        </div>
+        <div style="background-color:#f0eee8;height:8px;overflow:clip;position:relative;border-radius:4px;flex-shrink:0;width:394px" data-node-id="965:1697" data-name="소비 비중">
+          <div style="position:absolute;background-color:#29271f;height:8px;left:0;border-radius:4px;top:0;width:302.56px" data-node-id="965:1698" data-name="실제 비중 / 62%" ></div>
+        </div>
+      </div>
+      <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:10px;height:52px;align-items:flex-start;left:calc(69.23% + 25.31px);overflow:clip;top:614px;width:488px" data-node-id="965:1699" data-name="냉장고">
+        <div style="word-break:break-word;align-content:stretch;display:flex;height:26px;align-items:flex-start;justify-content:space-between;line-height:1.25;font-style:normal;overflow:clip;position:relative;flex-shrink:0;width:394px;white-space:nowrap" data-node-id="965:1700" data-name="설비와 소비값">
+          <p style="font-weight:500;position:relative;flex-shrink:0;color:#29271f;font-size:20px;letter-spacing:-0.4px" data-node-id="965:1701">
+            냉장고
+          </p>
+          <p style="font-weight:400;position:relative;flex-shrink:0;color:#716b5f;font-size:18px;letter-spacing:-0.36px" data-node-id="965:1702">
+            0.09 kW · 23%
+          </p>
+        </div>
+        <div style="background-color:#f0eee8;height:8px;overflow:clip;position:relative;border-radius:4px;flex-shrink:0;width:394px" data-node-id="965:1703" data-name="소비 비중">
+          <div style="position:absolute;background-color:#29271f;height:8px;left:0;border-radius:4px;top:0;width:112.24px" data-node-id="965:1704" data-name="실제 비중 / 23%" ></div>
+        </div>
+      </div>
+      <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:10px;height:52px;align-items:flex-start;left:calc(69.23% + 25.31px);overflow:clip;top:688px;width:488px" data-node-id="965:1705" data-name="조명">
+        <div style="word-break:break-word;align-content:stretch;display:flex;height:26px;align-items:flex-start;justify-content:space-between;line-height:1.25;font-style:normal;overflow:clip;position:relative;flex-shrink:0;width:394px;white-space:nowrap" data-node-id="965:1706" data-name="설비와 소비값">
+          <p style="font-weight:500;position:relative;flex-shrink:0;color:#29271f;font-size:20px;letter-spacing:-0.4px" data-node-id="965:1707">
+            조명
+          </p>
+          <p style="font-weight:400;position:relative;flex-shrink:0;color:#716b5f;font-size:18px;letter-spacing:-0.36px" data-node-id="965:1708">
+            0.04 kW · 10%
+          </p>
+        </div>
+        <div style="background-color:#f0eee8;height:8px;overflow:clip;position:relative;border-radius:4px;flex-shrink:0;width:394px" data-node-id="965:1709" data-name="소비 비중">
+          <div style="position:absolute;background-color:#29271f;height:8px;left:0;border-radius:4px;top:0;width:48.8px" data-node-id="965:1710" data-name="실제 비중 / 10%" ></div>
+        </div>
+      </div>
+      <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:10px;height:52px;align-items:flex-start;left:calc(69.23% + 25.31px);overflow:clip;top:762px;width:488px" data-node-id="965:1711" data-name="기타 설비">
+        <div style="word-break:break-word;align-content:stretch;display:flex;height:26px;align-items:flex-start;justify-content:space-between;line-height:1.25;font-style:normal;overflow:clip;position:relative;flex-shrink:0;width:394px;white-space:nowrap" data-node-id="965:1712" data-name="설비와 소비값">
+          <p style="font-weight:500;position:relative;flex-shrink:0;color:#29271f;font-size:20px;letter-spacing:-0.4px" data-node-id="965:1713">
+            기타 설비
+          </p>
+          <p style="font-weight:400;position:relative;flex-shrink:0;color:#716b5f;font-size:18px;letter-spacing:-0.36px" data-node-id="965:1714">
+            0.02 kW · 5%
+          </p>
+        </div>
+        <div style="background-color:#f0eee8;height:8px;overflow:clip;position:relative;border-radius:4px;flex-shrink:0;width:394px" data-node-id="965:1715" data-name="소비 비중">
+          <div style="position:absolute;background-color:#29271f;height:8px;left:0;border-radius:4px;top:0;width:24.4px" data-node-id="965:1716" data-name="실제 비중 / 5%" ></div>
+        </div>
+      </div>
+    </div></main></body></html>

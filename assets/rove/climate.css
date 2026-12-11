@@ -1,0 +1,22 @@
+body {margin:0;background:#eae8e3;overflow:hidden}
+body.is-embedded {background:#f7f6f4}
+body.is-embedded .climate-canvas {border-width:0!important}
+.climate-stage {width:100vw;height:100svh;display:grid;place-items:center;overflow:hidden}
+.climate-canvas {width:1792px!important;height:1008px!important;flex:none;transform:scale(var(--climate-scale,1));transform-origin:center;position:absolute!important;line-height:1.5;--flow-amplitude:4px;--flow-opacity:.8;--glow-opacity:.3}
+.climate-canvas p {margin:0}
+.climate-canvas button {font-family:inherit;cursor:pointer}
+.climate-canvas button:not([style*="border"]) {border:0}
+.climate-canvas button:focus-visible {outline:4px solid #aa882e;outline-offset:5px}
+.climate-canvas button:disabled {cursor:default;opacity:.4}
+.climate-canvas [data-node-id="1109:9670"] {width:190px;flex-shrink:0;text-align:center;font-variant-numeric:proportional-nums lining-nums;letter-spacing:-.025em}
+.climate-canvas [data-node-id="1109:9666"] {gap:34px!important;width:380px!important}
+.airflow-path {opacity:var(--flow-opacity);transition:opacity .45s ease;pointer-events:none}
+.airflow-glow {opacity:var(--glow-opacity);filter:brightness(1.15) saturate(1.05);mask-image:linear-gradient(to bottom,transparent 20%,#000 43%,#000 53%,transparent 72%);-webkit-mask-image:linear-gradient(to bottom,transparent 20%,#000 43%,#000 53%,transparent 72%);mask-size:100% 280%;-webkit-mask-size:100% 280%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;animation:airflow-stream 7s linear infinite}
+@keyframes airflow-stream {from{mask-position:50% 140%;-webkit-mask-position:50% 140%}to{mask-position:50% -60%;-webkit-mask-position:50% -60%}}
+.climate-off .airflow-path {opacity:0}
+.climate-announcement {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){.airflow-path,.airflow-glow{animation:none!important}}
+.climate-canvas button {appearance:none;padding:0;background:transparent;line-height:inherit}
+
+html.is-embedded body{background:#f7f6f4}
+html.is-embedded .climate-canvas{border-width:0!important}

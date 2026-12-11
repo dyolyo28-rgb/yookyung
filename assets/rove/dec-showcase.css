@@ -1,0 +1,55 @@
+.story {height:440vh;height:440svh}
+.stage .photo {z-index:0;isolation:isolate}
+.stage .cards {z-index:1}
+.stage .headline {z-index:2}
+.stage .header {z-index:3}
+.card {overflow:hidden}
+.card img {width:100%;height:100%;object-fit:cover}
+.photo .hero-video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.new-showcase {position:relative;width:100%;overflow:clip;background:#fff}
+.new-canvas {position:absolute;left:0;top:0;width:1920px;height:11548.536px;transform-origin:top left}
+.showcase-block {position:absolute}
+.showcase-block>div {width:100%;height:100%}
+.new-showcase p {margin:0}
+.new-showcase img {display:block}
+[data-node-id="1087:7197"] {background-image:linear-gradient(202.9deg,#ffe08f 2.842%,white 91.575%)}
+[data-node-id="1087:7200"] {background-image:linear-gradient(220.196deg,#ffe08f 2.842%,white 91.575%)}
+.type-line {position:relative;display:inline-block;text-decoration:none!important}
+.type-line::after {content:"";position:absolute;left:0;bottom:-3px;width:100%;height:3px;background:currentColor;transform:scaleX(0);transform-origin:left}
+.typing-complete .type-line::after {transform:scaleX(1);transition:transform .65s cubic-bezier(.2,.6,.3,1)}
+.typing-character {opacity:0}
+.typing-character.visible {opacity:1}
+.live-gauge {position:absolute;pointer-events:none}
+.live-gauge circle {fill:none;stroke-width:9;stroke-linecap:round;transform:rotate(135deg);transform-origin:50% 50%}
+.live-gauge .gauge-track {stroke:#514a38}
+.live-gauge .gauge-fill {stroke:var(--gauge-color,#ffe08f)}
+.gauge-time {position:absolute;display:flex;align-items:baseline;justify-content:center;gap:5px;line-height:88.54px;height:88.54px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--gauge-color,#fffcf4)}
+.gauge-time strong {font-size:63.13px;font-weight:600}
+.gauge-time span {font-size:23.148px;font-weight:500}
+.live-gauge circle.gauge-track {stroke-dasharray:75 100}
+.graphic-track {position:absolute;display:flex;gap:59px;left:-454px;top:150px;width:max-content;will-change:transform}
+.graphic-slide {position:relative;width:575px;height:239px;flex:none}
+.graphic-inner {position:absolute;left:0;top:0;width:884px;height:494px}
+@media(prefers-reduced-motion:reduce){.typing-character{opacity:1}.type-line::after{transform:scaleX(1)}}
+/* Keep the percentage and quantity together as their values change. */
+.resource-remaining {position:absolute;top:124.5px;display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.resource-remaining>p {position:static!important;letter-spacing:0!important;word-spacing:0;line-height:42.797px!important;font-kerning:normal;font-variant-numeric:lining-nums tabular-nums}
+[data-node-id="1087:7206"],[data-node-id="1087:7207"] {letter-spacing:-.02em!important;word-spacing:0;font-kerning:normal}
+[data-node-id="1087:7364"]>div {transform:rotate(180deg) scaleY(-1)!important}
+[data-node-id="1101:9483"] {isolation:isolate}
+[data-node-id="1087:7345"],[data-node-id="1087:7348"],[data-node-id="1087:7351"] {z-index:2}
+[data-node-id="1087:7344"]::after,[data-node-id="1087:7350"]::after,[data-node-id="1087:7347"]::after {content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.38));border-radius:0 0 32px 32px;pointer-events:none}
+/* Proportional numerals keep 1, 0 and the decimal point naturally spaced. */
+.gauge-time {gap:4px;font-variant-numeric:proportional-nums lining-nums;font-feature-settings:"pnum" 1,"tnum" 0;font-kerning:normal}
+.gauge-time strong {letter-spacing:-.03em;word-spacing:0;font-variant-numeric:proportional-nums lining-nums;font-feature-settings:"pnum" 1,"tnum" 0;font-kerning:normal}
+.gauge-time span {letter-spacing:0}
+[data-node-id="1087:7373"] {border-radius:20px;overflow:hidden;isolation:isolate}
+[data-node-id="1087:7373"] video {border-radius:inherit}
+.solution-line {overflow:hidden;padding:.08em 0 .05em;margin:-.08em 0 -.05em!important}
+.solution-reveal {display:inline-block;will-change:transform,filter}
+.solution-type-line {white-space:pre}
+.solution-type-character {position:relative;visibility:hidden}
+.solution-type-character.is-written {visibility:visible}
+.typing-caret::after {content:"";position:absolute;right:-.055em;top:.1em;width:2px;height:.88em;background:currentColor;animation:solution-caret .8s steps(1,end) infinite}
+@keyframes solution-caret {0%,49%{opacity:1}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.typing-caret::after{display:none}.solution-type-character{visibility:visible}}

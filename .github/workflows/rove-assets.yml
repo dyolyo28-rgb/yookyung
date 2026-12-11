@@ -1,0 +1,26 @@
+name: Prepare original ROVE experience assets
+on:
+  push:
+    branches: [rove-experience-20261211]
+    paths: ['assets/rove/source-assets.json', 'scripts/import-rove-assets.mjs', '.github/workflows/rove-assets.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Copy original ROVE assets and verify references
+        run: node scripts/import-rove-assets.mjs
+      - name: Save original ROVE assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/rove
+          if ! git diff --cached --quiet; then
+            git commit -m 'Copy original ROVE experience media and supporting assets'
+            git push
+          fi

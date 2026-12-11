@@ -1,0 +1,208 @@
+@font-face {
+  font-family: Pretendard;
+  src: url("./assets/PretendardVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+html { background: #fff; }
+
+body {
+  margin: 0;
+  font-family: Pretendard, "Malgun Gothic", system-ui, sans-serif;
+}
+
+.story {
+  position: relative;
+  height: 980vh;
+  height: 980svh;
+}
+
+.cue {
+  position: absolute;
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+
+.overview { top: 82vh; top: 82svh; }
+.screens { top: 174vh; top: 174svh; }
+.experience { top: 235vh; top: 235svh; }
+
+.stage {
+  --final-top: 17.22%;
+  --final-right: 34.84375%;
+  --final-bottom: 16.02%;
+  --final-left: 34.84375%;
+  --radius: clamp(10px, 1.042vw, 24px);
+  --page-gutter: 3.3333%;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.photo, .cards, .headline {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.photo { background: #707b7e; }
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cards {
+  list-style: none;
+  padding: 0;
+}
+
+.card {
+  position: absolute;
+  height: 28.4259%;
+  border-radius: var(--radius);
+  background: #d9d9d9;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.card-one { left: 3.3333%; top: 10%; width: 30.2604%; }
+.card-two { left: 11.1979%; top: 40.2778%; width: 22.3958%; }
+.card-three { left: 66.40625%; top: 36.2037%; width: 22.3958%; }
+.card-four { left: 66.40625%; top: 66.4815%; width: 30.2604%; }
+
+.headline {
+  --separation: 0;
+  --word-gap: .27em;
+  color: white;
+  font-family: Paperlogy, "Segoe UI", Arial, sans-serif;
+  font-size: 3.85417vw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
+  pointer-events: none;
+}
+
+.headline span {
+  position: absolute;
+  top: 48.98%;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.headline span:first-child {
+  left: calc((50% + .89em) * (1 - var(--separation)) + var(--page-gutter) * var(--separation));
+  transform: translate(calc(-100% * (1 - var(--separation))), -50%);
+}
+
+.headline span:last-child {
+  left: calc((50% + 1em + var(--word-gap)) * (1 - var(--separation)) + (100% - var(--page-gutter)) * var(--separation));
+  transform: translate(calc(-100% * var(--separation)), -50%);
+}
+
+.header {
+  position: absolute;
+  top: 3.24074%;
+  inset-inline: var(--page-gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  color: #fff;
+}
+
+.journey {
+  position: absolute;
+  inset: 0;
+  background: #080808;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.interior-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.model-status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 16px;
+  text-align: center;
+}
+
+.display-content {
+  position: absolute;
+  inset: 0;
+  background: #f7f6f4;
+  opacity: 0;
+}
+
+.dashboard-canvas {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  width: 1600px !important;
+  height: 900px !important;
+  transform: translate(-50%, -50%) scale(var(--dashboard-scale, 1));
+  border-radius: 0 !important;
+  font-family: Pretendard, "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+}
+
+.dashboard-canvas p { margin: 0; }
+.dashboard-canvas img { display: block; }
+
+.header a { color: inherit; text-decoration: none; }
+.header a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.header a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+.brand {
+  font: 700 clamp(14px, 1.25vw, 30px)/1 Paperlogy, Arial, sans-serif;
+  letter-spacing: -.02em;
+}
+
+.header nav {
+  display: flex;
+  gap: clamp(16px, 3.9583vw, 90px);
+  font-size: clamp(12px, .9375vw, 22px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .stage {
+    --final-top: 25%;
+    --final-right: 26%;
+    --final-bottom: 24%;
+    --final-left: 26%;
+    --page-gutter: 5%;
+  }
+
+  .header { top: 4%; }
+  .headline { font-size: 6.6vw; }
+  .card { height: 20%; }
+  .card-one { left: 5%; top: 12%; width: 18%; }
+  .card-two { left: 8%; top: 34%; width: 15%; }
+  .card-three { left: 77%; top: 51%; width: 15%; }
+  .card-four { left: 77%; top: 73%; width: 18%; }
+}
