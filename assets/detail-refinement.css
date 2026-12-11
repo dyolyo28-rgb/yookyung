@@ -1,0 +1,32 @@
+/* Hide detail scrollbars while retaining normal scrolling and the fixed ROVE viewport. */
+body.detail-open{overflow:hidden}
+.project-panel{scrollbar-width:none;scrollbar-gutter:auto;-ms-overflow-style:none}
+.project-panel::-webkit-scrollbar{display:none;width:0;height:0}
+html:has(body>.cap-content),html:has(body>.fica-stage),html:has(body>.rove-detail-content){scrollbar-width:none}
+html:has(body>.cap-content)::-webkit-scrollbar,html:has(body>.fica-stage)::-webkit-scrollbar,html:has(body>.rove-detail-content)::-webkit-scrollbar{display:none;width:0;height:0}
+/* Equal top and bottom space centers both labels and values between the rules. */
+.project-overview dl{gap:0;border-top:1px solid #bbb}
+.project-overview dl>div{align-items:center;min-height:2.65625cqw;padding:.46875cqw 0;border-bottom:1px solid #bbb}
+.project-overview dt,.project-overview dd{align-self:center;line-height:1.6}
+.project-overview.fixed-design dl{gap:0}
+.project-overview.fixed-design dl>div{min-height:51px;padding:9px 0;align-items:center}
+/* Each project keeps its existing content edges. */
+.project-body:not(.fica-body):not(.chak-body):not(.rove-body):not(.neo-body)>.project-overview{padding-inline:var(--project-pad)}
+.project-overview.neo-overview{left:120px;width:1680px;grid-template-columns:755px 810px;column-gap:115px}
+.rove-detail-content>.project-overview{padding-inline:3.333333cqw;grid-template-columns:minmax(0,828fr) minmax(0,884fr);column-gap:4.166667cqw}
+@media(min-width:651px){
+.osoi-body>.project-overview{grid-template-columns:minmax(0,755fr) minmax(0,860fr);column-gap:7.552083cqw}
+.osoi-body>.project-overview dl>div{grid-template-columns:7.1875cqw minmax(0,1fr);column-gap:4.427083cqw}
+.osoi-opening-title{left:51.041667%}
+}
+/* Compact ROVE's copy/image and chapter gaps without shortening sticky experiences. */
+.rove-detail-content .service-overview-flow{padding-top:2.5vw;margin-bottom:2.5vw}
+.rove-detail-content .service-photos-shell{margin-top:2.5vw}
+.rove-detail-content .lower-intro{margin-bottom:2.5vw}
+.rove-detail-content .experience-chapter+.experience-chapter{margin-top:2.5vw}
+@media(max-width:650px){
+.project-overview:not(.fixed-design) dl>div{min-height:44px;padding:10px 0}
+.rove-detail-content>.project-overview{grid-template-columns:1fr;gap:28px}
+.osoi-body>.project-overview{padding-inline:20px}
+.osoi-opening-title{justify-self:start;width:100%!important}
+}

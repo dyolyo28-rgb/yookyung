@@ -17,12 +17,13 @@
   overview.className='service-overview-flow';overview.removeAttribute('style');
   overview.replaceChildren(copyShell,photosShell);shell.before(overview);
   document.querySelector('.project-footer').before(filmScroll);
-  canvas.querySelectorAll('.showcase-block').forEach(block=>block.style.top=(parseFloat(block.style.top)-2475)+'px');
+  const contentBlocks=[...canvas.querySelectorAll('.showcase-block')];
   function resize() {
     const scale = shell.clientWidth / 1920;
     canvas.style.transform = "scale("+scale+")";
-    canvas.style.height='9073.536px';
-    shell.style.height = 9073.536 * scale + "px";
+    let contentHeight=0;for(const block of contentBlocks){block.style.top=contentHeight+'px';contentHeight+=(parseFloat(block.style.height)||block.offsetHeight)+48;}
+    canvas.style.height=contentHeight+'px';
+    shell.style.height=contentHeight*scale+'px';
     const nativeScale=photosShell.clientWidth/1791;
     copy.style.transform='scale('+nativeScale+')';copyShell.style.height=copyHeight*nativeScale+'px';
     photos.style.transform='scale('+nativeScale+')';photosShell.style.height=photosHeight*nativeScale+'px';
