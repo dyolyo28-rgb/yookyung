@@ -2,6 +2,7 @@ name: Verify portfolio video playback and layout
 on:
   push:
     branches: [portfolio-media-fix-20261211]
+    paths: [index.html, assets/media-playback.js, assets/about-page.css, scripts/qa-media-layout.mjs, .github/workflows/media-layout.yml]
 permissions:
   contents: write
 jobs:
@@ -12,6 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install media tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Prepare silent browser-compatible original videos
         run: |
           for name in chak nonfiction; do
