@@ -16,7 +16,7 @@
   filmSticky.append(film);filmScroll.append(filmSticky);
   overview.className='service-overview-flow';overview.removeAttribute('style');
   overview.replaceChildren(copyShell,photosShell);shell.before(overview);
-  document.querySelector('.rove-footer').before(filmScroll);
+  document.querySelector('.project-footer').before(filmScroll);
   canvas.querySelectorAll('.showcase-block').forEach(block=>block.style.top=(parseFloat(block.style.top)-2475)+'px');
   function resize() {
     const scale = shell.clientWidth / 1920;
