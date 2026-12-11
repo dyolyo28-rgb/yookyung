@@ -1,0 +1,30 @@
+[hidden]{display:none!important}
+body.viewing-about>.viewport,body.viewing-about>.trails{display:none!important}
+body.viewing-about>.main-header{width:83.125%;background:#fff}
+body.viewing-about .main-header .main,body.viewing-about .header-email{display:none}
+body.viewing-about .main-header .work{left:2.2556%;right:auto}
+body.viewing-about .main-header .about{left:7.1429%;right:auto}
+body.viewing-about .main-header .nav{font-size:clamp(12px,.833333vw,16px);top:clamp(22px,1.71875vw,33px)}
+.about-page{position:relative;display:grid;grid-template-columns:minmax(0,83.125fr) minmax(0,16.875fr);max-width:1920px;min-height:100vw;margin:0 auto;background:white;color:#000}
+.about-content{padding:clamp(100px,6.614583vw,127px) 1.50376% 0 2.25564%;min-width:0}
+.about-intro-block,.about-info-block{display:grid;grid-template-columns:50.78125% minmax(0,1fr)}
+.about-page h1,.about-page h2{font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:clamp(40px,3.854167vw,74px);letter-spacing:-.03em;line-height:1.11;margin:0}
+.about-intro-block{min-height:25vw}
+.about-intro-text{padding-right:.52vw;font-size:clamp(14px,.833333vw,16px);line-height:1.6;letter-spacing:-.02em}
+.about-intro-text p{margin:0 0 1.15em}.about-intro-text p:first-child{text-indent:9em}
+.about-info-block{border-top:1px solid #777;padding-top:.9375vw;min-height:24.21875vw}
+.about-table{margin:0;font-size:clamp(13px,.833333vw,16px);letter-spacing:-.02em;line-height:1.5}
+.about-table>div{display:grid;grid-template-columns:61.9% minmax(0,1fr);gap:12px;min-height:2.96875vw;padding:0 0 .65vw;margin-bottom:.65vw;border-bottom:1px solid #888;align-items:start}
+.about-table>div:last-child{border-bottom:0}
+.about-table dt{font-weight:700}.about-table dd{margin:0;font-family:Arial,Pretendard,sans-serif}
+.about-expertise .about-table>div{grid-template-columns:61.9% minmax(0,1fr)}
+.about-expertise .about-table dd{white-space:nowrap}
+.about-rail{position:sticky;top:0;height:100svh;border-left:1px solid #b3b3b3;display:flex;flex-direction:column;padding-top:2.34375vw;min-width:0}
+.about-brand{align-self:flex-end;margin-right:11.11%;font-family:Arial,Helvetica,sans-serif;font-size:clamp(30px,2.916667vw,56px);line-height:1;letter-spacing:-.06em;color:#000;text-decoration:none}
+.about-rail>p{font-size:clamp(10px,.833333vw,16px);line-height:1.5;letter-spacing:-.02em;text-align:right;margin:1.77vw 11.11% 0 6.17%}
+.about-contact{margin-top:auto}.about-contact>a,.about-contact>button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-top:1px solid #888;background:none;border-radius:0;padding:.6em 6.17%;min-height:2.604167vw;text-align:left;font:500 clamp(11px,.833333vw,16px)/1.6 Pretendard,Arial,sans-serif;letter-spacing:-.02em;text-decoration:none;color:#000}
+.about-contact>button:disabled{color:#000;cursor:default}
+body.viewing-about>.site-footer{display:block}
+@media(min-width:1920px){.about-page{min-height:1920px}.about-intro-block{min-height:480px}.about-info-block{min-height:465px}}
+@media(max-width:1100px) and (min-width:761px){.about-expertise .about-table dd{white-space:normal}.about-table>div,.about-expertise .about-table>div{grid-template-columns:56% minmax(0,1fr)}.about-intro-block{min-height:33vw}.about-info-block{min-height:29vw}.about-rail>p br{display:none}}
+@media(max-width:760px){body.viewing-about>.main-header{width:100%}body.viewing-about .main-header .work{left:20px}body.viewing-about .main-header .about{left:90px}.about-page{display:flex;flex-direction:column;min-height:100svh}.about-content{padding:110px 20px 64px}.about-intro-block,.about-info-block{grid-template-columns:1fr;gap:28px}.about-intro-block{min-height:0;padding-bottom:80px}.about-page h1,.about-page h2{font-size:46px}.about-intro-text p:first-child{text-indent:0}.about-info-block{min-height:0;padding-top:20px;margin-bottom:70px}.about-table{font-size:13px}.about-table>div,.about-expertise .about-table>div{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:54px;padding:12px 0;margin:0}.about-expertise .about-table dd{white-space:normal}.about-rail{position:relative;height:auto;border-left:0;padding:20px 20px 0}.about-brand{margin:0;font-size:48px;align-self:flex-start}.about-rail>p{margin:20px 0 35px;text-align:left;font-size:13px}.about-contact{margin-top:0}.about-contact>a,.about-contact>button{min-height:52px;padding:12px 0;font-size:14px}.about-contact{margin-bottom:45px}}
