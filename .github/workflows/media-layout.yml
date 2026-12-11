@@ -1,0 +1,42 @@
+name: Verify portfolio video playback and layout
+on:
+  push:
+    branches: [portfolio-media-fix-20261211]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare silent browser-compatible original videos
+        run: |
+          for name in chak nonfiction; do
+            input="assets/work-thumbnails/$name.mp4"
+            codec=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$input")
+            if [ "$codec" = "h264" ]; then
+              ffmpeg -v error -y -i "$input" -an -c:v copy -movflags +faststart "/tmp/$name.mp4"
+            else
+              ffmpeg -v error -y -i "$input" -an -c:v libx264 -crf 20 -preset veryfast -pix_fmt yuv420p -movflags +faststart "/tmp/$name.mp4"
+            fi
+            cp "/tmp/$name.mp4" "$input"
+            test -z "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$input")"
+          done
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify videos advance and text stays inside columns
+        run: |
+          python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
+          node scripts/qa-media-layout.mjs
+      - name: Save silent original media
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/work-thumbnails/chak.mp4 assets/work-thumbnails/nonfiction.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m 'Prepare silent optimized portfolio videos'
+            git push
+          fi

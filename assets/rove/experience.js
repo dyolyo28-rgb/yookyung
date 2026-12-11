@@ -74,7 +74,7 @@
       });
     }
     function holdFinal(){
-      if(hold||!active()||reduced.matches)return;
+      if(hold||!active())return;
       holdStarted=performance.now();
       hold=setTimeout(()=>{
         hold=0;remaining=2000;video.currentTime=0;play();
@@ -84,7 +84,7 @@
       if(!active()){
         clearTimeout(retry);video.pause();
         if(hold){clearTimeout(hold);hold=0;remaining=Math.max(0,remaining-(performance.now()-holdStarted));}
-      }else if(!reduced.matches){if(video.ended)holdFinal();else play();}
+      }else{if(video.ended)holdFinal();else play();}
     }
     video.addEventListener('ended',()=>{surface.dataset.playback='holding';remaining=2000;holdFinal();});
     ['loadeddata','canplay'].forEach(event=>video.addEventListener(event,sync));
