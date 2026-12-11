@@ -9,9 +9,9 @@
 .work-thumb>.motion-cover{position:absolute;inset:0;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .work-card:hover .motion-cover{transform:scale(1.018)}
 .project-hero>.motion-cover{height:auto}
-.site-footer{background:#fff;color:#000;border-top:1px solid #dedede}
+.site-footer{background:#fff;color:#000;border-top:1px solid #0000004d}
 .site-footer .footer-menu a,.site-footer .footer-social>span{color:#777}
 .site-footer .footer-menu a:hover,.site-footer .footer-menu a:focus-visible{color:#000}
 .site-footer .footer-menu-link.is-chip-active{color:transparent}
 .site-footer .footer-copyright,.site-footer .footer-back-top{color:#777}
-.project-footer{border-top:1px solid #dedede}
+.project-footer{border-top:1px solid #0000004d}
