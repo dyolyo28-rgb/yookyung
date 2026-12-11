@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+#pulse-halo {transform-origin:22px 22px;animation:halo-breathe 2.6s cubic-bezier(.4,0,.2,1) infinite;}
+@keyframes halo-breathe {0%,100%{transform:scale(.58);opacity:.24}50%{transform:scale(1);opacity:.4}}
+@media(prefers-reduced-motion:reduce){#pulse-halo{animation:none}}
+</style>
+<g id="Group 1137">
+<circle id="pulse-halo" opacity="0.4" cx="22" cy="22" r="22" fill="#FA5C40"/>
+<circle id="Ellipse 195" cx="22.0006" cy="21.9996" r="6.28571" fill="#FA5C40"/>
+</g>
+</svg>

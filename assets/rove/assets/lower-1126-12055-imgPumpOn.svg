@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="59.7987" height="33.6368" viewBox="0 0 59.7987 33.6368" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>circle{animation:knob 6s cubic-bezier(.4,0,.2,1) infinite}rect{animation:track 6s ease infinite}@keyframes knob{0%,30%,100%{transform:translateX(0)}40%,80%{transform:translateX(-26.1619px)}}@keyframes track{0%,30%,100%{fill:#ffe08f}40%,80%{fill:#b6ae9d}}@media(prefers-reduced-motion:reduce){circle,rect{animation:none}}</style><g id="Pump / on">
+<rect width="59.7987" height="33.6368" rx="16.8184" fill="#FFE08F"/>
+<circle id="Ellipse" cx="42.9803" cy="16.8184" r="13.081" fill="white"/>
+</g>
+</svg>
