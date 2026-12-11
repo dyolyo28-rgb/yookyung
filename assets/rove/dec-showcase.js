@@ -5,7 +5,6 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const overview=canvas.querySelector('.overview');
   const copy=get('1101:9470'),photos=get('1101:9483'),film=get('1087:7373');
-  const copyHeight=copy.offsetHeight,photosHeight=photos.offsetHeight;
   const copyShell=document.createElement('div'),photosShell=document.createElement('div');
   copyShell.className='service-copy-shell scroll-reveal';photosShell.className='service-photos-shell scroll-reveal';
   copy.classList.add('service-copy-native');photos.classList.add('service-photos-native');
@@ -21,14 +20,14 @@
   function resize() {
     const scale = shell.clientWidth / 1920;
     canvas.style.transform = "scale("+scale+")";
-    let contentHeight=0;for(const block of contentBlocks){block.style.top=contentHeight+'px';contentHeight+=(parseFloat(block.style.height)||block.offsetHeight)+48;}
+    let contentHeight=0;for(const block of contentBlocks){const height=block.firstElementChild.offsetHeight;block.style.height=height+'px';block.style.top=contentHeight+'px';contentHeight+=height+48;}
     canvas.style.height=contentHeight+'px';
     shell.style.height=contentHeight*scale+'px';
     const nativeScale=photosShell.clientWidth/1791;
-    copy.style.transform='scale('+nativeScale+')';copyShell.style.height=copyHeight*nativeScale+'px';
-    photos.style.transform='scale('+nativeScale+')';photosShell.style.height=photosHeight*nativeScale+'px';
+    copy.style.transform='scale('+nativeScale+')';copyShell.style.height=copy.offsetHeight*nativeScale+'px';
+    photos.style.transform='scale('+nativeScale+')';photosShell.style.height=photos.offsetHeight*nativeScale+'px';
   }
-  new ResizeObserver(resize).observe(shell);
+  const flowObserver=new ResizeObserver(resize);flowObserver.observe(shell);contentBlocks.forEach(block=>flowObserver.observe(block.firstElementChild));flowObserver.observe(copy);flowObserver.observe(photos);document.fonts.ready.then(resize);
   resize();
 
   const interiorVideo=document.createElement("video");

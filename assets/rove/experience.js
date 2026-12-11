@@ -10,11 +10,11 @@
         const scale=fit(block.clientWidth/w,block.clientHeight/h);
         native.style.transform='translate(-50%,-50%) scale('+scale+')';
       }else{
-        const scale=block.clientWidth/w;native.style.transform='scale('+scale+')';block.style.height=h*scale+'px';
+        const scale=block.clientWidth/w;native.style.transform='scale('+scale+')';if(block.classList.contains('lower-intro'))native.style.height='auto';block.style.height=(block.classList.contains('lower-intro')?native.offsetHeight:h)*scale+'px';
       }
     });
   }
-  new ResizeObserver(resize).observe(root);addEventListener('resize',resize);resize();
+  const layoutObserver=new ResizeObserver(resize);layoutObserver.observe(root);blocks.filter(block=>block.classList.contains('lower-intro')).forEach(block=>layoutObserver.observe(block.firstElementChild));document.fonts.ready.then(resize);addEventListener('resize',resize);resize();
   // Keep embedded navigation inside each physical display and share the same controls.
   const frames=[...root.querySelectorAll('.live-prototype')];
   // Change the photographed room only; keep the physical display legible.

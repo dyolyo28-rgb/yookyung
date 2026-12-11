@@ -30,3 +30,8 @@ html:has(body>.cap-content)::-webkit-scrollbar,html:has(body>.fica-stage)::-webk
 .osoi-body>.project-overview{padding-inline:20px}
 .osoi-opening-title{justify-self:start;width:100%!important}
 }
+
+/* Editorial text blocks use content height and the same 48px gap above and below. */
+.rove-detail-content .showcase-block>div{height:auto!important;gap:48px!important}
+.rove-detail-content [data-node-id="1101:9420"],.rove-detail-content [data-node-id="1101:9428"]{gap:48px!important}
+.rove-detail-content [data-node-id="1101:9423"]{height:auto!important}
