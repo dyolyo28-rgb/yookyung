@@ -36,3 +36,8 @@ body.viewing-about>.site-footer{display:block}
 .about-expertise .about-table>div{height:auto;min-height:2.96875vw}
 .about-expertise .about-table dt,.about-expertise .about-table dd{white-space:normal;overflow-wrap:break-word;line-height:1.6}
 @media(max-width:760px){.about-expertise .about-table>div{min-height:54px}}
+
+.about-expertise .expertise-copy-line{display:block;white-space:nowrap}
+@media(min-width:761px) and (max-width:1280px){.about-info-block .about-table>div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+@media(max-width:760px){.about-info-block .about-table>div{grid-template-columns:minmax(110px,1fr) minmax(0,1.3fr)}}
+@media(max-width:359px){.about-expertise .about-table dd{font-size:12px}}
