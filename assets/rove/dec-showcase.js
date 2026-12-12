@@ -15,7 +15,7 @@
   filmSticky.append(film);filmScroll.append(filmSticky);
   overview.className='service-overview-flow';overview.removeAttribute('style');
   overview.replaceChildren(copyShell,photosShell);shell.before(overview);
-  document.querySelector('.project-footer').before(filmScroll);
+  overview.before(filmScroll);
   const contentBlocks=[...canvas.querySelectorAll('.showcase-block')];
   const targetLayouts={insights:{left:36.5,width:1847},solution:{left:46,width:1829},system:{left:37,width:1847}};
   const sectionModels=contentBlocks.map(block=>{
