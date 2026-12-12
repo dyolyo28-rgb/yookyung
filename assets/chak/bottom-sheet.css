@@ -7,12 +7,12 @@
   transform: translateY(102%);
 }
 .cap-stage.is-playing [data-node-id="1180:10865"] {
-  animation: chak-sheet-rise 5s linear infinite both;
+  animation: chak-sheet-rise 4.5s linear infinite both;
 }
 @keyframes chak-sheet-rise {
   0% { transform: translateY(102%); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
-  20%, 70% { transform: translateY(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  86%, 100% { transform: translateY(102%); }
+  22.222222%, 66.666667% { transform: translateY(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.444444%, 100% { transform: translateY(102%); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-node-id="1180:10865"] { transform: none; }
