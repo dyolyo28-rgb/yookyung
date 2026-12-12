@@ -17,10 +17,18 @@
   overview.replaceChildren(copyShell,photosShell);shell.before(overview);
   document.querySelector('.project-footer').before(filmScroll);
   const contentBlocks=[...canvas.querySelectorAll('.showcase-block')];
+  const targetLayouts={insights:{left:36.5,width:1847},solution:{left:46,width:1829},system:{left:37,width:1847}};
+  const sectionModels=contentBlocks.map(block=>{
+    const native=block.firstElementChild,nativeWidth=parseFloat(block.style.width),key=[...block.classList].find(c=>targetLayouts[c]),target=targetLayouts[key];
+    const wrap=document.createElement('div');wrap.className='rove-section-native';wrap.style.cssText='position:relative;width:'+nativeWidth+'px;transform-origin:top left';
+    block.replaceChildren(wrap);wrap.append(native);block.style.left=target.left+'px';block.style.width=target.width+'px';
+    return{block,native,wrap,scale:target.width/nativeWidth};
+  });
+
   function resize() {
     const scale = shell.clientWidth / 1920;
     canvas.style.transform = "scale("+scale+")";
-    let contentHeight=0;for(const block of contentBlocks){const height=block.firstElementChild.offsetHeight;block.style.height=height+'px';block.style.top=contentHeight+'px';contentHeight+=height+48;}
+    let contentHeight=0;for(const model of sectionModels){const height=model.wrap.offsetHeight*model.scale;model.wrap.style.transform='scale('+model.scale+')';model.block.style.height=height+'px';model.block.style.top=contentHeight+'px';contentHeight+=height+48;}
     canvas.style.height=contentHeight+'px';
     shell.style.height=contentHeight*scale+'px';
     const nativeScale=photosShell.clientWidth/1791;

@@ -1,0 +1,20 @@
+name: Verify ROVE update and shared footer
+on:
+  push:
+    branches: [portfolio-rove-layout-2-20261212]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify ROVE video, margins, subtitle removal, Chak background and footer parity
+        run: |
+          python3 -m http.server 8765 >/tmp/portfolio-server.log 2>&1 &
+          node scripts/qa-rove-layout-2.mjs

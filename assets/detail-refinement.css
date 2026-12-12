@@ -35,3 +35,11 @@ html:has(body>.cap-content)::-webkit-scrollbar,html:has(body>.fica-stage)::-webk
 .rove-detail-content .showcase-block>div{height:auto!important;gap:48px!important}
 .rove-detail-content [data-node-id="1101:9420"],.rove-detail-content [data-node-id="1101:9428"]{gap:48px!important}
 .rove-detail-content [data-node-id="1101:9423"]{height:auto!important}
+
+/* Updated ROVE editorial frame: reduced insets and the same 48px rhythm. */
+.rove-detail-content>.project-overview{padding-inline:1.875cqw;grid-template-columns:minmax(0,758fr) minmax(0,911fr);column-gap:9.322917cqw}
+.rove-detail-content .service-copy-shell,.rove-detail-content .service-photos-shell{width:95.208333%}
+.rove-detail-content .lower-inset{width:calc(100% - 3.75vw)}
+.rove-section-native>div{height:auto!important;gap:48px!important}
+.rove-detail-content>.project-hero .motion-cover-rove>.motion-cover-overlay{width:10.833333%}
+@media(max-width:650px){.rove-detail-content>.project-overview{grid-template-columns:1fr;column-gap:0;padding-inline:20px}}
