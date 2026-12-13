@@ -1,6 +1,6 @@
 @font-face{font-family:Pretendard;src:url('../rove/assets/PretendardVariable.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Arita Buri';src:url('./media/arita-buri-Medium.woff2') format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:'Arita Buri';src:url('./media/arita-buri-Light.woff2') format('woff2');font-weight:100 300;font-display:swap}
+@font-face{font-family:'Arita Buri';src:url('./media/arita-buri-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Arita Buri';src:url('./media/arita-buri-Light.woff2') format('woff2');font-weight:300;font-display:swap}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;overflow-x:clip}body{font-family:Pretendard,Arial,sans-serif;line-height:1.5}p,h1,h2,h3{margin:0}img,video{display:block;max-width:none}button{font:inherit}
 .yeobaek-canvas{position:relative;width:1920px;background:#fff;overflow:hidden}
 [data-node-id="377:1889"]{position:relative!important}
