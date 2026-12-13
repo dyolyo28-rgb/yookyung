@@ -5,6 +5,6 @@
 @media (max-width:760px) {
   body .site-footer .connect-title { font-size:min(17cqw,104px); }
 }
-@media (min-width:761px) and (max-width:1919px) and (max-height:540px) {
-  .work-contents nav { max-height:calc(100svh - 150px); overflow-y:auto; overscroll-behavior:contain; }
+@media (min-width:761px) and (max-width:1919px) and (max-height:600px) {
+  .work-contents nav { max-height:calc(100svh - var(--work-top) - clamp(30px,2.5vw,48px) - 24px); overflow-y:auto; overscroll-behavior:contain; }
 }

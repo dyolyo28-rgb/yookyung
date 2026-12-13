@@ -20,8 +20,8 @@ for(const width of [320,375,390,600,650,651,700,760,768,820,900,1024,1280,1440,1
  }
  console.log('RESPONSIVE_PASS '+width);
 }
-for(const height of [320,360,450,540]){
- await page.setViewportSize({width:1024,height});await page.goto('http://127.0.0.1:8765/#work');
+for(const width of [1024,1440,1919]) for(const height of [320,360,450,540,560,600]){
+ await page.setViewportSize({width,height});await page.goto('http://127.0.0.1:8765/#work');
  assert(!intersects(await rect('.work-designer-copy'),await rect('.work-contents nav')),'short window collision '+height);
  console.log('SHORT_WINDOW_PASS '+height);
 }
