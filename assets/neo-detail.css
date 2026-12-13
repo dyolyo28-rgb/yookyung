@@ -9,7 +9,7 @@
 .neo-motion-mockup.is-motion-visible .neo-poster-line{animation-play-state:running}
 @keyframes neo-poster-breathe{
   0%,20%,100%{transform:translate(0,0);letter-spacing:-.04em;line-height:var(--rest-leading);animation-timing-function:cubic-bezier(.22,1.12,.36,1)}
-  40%,60%{transform:translate(var(--spread-x),var(--spread-y));letter-spacing:0em;line-height:var(--spread-leading);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  40%,60%{transform:translate(0,var(--spread-y));letter-spacing:-.04em;line-height:var(--spread-leading);animation-timing-function:cubic-bezier(.22,1,.36,1)}
   82%{transform:translate(0,0);letter-spacing:-.04em;line-height:var(--rest-leading)}
 }
 @media(prefers-reduced-motion:reduce){.neo-canvas .neo-poster-line{animation:none}}
