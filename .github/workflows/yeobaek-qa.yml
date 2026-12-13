@@ -1,0 +1,27 @@
+name: Verify Yeobaek showing
+on:
+  push:
+    branches: [yeobaek-showing-20261214]
+    paths: ['assets/yeobaek/**', 'scripts/qa-yeobaek.mjs', '.github/workflows/yeobaek-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify original assets and logo motion
+        run: |
+          python3 -m http.server 8765 >/tmp/yeobaek-http.log 2>&1 &
+          node scripts/qa-yeobaek.mjs
+      - name: Save review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yeobaek-final-review
+          path: /tmp/yeobaek-qa

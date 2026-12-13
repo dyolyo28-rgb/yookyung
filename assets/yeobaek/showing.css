@@ -4,9 +4,9 @@
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;overflow-x:clip}body{font-family:Pretendard,Arial,sans-serif;line-height:1.5}p,h1,h2,h3{margin:0}img,video{display:block;max-width:none}button{font:inherit}
 .yeobaek-canvas{position:relative;width:1920px;background:#fff;overflow:hidden}
 [data-node-id="377:1889"]{position:relative!important}
-.identity-motion{position:absolute;width:357.23077px;height:357.23077px;left:50%;top:247.0769px;transform:translateX(-50%);pointer-events:none;isolation:isolate}
+.identity-motion{position:absolute;width:600px;height:600px;left:50%;top:181.8889px;transform:translateX(-50%);pointer-events:none;isolation:isolate}
 .identity-motion img{position:absolute;opacity:0;will-change:opacity,filter}
-[data-node-id="405:5333"] .identity-motion{top:289.5369px}
+[data-node-id="405:5333"] .identity-motion{top:224.3489px}
 .story-film{width:100%;height:100%;object-fit:cover}
 
 .y0{background-color:#fff}
