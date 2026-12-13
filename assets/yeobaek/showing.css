@@ -541,7 +541,7 @@
 @font-face{font-family:Inter;src:url('./media/InterVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
 
 /* iOS must scale text and artwork together, without CSS zoom font boosting. */
-@media(max-width:760px){
+@media(max-width:760px),(pointer:coarse){
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  html,body{overflow:hidden}
  .yeobaek-canvas{position:absolute;left:0;top:0;transform-origin:0 0}
