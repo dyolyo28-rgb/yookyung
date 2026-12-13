@@ -50,4 +50,4 @@ for(let i=0;i<frames;i++){
  if(!ff.stdin.write(jpg))await once(ff.stdin,'drain');
 }
 ff.stdin.end();const [code]=await exit;assert.equal(code,0);
-await browser.close();console.log('RENDER_PASS '+JSON.stringify({frames,fps:FPS,sourceNode:'872:2845',motion:'gentle scale and weight',audio:false,corners}));
+await browser.close();console.log('RENDER_PASS '+JSON.stringify({frames,fps:FPS,sourceNode:'872:2845',motion:'reference heavy type expanding by 23 percent',audio:false,corners}));

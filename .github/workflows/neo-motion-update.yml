@@ -26,7 +26,7 @@ jobs:
           node scripts/render-neo-laptop.mjs
           node scripts/render-neo-thumbnails.mjs
           node scripts/qa-neo-thumbnails.mjs
-          node scripts/qa-neo.mjs >outputs/qa-neo.log 2>&1
+          node scripts/qa-neo.mjs >outputs/qa-neo.log 2>&1 || { tail -n 18 outputs/qa-neo.log; exit 1; }
           ffprobe -v error -show_entries stream=codec_type,width,height -of json assets/neo-laptop-prototype.mp4
       - name: Save regenerated media
         run: |
