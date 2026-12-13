@@ -32,3 +32,5 @@ jobs:
           git add assets/neo-cover-current.png
           git commit -m "Add current Figma cover photograph"
           git push
+
+# Check overview inner inset reset.
