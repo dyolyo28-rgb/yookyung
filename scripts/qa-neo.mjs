@@ -24,13 +24,14 @@ assert(Math.abs(imageGeometry.w-1)<.001&&Math.abs(imageGeometry.h-1)<.001);
 assert.equal(imageGeometry.naturalWidth,1920);assert.equal(imageGeometry.naturalHeight,1080);
 const poses=await motion.evaluate(el=>{
  const lines=[...el.querySelectorAll('.neo-poster-line')],a=lines.map(x=>x.getAnimations()[0]);
- if(a.filter(Boolean).length!==10)throw Error('Expected 10 moving and 3 fixed poster lines');
+ if(a.filter(Boolean).length!==9)throw Error('Expected 9 moving and 4 fixed poster lines');
  const pose=t=>{a.filter(Boolean).forEach(x=>{x.pause();x.currentTime=t});return lines.map(x=>({transform:getComputedStyle(x).transform,x:new DOMMatrix(getComputedStyle(x).transform).m41,spacing:getComputedStyle(x).letterSpacing,leading:getComputedStyle(x).lineHeight}))};
  const rest=pose(0),spread=pose(3200),returned=pose(6000);
  a.filter(Boolean).forEach(x=>x.play());
  return {rest,spread,returned};
 });
 assert.deepEqual(poses.rest,poses.returned);
+assert.deepEqual(poses.rest[5],poses.spread[5]);
 assert.deepEqual(poses.rest[10],poses.spread[10]);
 poses.rest.forEach((p,i)=>{assert.equal(p.x,poses.spread[i].x);assert.equal(p.spacing,poses.spread[i].spacing)});
 assert.deepEqual(poses.rest[6],poses.spread[6]);assert.deepEqual(poses.rest[7],poses.spread[7]);
