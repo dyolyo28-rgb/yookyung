@@ -1,0 +1,57 @@
+name: Import refreshed Neo artwork
+on:
+  push:
+    branches: [neo-refresh-1]
+    paths: [.github/workflows/neo-refresh-1.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL --retry 3 'https://www.figma.com/api/mcp/asset/f9328ea9-bcb9-4031-ae71-6f4d809c3fef.png' -o assets/neo-refresh-banner.png
+          curl -fsSL --retry 3 'https://www.figma.com/api/mcp/asset/37b49591-460b-457c-9254-94560b44139a.png' -o assets/neo-refresh-notebook.png
+          curl -fsSL --retry 3 'https://www.figma.com/api/mcp/asset/39d376f8-c72b-44ae-85ce-d7315bf4aa8d.png' -o assets/neo-refresh-cards.png
+          curl -fsSL --retry 3 'https://www.figma.com/api/mcp/asset/820c4316-0d1a-4411-ae67-399da690b41b.png' -o assets/neo-refresh-kiosk-bg.png
+          curl -fsSL --retry 3 'https://www.figma.com/api/mcp/asset/b50d0862-7f92-4bf8-9c55-4deb1e0fdac4.png' -o assets/neo-refresh-kiosk-poster.png
+          curl -fsSL --retry 3 'https://www.figma.com/api/mcp/asset/71d70788-ffc3-4754-891a-232a59d3a3db.png' -o assets/neo-refresh-collage.png
+          curl -fsSL --retry 3 'https://www.figma.com/api/mcp/asset/1c85756d-6c69-4eb1-ba09-b963ab552040.png' -o assets/neo-refresh-hero.png
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+          b=Path('assets/neo-refresh-banner.png').read_bytes()
+          assert len(b)==3740666,('assets/neo-refresh-banner.png',len(b))
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('assets/neo-refresh-banner.png',struct.unpack('>II',b[16:24]))
+          b=Path('assets/neo-refresh-notebook.png').read_bytes()
+          assert len(b)==299968,('assets/neo-refresh-notebook.png',len(b))
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('assets/neo-refresh-notebook.png',struct.unpack('>II',b[16:24]))
+          b=Path('assets/neo-refresh-cards.png').read_bytes()
+          assert len(b)==1425943,('assets/neo-refresh-cards.png',len(b))
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('assets/neo-refresh-cards.png',struct.unpack('>II',b[16:24]))
+          b=Path('assets/neo-refresh-kiosk-bg.png').read_bytes()
+          assert len(b)==3052310,('assets/neo-refresh-kiosk-bg.png',len(b))
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('assets/neo-refresh-kiosk-bg.png',struct.unpack('>II',b[16:24]))
+          b=Path('assets/neo-refresh-kiosk-poster.png').read_bytes()
+          assert len(b)==82039,('assets/neo-refresh-kiosk-poster.png',len(b))
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('assets/neo-refresh-kiosk-poster.png',struct.unpack('>II',b[16:24]))
+          b=Path('assets/neo-refresh-collage.png').read_bytes()
+          assert len(b)==1152717,('assets/neo-refresh-collage.png',len(b))
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('assets/neo-refresh-collage.png',struct.unpack('>II',b[16:24]))
+          b=Path('assets/neo-refresh-hero.png').read_bytes()
+          assert len(b)==2035359,('assets/neo-refresh-hero.png',len(b))
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('assets/neo-refresh-hero.png',struct.unpack('>II',b[16:24]))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/neo-refresh-banner.png assets/neo-refresh-notebook.png assets/neo-refresh-cards.png assets/neo-refresh-kiosk-bg.png assets/neo-refresh-kiosk-poster.png assets/neo-refresh-collage.png assets/neo-refresh-hero.png
+          git commit -m "Add updated Neo Figma artwork"
+          git push
