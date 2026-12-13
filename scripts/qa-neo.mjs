@@ -9,17 +9,18 @@ await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...d
 const geometry=await page.evaluate(()=>{const canvas=document.querySelector('.neo-canvas'),stage=document.querySelector('.neo-stage'),panel=document.querySelector('#project-detail'),contents=document.querySelector('.work-contents');return {canvas:canvas.getBoundingClientRect().toJSON(),stage:stage.getBoundingClientRect().toJSON(),panel:panel.getBoundingClientRect().toJSON(),contents:contents.getBoundingClientRect().toJSON()};});
 assert(Math.abs(geometry.canvas.height-geometry.stage.height)<2);
 assert(geometry.contents.left>=geometry.panel.right);
-for(const [id,y,w,h] of [['870:2724',4118,1920,1080],['872:2844',9229,1920,1081]]){
+for(const [id,y,w,h] of [['870:2724',5028,1920,1080],['872:2844',9613,1920,1081]]){
  const dimensions=await page.locator(`.neo-body [data-node-id="${id}"]`).evaluate(el=>{const base=el.closest('.neo-canvas'),s=base.getBoundingClientRect().width/1920,b=el.getBoundingClientRect(),r=base.getBoundingClientRect();return {y:(b.y-r.y)/s,w:b.width/s,h:b.height/s,naturalWidth:el.querySelector('img').naturalWidth,naturalHeight:el.querySelector('img').naturalHeight};});
  assert(Math.abs(dimensions.y-y)<.1);assert(Math.abs(dimensions.w-w)<.1);assert(Math.abs(dimensions.h-h)<.1);assert(dimensions.naturalWidth>0);assert(dimensions.naturalHeight>0);
 }
 
-const kiosk=page.locator('.neo-kiosk-mockup');
-assert.equal(await kiosk.count(),1);
-assert.equal(await kiosk.locator('img').count(),2);
-const kioskFit=await kiosk.evaluate(el=>{const outer=el.getBoundingClientRect(),plane=el.querySelector('.neo-kiosk-screen').getBoundingClientRect(),poster=el.querySelector('.neo-kiosk-screen img');return {inside:plane.left>=outer.left&&plane.right<=outer.right&&plane.top>=outer.top&&plane.bottom<=outer.bottom,loaded:poster.complete&&poster.naturalWidth>0,ratio:parseFloat(getComputedStyle(poster).width)/parseFloat(getComputedStyle(poster).height)}});
-assert(kioskFit.inside&&kioskFit.loaded);assert(Math.abs(kioskFit.ratio-522/738.3634)<.001);
-console.log('NEO_KIOSK_PASS '+JSON.stringify(kioskFit));
+const kiosk=page.locator('.neo-refresh-kiosk');
+assert.equal(await kiosk.count(),1);assert.equal(await kiosk.locator('img').count(),2);
+assert((await kiosk.locator('.neo-refresh-kiosk-art').getAttribute('src')).endsWith('neo-refresh-kiosk-poster.png'));
+const nativePositions=[['834:2635',2758],['neo-refresh-banner',1559],['862:2274',4255],['870:2724',5028],['862:2159',6108.0039],['862:2119',7300],['835:3148',8316],['872:2844',9613],['835:3414',10774],['862:2103',12251],['872:2908',13836],['neo-refresh-collage',15052]];
+for(const [id,y] of nativePositions){const actual=await page.locator('.neo-body [data-node-id="'+id+'"]').evaluate(el=>{const c=el.closest('.neo-canvas'),s=c.getBoundingClientRect().width/1920;return (el.getBoundingClientRect().top-c.getBoundingClientRect().top)/s});assert(Math.abs(actual-y)<.2,id+' expected '+y+' got '+actual);}
+const overview=page.locator('.neo-overview');assert((await overview.innerText()).includes('Typography, Graphic Design'));assert((await overview.innerText()).includes('2026.03 – 2026.06'));
+console.log('NEO_REFRESH_LAYOUT_PASS '+JSON.stringify({sections:nativePositions.length,nativeHeight:16135,kiosk:'Figma artwork'}));
 const motion=page.locator('.neo-motion-mockup');
 await motion.scrollIntoViewIfNeeded();
 await page.waitForFunction(()=>document.querySelector('.neo-motion-mockup').classList.contains('is-motion-visible'));
@@ -63,15 +64,11 @@ for(const id of ['862:2277','862:2285']){
  assert.notEqual(await element.getAttribute('data-neo-state'),state,id+' state');
  const after=await element.screenshot();assert(!before.equals(after),id+' must visibly change');
 }
-const scale=page.locator('.neo-body [data-node-id="835:3414"]');await scale.scrollIntoViewIfNeeded();await scale.focus();
-await page.mouse.move(1430,600);await scale.blur();assert.equal(await scale.getAttribute('data-neo-state'),'0');await page.waitForTimeout(2700);assert.equal(await scale.getAttribute('data-neo-state'),'0');
-assert.equal(await scale.locator('.neo-scale-highlight').evaluate(el=>getComputedStyle(el).transform),'matrix(0, 0, 0, 1, 0, 0)');await scale.hover();await page.waitForTimeout(700);assert.equal(await scale.getAttribute('data-neo-state'),'1');assert.equal(await scale.locator('.neo-detail-guide').first().evaluate(el=>getComputedStyle(el).opacity),'1');await page.mouse.move(1430,600);assert.equal(await scale.getAttribute('data-neo-state'),'0');
-await page.emulateMedia({reducedMotion:'reduce'});
-await page.evaluate(()=>document.activeElement.blur());await page.mouse.move(1430,600);
-const samples=await page.locator('[data-node-id="835:3305"], [data-node-id="835:3311"], [data-node-id="835:3320"]').evaluateAll(els=>els.map(el=>{const c=getComputedStyle(el);return {family:c.fontFamily,weight:c.fontWeight,size:c.fontSize,lineHeight:c.lineHeight,loaded:document.fonts.check('400 18px NeoEssay',el.textContent)};}));
-for(const sample of samples){assert(sample.family.includes('NeoEssay'));assert.equal(sample.weight,'400');assert.equal(sample.size,'18px');assert(sample.loaded);}assert(Math.abs(parseFloat(samples[0].lineHeight)-19.98)<.02);
-const cdp=await page.context().newCDPSession(page);await cdp.send('DOM.enable');await cdp.send('CSS.enable');const doc=await cdp.send('DOM.getDocument');const sampleNode=await cdp.send('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'[data-node-id="835:3305"]'});const usedFonts=await cdp.send('CSS.getPlatformFontsForNode',{nodeId:sampleNode.nodeId});assert(usedFonts.fonts.some(f=>f.isCustomFont&&/Nanum/i.test(f.familyName)&&f.glyphCount>0),'Real Korean glyphs must use the supplied NanumSquare face');console.log('ACTUAL_SAMPLE_FONTS '+JSON.stringify(usedFonts));
-const bodySample=page.locator('[data-node-id="835:3298"]');await bodySample.scrollIntoViewIfNeeded();console.log('BODY_SAMPLE_IMAGE_START'+(await bodySample.screenshot({type:'jpeg',quality:90})).toString('base64')+'BODY_SAMPLE_IMAGE_END');console.log('BODY_SAMPLE_FONTS '+JSON.stringify(samples));
+const bodySample=page.locator('[data-node-id="1390:4345"]');await bodySample.scrollIntoViewIfNeeded();
+const sample=await bodySample.evaluate(el=>{const s=getComputedStyle(el);return {family:s.fontFamily,weight:s.fontWeight,size:parseFloat(s.fontSize),spacing:parseFloat(s.letterSpacing)}});
+assert(sample.family.includes('NeoEssay'));assert.equal(sample.weight,'400');assert(Math.abs(sample.size-32.29675)<.02);
+const cdp=await page.context().newCDPSession(page);await cdp.send('DOM.enable');await cdp.send('CSS.enable');const doc=await cdp.send('DOM.getDocument');const sampleNode=await cdp.send('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'[data-node-id="1390:4345"]'});const usedFonts=await cdp.send('CSS.getPlatformFontsForNode',{nodeId:sampleNode.nodeId});assert(usedFonts.fonts.some(f=>f.isCustomFont&&/Nanum/i.test(f.familyName)&&f.glyphCount>0));
+console.log('ACTUAL_SAMPLE_FONTS '+JSON.stringify(usedFonts));
 const first=page.locator('.neo-body [data-node-id="862:2201"]');const leadingDemo=page.locator('.neo-body [data-node-id="862:2213"]');await first.scrollIntoViewIfNeeded();await page.mouse.move(1430,600);await page.waitForTimeout(100);
 const baseline=await Promise.all([first,leadingDemo].map(el=>el.getAttribute('data-neo-state')));
 await page.waitForTimeout(2900);
@@ -95,10 +92,11 @@ await page.waitForTimeout(700);
 const after=await laptop.locator('video').evaluate(v=>v.currentTime);assert(Math.abs(after-media.time)>.1);
 const fit=await laptop.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('video').getBoundingClientRect();return {width:Math.abs(a.width-b.width),height:Math.abs(a.height-b.height),left:Math.abs(a.x-b.x)}});assert(fit.width<.1&&fit.height<.1&&fit.left<.1);
 console.log('NEO_LAPTOP_PASS '+JSON.stringify({...media,playing:true,fit}));
+for(const [key,selector] of [['BANNER','.neo-refresh-banner'],['LEADING','[data-node-id="835:3148"]'],['SCALE','[data-node-id="835:3414"]'],['KIOSK','.neo-refresh-kiosk']]){const el=page.locator('.neo-body '+selector);await el.scrollIntoViewIfNeeded();console.log('REFRESH_'+key+'_START'+(await el.screenshot({type:'jpeg',quality:85})).toString('base64')+'REFRESH_'+key+'_END');}
 const footer=page.locator('.neo-body>.project-footer');assert.equal(await footer.count(),1);assert.equal(await footer.locator('.project-footer-name').innerText(),'나눔스퀘어 네오');assert.equal(await page.locator('.neo-return,[data-node-id="878:3200"]').count(),0);await footer.scrollIntoViewIfNeeded();console.log('FOOTER_IMAGE_START'+(await footer.screenshot({type:'jpeg',quality:90})).toString('base64')+'FOOTER_IMAGE_END');await footer.locator('.project-back').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});
 for(const id of ['01','02','07']){await page.locator(`.contents-link[data-project="${id}"]`).click();await page.waitForURL(`**/#work-${id}-detail`);await page.locator('#project-detail').waitFor({state:'visible'});await page.locator('.project-close').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});}
 await page.setViewportSize({width:390,height:844});await page.goto('http://127.0.0.1:8765/#work-07-detail');await page.locator('.neo-body').waitFor();assert.equal(Math.round((await page.locator('#project-detail').boundingBox()).width),390);
 await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.locator('.neo-body [data-node-id="835:2781"] .neo-jamo-row>span').first().evaluate(el=>getComputedStyle(el).animationName),'none');
 assert.equal(errors.length,0,errors.join('\n'));
-console.log('NEO_QA_PASS '+JSON.stringify({glyphs:33,rows:7,stableGlyphPositions:true,visibleStateChanges:7,scaleStates:3,automaticPlayback:true,originalMockupGeometry:true,details:'01/02/07',desktop:1440,mobile:390,errors}));
+console.log('NEO_QA_PASS '+JSON.stringify({glyphs:33,rows:7,stableGlyphPositions:true,visibleStateChanges:7,printedScaleMockups:2,automaticPlayback:true,originalMockupGeometry:true,details:'01/02/07',desktop:1440,mobile:390,errors}));
 await browser.close();
