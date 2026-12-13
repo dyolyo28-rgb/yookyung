@@ -21,7 +21,7 @@ for(const width of [1440,1024,390]){
  assert(await page.locator('body').evaluate(el=>el.classList.contains('detail-open')));
  const hidden=await page.locator('body>.site-footer').evaluate(el=>({visibility:getComputedStyle(el).visibility,hits:document.elementsFromPoint(20,innerHeight-20).some(n=>n===el||el.contains(n))}));
  assert.equal(hidden.visibility,'hidden');assert.equal(hidden.hits,false);
- await page.locator('.project-close').click();await page.waitForURL('**/#work');
+ await page.locator('.project-close').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});
  assert.equal(await page.locator('body>.site-footer').evaluate(el=>getComputedStyle(el).visibility),'visible');
  await page.goto('http://127.0.0.1:8765/#about');await page.locator('#about-title').waitFor();await page.evaluate(()=>document.fonts.ready);
  const aboutStart=await heading('#about-title'),aboutNav=await navigation();
