@@ -1,7 +1,7 @@
-name: Render Neo cover and enlarged laptop motion
+name: Render bouncy Neo laptop typography
 on:
   push:
-    branches: [neo-cover-motion-20261213]
+    branches: [neo-laptop-bounce-20261213]
     paths:
       - .github/workflows/neo-motion-update.yml
       - scripts/render-neo-laptop.mjs
@@ -24,17 +24,15 @@ jobs:
           mkdir -p outputs
           python3 -m http.server 8765 >/tmp/neo-server.log 2>&1 &
           node scripts/render-neo-laptop.mjs
-          node scripts/render-neo-thumbnails.mjs
-          node scripts/qa-neo-thumbnails.mjs
           node scripts/qa-neo.mjs >outputs/qa-neo.log 2>&1 || { tail -n 18 outputs/qa-neo.log; exit 1; }
           ffprobe -v error -show_entries stream=codec_type,width,height -of json assets/neo-laptop-prototype.mp4
       - name: Save regenerated media
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/neo-laptop-prototype.mp4 assets/work-thumbnails/07-filled.png assets/work-thumbnails/07-motion.mp4
+          git add assets/neo-laptop-prototype.mp4
           if ! git diff --cached --quiet; then
-            git commit -m 'Render relocated Neo covers and larger laptop type loop'
+            git commit -m 'Render larger Neo laptop type with spring bounce'
             git push
           fi
       - uses: actions/upload-artifact@v4
