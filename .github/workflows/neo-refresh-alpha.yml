@@ -1,0 +1,33 @@
+name: Final Neo alpha artwork verification
+on:
+  push:
+    branches: [neo-refresh-1]
+    paths: [.github/workflows/neo-refresh-alpha.yml]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          curl -fsSL --retry 3 'https://www.figma.com/api/mcp/asset/59a203f2-f9ed-4a35-8419-b307af8809ba' -o assets/neo-refresh-kiosk-poster.png
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+          b=Path('assets/neo-refresh-kiosk-poster.png').read_bytes()
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('Original poster PNG:',struct.unpack('>II',b[16:24]),'color type',b[25],len(b))
+          PY
+          python3 -m http.server 8765 >/tmp/neo-alpha-server.log 2>&1 &
+          node scripts/qa-neo.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/neo-refresh-kiosk-poster.png
+          git commit -m "Use original transparent Figma distorted poster"
+          git push
