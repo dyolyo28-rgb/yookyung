@@ -13,3 +13,6 @@
   82%{transform:translate(0,0);letter-spacing:-.04em;line-height:var(--rest-leading)}
 }
 @media(prefers-reduced-motion:reduce){.neo-canvas .neo-poster-line{animation:none}}
+
+.neo-canvas .neo-poster-fixed{animation:none;transform:none;letter-spacing:-.04em}
+.neo-canvas [data-node-id="862:2159"]{top:5198px}

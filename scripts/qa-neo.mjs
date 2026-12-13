@@ -24,13 +24,15 @@ assert(Math.abs(imageGeometry.w-1)<.001&&Math.abs(imageGeometry.h-1)<.001);
 assert.equal(imageGeometry.naturalWidth,1920);assert.equal(imageGeometry.naturalHeight,1080);
 const poses=await motion.evaluate(el=>{
  const lines=[...el.querySelectorAll('.neo-poster-line')],a=lines.map(x=>x.getAnimations()[0]);
- if(a.some(x=>!x))throw Error('Missing poster animation');
- const pose=t=>{a.forEach(x=>{x.pause();x.currentTime=t});return lines.map(x=>({transform:getComputedStyle(x).transform,spacing:getComputedStyle(x).letterSpacing,leading:getComputedStyle(x).lineHeight}))};
+ if(a.filter(Boolean).length!==11)throw Error('Expected 11 moving and 2 fixed poster lines');
+ const pose=t=>{a.filter(Boolean).forEach(x=>{x.pause();x.currentTime=t});return lines.map(x=>({transform:getComputedStyle(x).transform,spacing:getComputedStyle(x).letterSpacing,leading:getComputedStyle(x).lineHeight}))};
  const rest=pose(0),spread=pose(3200),returned=pose(6000);
- a.forEach(x=>x.play());
+ a.filter(Boolean).forEach(x=>x.play());
  return {rest,spread,returned};
 });
 assert.deepEqual(poses.rest,poses.returned);
+assert.deepEqual(poses.rest[6],poses.spread[6]);assert.deepEqual(poses.rest[7],poses.spread[7]);
+const seam=await motion.evaluate(el=>el.closest('.neo-canvas').querySelector('[data-node-id="862:2159"]').getBoundingClientRect().top-el.getBoundingClientRect().bottom);assert(Math.abs(seam)<.1);
 assert.notEqual(poses.rest[0].transform,poses.spread[0].transform);
 assert.notEqual(poses.rest[10].leading,poses.spread[10].leading);
 assert.notEqual(poses.rest[10].transform,poses.spread[10].transform);
