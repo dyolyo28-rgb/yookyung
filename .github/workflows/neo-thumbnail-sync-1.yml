@@ -1,0 +1,28 @@
+name: Import current Neo thumbnail
+on:
+  push:
+    branches: [neo-thumbnail-sync-1]
+    paths: [.github/workflows/neo-thumbnail-sync-1.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL --retry 3 'https://www.figma.com/api/mcp/asset/c74b186e-ed2e-493a-88b5-1f1d47ff4c4a.png' -o assets/work-thumbnails/07-current.png
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+          b=Path('assets/work-thumbnails/07-current.png').read_bytes()
+          assert len(b)==2643998
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          assert struct.unpack('>II',b[16:24])==(1920,1080)
+          print('Neo current cover thumbnail verified')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/work-thumbnails/07-current.png
+          git commit -m "Add matching current Neo cover thumbnail"
+          git push
