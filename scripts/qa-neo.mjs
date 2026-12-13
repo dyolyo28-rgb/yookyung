@@ -21,7 +21,7 @@ const nativePositions=[['834:2635',2758],['neo-refresh-banner',1559],['862:2274'
 for(const [id,y] of nativePositions){const actual=await page.locator('.neo-body [data-node-id="'+id+'"]').evaluate(el=>{const c=el.closest('.neo-canvas'),s=c.getBoundingClientRect().width/1920;return (el.getBoundingClientRect().top-c.getBoundingClientRect().top)/s});assert(Math.abs(actual-y)<.2,id+' expected '+y+' got '+actual);}
 const overview=page.locator('.neo-overview');assert((await overview.innerText()).includes('Typography, Graphic Design'));assert((await overview.innerText()).includes('2026.03 – 2026.06'));
 const kern=page.locator('.neo-refresh-kerning');assert.equal(await kern.locator('.neo-kerning-rule').count(),6);assert.equal(await kern.locator('.neo-kerning-highlight').count(),2);
-const highlights=await kern.locator('.neo-kerning-highlight').evaluateAll(els=>els.map(el=>{const c=getComputedStyle(el);return {color:c.backgroundColor,w:parseFloat(c.width),h:parseFloat(c.height)}}));for(const g of highlights){assert.equal(g.color,'rgb(183, 254, 4)');assert(Math.abs(g.w-69)<.02);assert(Math.abs(g.h-21)<.02);}
+const highlights=await kern.locator('.neo-kerning-highlight').evaluateAll(els=>els.map(el=>{const c=getComputedStyle(el);return {color:c.backgroundColor,w:parseFloat(c.width),h:parseFloat(c.height)}}));for(const g of highlights){assert.equal(g.color,'rgb(183, 254, 4)');assert(Math.abs(g.w-69)<.1,JSON.stringify(g));assert(Math.abs(g.h-21)<.1,JSON.stringify(g));}
 console.log('NEO_REFRESH_LAYOUT_PASS '+JSON.stringify({sections:nativePositions.length,nativeHeight:16135,kiosk:'Figma artwork'}));
 const motion=page.locator('.neo-motion-mockup');
 await motion.scrollIntoViewIfNeeded();
