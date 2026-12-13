@@ -143,4 +143,6 @@
 - 검증: 1440/1024/390px에서 Work/About 네비게이션과 제목의 실제 글자 시작 좌표 일치, 세 페이지 푸터 위치·폰트·높이 일치, Work 하단→Neo 상세 진입 시 푸터 숨김/비노출·닫기 후 복원 확인. 브라우저 오류0건.
 
 
-- 2026-12-14 GitHub Pages 기본 배포가 deployment_queued/syncing_files 상태에서 10분 제한으로 취소되는 문제 대응. Pages Source를 GitHub Actions로 전환하고 main push 자동 배포 워크플로 추가. 기존 정적 파일 그대로 패키징하며 공개 배포 단계의 대기 한도를30분으로 확대, 기존 URL/콘텐츠/HTTPS 유지.
+- 2026-12-14 GitHub Pages 기본 배포가 deployment_queued/syncing_files 상태에서 10분 제한으로 취소되는 문제 대응. Pages Source를 GitHub Actions로 전환하고 main push 자동 배포 워크플로 추가. 기존 정적 파일 그대로 패키징하며 공식 배포 작업으로 전환하여 공개 단계만 개별 재시도 가능, 기존 URL/콘텐츠/HTTPS 유지.
+
+- 후속 확인: 공식 actions/deploy-pages는 timeout 입력이30분이어도600000ms(10분)로 제한함. 워크플로 값을 실제 지원 한도로 정정. 사이트 패키징은 성공했으나 GitHub Pages가 deployment_failed를 반환하여 공개 단계만 재시도.
