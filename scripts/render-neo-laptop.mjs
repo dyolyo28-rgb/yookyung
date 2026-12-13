@@ -31,7 +31,7 @@ const exit=once(ff,'exit');
 for(let i=0;i<frames;i++){
  await page.evaluate(({time})=>{
   const leg=1.0220937728881836,hold=.6;
-  function spring(p){const t=p*leg,w=Math.sqrt(196-4.5**2);const s=t=>1-Math.exp(-4.5*t)*(Math.cos(w*t)+4.5/w*Math.sin(w*t));return s(t)/s(leg)}
+  function spring(p){const t=p*leg,w=Math.sqrt(196-7**2);const s=t=>1-Math.exp(-7*t)*(Math.cos(w*t) +7/w*Math.sin(w*t));return s(t)/s(leg)}
   const grow=time<hold?0:time<hold+leg?spring((time-hold)/leg):time<hold+leg+hold?1:1-spring((time-hold-leg-hold)/leg);
   const scale=1+.45*grow;
   for(const el of document.querySelectorAll('.type')){
@@ -50,4 +50,4 @@ for(let i=0;i<frames;i++){
  if(!ff.stdin.write(jpg))await once(ff.stdin,'drain');
 }
 ff.stdin.end();const [code]=await exit;assert.equal(code,0);
-await browser.close();console.log('RENDER_PASS '+JSON.stringify({frames,fps:FPS,sourceNode:'872:2845',motion:'45 percent expansion with underdamped spring overshoot on both directions',audio:false,corners}));
+await browser.close();console.log('RENDER_PASS '+JSON.stringify({frames,fps:FPS,sourceNode:'872:2845',motion:'45 percent expansion with softer spring bounce in both directions',audio:false,corners}));
