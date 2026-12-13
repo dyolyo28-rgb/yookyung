@@ -37,3 +37,7 @@
 .neo-canvas [data-node-id="874:3031"] .neo-overview dl>div:last-child{border-bottom:1px solid rgba(0,0,0,.3)}
 .neo-canvas [data-node-id="874:3031"] .neo-overview dt{font:400 20px/17px Pretendard,sans-serif;letter-spacing:-.02em;margin:0;padding:0}
 .neo-canvas [data-node-id="874:3031"] .neo-overview dd{font:400 20px/32px Pretendard,sans-serif;letter-spacing:-.02em;margin:0;padding:0}
+
+.neo-banner-live{position:absolute;left:420.76171875px;top:290.29833984375px;width:1800px;height:793px;transform:scale(.5993508572048611);transform-origin:0 0;mix-blend-mode:multiply;pointer-events:none}
+.neo-banner-live>svg{position:absolute;inset:0;width:1800px;height:793px;overflow:visible}
+.neo-canvas .neo-banner-live>.neo-banner-letter{position:absolute;left:0;top:0;padding:0;margin:0;font-family:NeoEssay,Pretendard,sans-serif;font-style:normal;font-synthesis:none;white-space:pre;will-change:transform}

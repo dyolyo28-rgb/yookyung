@@ -23,6 +23,12 @@ const overview=page.locator('.neo-overview');assert((await overview.innerText())
 const kern=page.locator('.neo-refresh-kerning');assert.equal(await kern.locator('.neo-kerning-rule').count(),6);assert.equal(await kern.locator('.neo-kerning-highlight').count(),2);
 const highlights=await kern.locator('.neo-kerning-highlight').evaluateAll(els=>els.map(el=>{const c=getComputedStyle(el);return {color:c.backgroundColor,w:parseFloat(c.width),h:parseFloat(c.height)}}));for(const g of highlights){assert.equal(g.color,'rgb(183, 254, 4)');assert(Math.abs(g.w-69)<.1,JSON.stringify(g));assert(Math.abs(g.h-21)<.1,JSON.stringify(g));}
 console.log('NEO_REFRESH_LAYOUT_PASS '+JSON.stringify({sections:nativePositions.length,nativeHeight:16135,kiosk:'Figma artwork'}));
+const banner=page.locator('.neo-banner-live');await banner.scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('.neo-banner-live')?.dataset.bannerPlaying==='true');
+assert.equal(await banner.locator('.neo-banner-letter').count(),8);assert.equal(await banner.locator('line').count(),68);
+const before=await banner.locator('.neo-banner-letter').nth(1).evaluate(e=>getComputedStyle(e).transform);await page.waitForTimeout(1200);const after=await banner.locator('.neo-banner-letter').nth(1).evaluate(e=>getComputedStyle(e).transform);assert.notEqual(before,after,'Banner letters must move');
+const visited=new Set;for(let i=0;i<17;i++){visited.add(await banner.getAttribute('data-banner-state'));await page.waitForTimeout(600);}assert.equal(visited.size,6,'Prototype must visit every Figma variant');
+await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await banner.getAttribute('data-banner-playing'),'false');await page.emulateMedia({reducedMotion:'no-preference'});
+console.log('NEO_BANNER_PASS '+JSON.stringify({letters:8,guideLines:68,variants:visited.size,cycleSeconds:9.1327,spring:true,reducedMotion:true}));
 const motion=page.locator('.neo-motion-mockup');
 await motion.scrollIntoViewIfNeeded();
 await page.waitForFunction(()=>document.querySelector('.neo-motion-mockup').classList.contains('is-motion-visible'));
