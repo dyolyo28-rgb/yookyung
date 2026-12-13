@@ -1,0 +1,38 @@
+name: Import Yeobaek showing assets
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Private asset transfer manifest
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download original design media
+        run: node scripts/import-yeobaek-assets.mjs
+      - name: Compile static showing and verify layout
+        run: |
+          npm install --no-save esbuild react react-dom cheerio playwright
+          npx playwright install --with-deps chromium
+          node scripts/build-yeobaek.mjs
+          python3 -m http.server 8765 >/tmp/yeobaek-http.log 2>&1 &
+          node scripts/qa-yeobaek.mjs
+      - name: Save compiled showing
+        uses: actions/upload-artifact@v4
+        with:
+          name: yeobaek-compiled
+          path: assets/yeobaek
+      - name: Save review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yeobaek-review
+          path: /tmp/yeobaek-qa
