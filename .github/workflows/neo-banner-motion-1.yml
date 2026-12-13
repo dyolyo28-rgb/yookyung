@@ -32,3 +32,5 @@ jobs:
           git add assets/neo-banner-background.png
           git commit -m "Add blank original billboard background for live prototype"
           git push
+
+# Verify corrected scoped test names.
