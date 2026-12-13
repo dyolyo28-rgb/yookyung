@@ -16,6 +16,6 @@ for(const [node,name]of [['431:5524','perfume_1_clean.mp4'],['431:5522','perfume
 }
 $('img').each((i,el)=>{if(!$(el).attr('alt'))$(el).attr('alt','');$(el).attr('decoding','async');});
 const content=$.html();
-const page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여백의 향 — 캠페인 쇼잉</title><link rel="stylesheet" href="./showing.css?v=1"></head><body>'+content+'<script src="./showing.js?v=1"></script></body></html>';
+const page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여백의 향 — 캠페인 쇼잉</title><link rel="stylesheet" href="./showing.css?v=iphone-font-1"></head><body>'+content+'<script src="./showing.js?v=iphone-font-1"></script></body></html>';
 await fs.writeFile('assets/yeobaek/detail.html',page);
 console.log('BUILT_STATIC_SHOWING '+JSON.stringify({bytes:Buffer.byteLength(page),images:$('img').length,motions:$('[data-logo-motion]').length,videos:$('video').length}));
