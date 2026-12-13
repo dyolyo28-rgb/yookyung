@@ -1,0 +1,32 @@
+name: Import Neo kiosk mockup assets
+on:
+  push:
+    branches: [neo-kiosk-1]
+    paths: [.github/workflows/neo-kiosk-1.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -f -L --retry 3 'https://www.figma.com/api/mcp/asset/802567f1-c370-4745-ae7f-5fd7b8e04785.png' -o assets/neo-kiosk-scene.png
+          curl -f -L --retry 3 'https://www.figma.com/api/mcp/asset/05f4757f-d599-402d-86c5-0e2fb78f0b15.jpeg' -o assets/neo-kiosk-poster.png
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+          b=Path('assets/neo-kiosk-scene.png').read_bytes()
+          assert len(b)==3255861
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('Validated assets/neo-kiosk-scene.png',struct.unpack('>II',b[16:24]),len(b))
+          b=Path('assets/neo-kiosk-poster.png').read_bytes()
+          assert len(b)==154902
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          print('Validated assets/neo-kiosk-poster.png',struct.unpack('>II',b[16:24]),len(b))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/neo-kiosk-scene.png assets/neo-kiosk-poster.png
+          git commit -m "Add Neo kiosk scene and original Figma poster"
+          git push
