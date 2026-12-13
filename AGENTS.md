@@ -111,3 +111,9 @@
 - 2026-12-13 Neo ‘여백이 완성하는 글자의 조형’·‘문장을 더 돋보이게’ 타이포 예문 패널 배경을 #000000으로 통일(자간/행간 인터랙션 3패널 및 2열 행간 비교의 검은 패널). 글자·초록 강조·기존 모션/그리드 유지.
 
 - 2026-12-13 Neo Work 카드와 메인 이미지 트레일 썸네일을 최신 상세 표지(1376:4219)와 동일한 원본 합성 PNG로 동기화. 공통 07-current.png 사용, 기존 썸네일 크기·트레일 움직임·상세 표지 반복 모션 유지. PNG 1920×1080·서명/용량 및 두 참조 일치, JS 문법 확인.
+
+
+## 2026-12-13 Neo thumbnail playback and demo timing
+- Work: silent looping 1920×1080/60fps cover MP4. Main: static cover with all seven green highlights filled.
+- Separate spacing/leading demo cycles shortened from 2600/2800ms to 1600/1800ms; movement transitions unchanged.
+- Verified generated media, autoplay/loop, main static image, full Neo desktop/mobile regression; no page errors.

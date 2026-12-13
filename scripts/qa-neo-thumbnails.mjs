@@ -1,0 +1,6 @@
+import {chromium} from 'playwright';import assert from 'node:assert/strict';
+const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:8765/#work');const v=page.locator('#work-project-07 video');await v.scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const v=document.querySelector('#work-project-07 video');return v.readyState>=2&&!v.paused&&v.currentTime>.05});
+const first=await v.evaluate(v=>({time:v.currentTime,w:v.videoWidth,h:v.videoHeight,muted:v.muted,loop:v.loop}));await page.waitForTimeout(650);const after=await v.evaluate(v=>v.currentTime);assert(first.muted&&first.loop);assert.equal(first.w,1920);assert.equal(first.h,1080);assert(Math.abs(after-first.time)>.1);
+await page.goto('http://127.0.0.1:8765/#main');await page.waitForFunction(()=>[...document.querySelectorAll('.image-trail-card')].some(i=>i.src.includes('07-filled.png')&&i.complete&&i.naturalWidth>0));assert.equal(await page.locator('.image-trail-layer video').count(),0);
+assert.equal(errors.length,0,errors.join('\n'));console.log('NEO_THUMBNAILS_PASS '+JSON.stringify({work:'silent looping MP4',main:'filled static PNG',video:first,errors}));await browser.close();
