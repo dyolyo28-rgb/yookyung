@@ -18,6 +18,10 @@ const motion=page.locator('.neo-motion-mockup');
 await motion.scrollIntoViewIfNeeded();
 await page.waitForFunction(()=>document.querySelector('.neo-motion-mockup').classList.contains('is-motion-visible'));
 assert.equal(await motion.locator('.neo-poster-line').count(),13);
+const imageGeometry=await motion.evaluate(el=>{const img=el.querySelector('.neo-mockup-scene'),a=el.getBoundingClientRect(),b=img.getBoundingClientRect();return {x:b.x-a.x,y:b.y-a.y,w:b.width/a.width,h:b.height/a.height,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight}});
+assert(Math.abs(imageGeometry.x)<.1&&Math.abs(imageGeometry.y)<.1);
+assert(Math.abs(imageGeometry.w-1)<.001&&Math.abs(imageGeometry.h-1)<.001);
+assert.equal(imageGeometry.naturalWidth,1920);assert.equal(imageGeometry.naturalHeight,1080);
 const poses=await motion.evaluate(el=>{
  const lines=[...el.querySelectorAll('.neo-poster-line')],a=lines.map(x=>x.getAnimations()[0]);
  if(a.some(x=>!x))throw Error('Missing poster animation');
