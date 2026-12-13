@@ -5,7 +5,7 @@
 .neo-canvas .neo-mockup-scene{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;pointer-events:none}
 .neo-motion-poster{position:absolute;left:724.3037px;top:184.6621px;width:476.1162px;height:652.3945px;font-family:NeoEssay,sans-serif;color:#94c419;overflow:hidden}
 .neo-canvas .neo-poster-line{position:absolute;margin:0;white-space:pre;letter-spacing:-.04em;line-height:var(--rest-leading);font-synthesis:none;animation:neo-poster-breathe 6.4s linear infinite;animation-play-state:paused}
-.neo-canvas .neo-poster-copy{white-space:normal;text-align:justify;color:#94c419}
+.neo-canvas .neo-poster-copy{white-space:normal;text-align:justify;color:#94c419;opacity:.6}
 .neo-motion-mockup.is-motion-visible .neo-poster-line{animation-play-state:running}
 @keyframes neo-poster-breathe{
   0%,20%,100%{transform:translate(0,0);letter-spacing:-.04em;line-height:var(--rest-leading);animation-timing-function:cubic-bezier(.22,1.12,.36,1)}
