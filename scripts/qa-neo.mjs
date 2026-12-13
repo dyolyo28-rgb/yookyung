@@ -80,6 +80,17 @@ for(const id of ['862:2277','862:2285']){
 const bodySample=page.locator('[data-node-id="1390:4345"]');await bodySample.scrollIntoViewIfNeeded();
 const sample=await bodySample.evaluate(el=>{const s=getComputedStyle(el);return {family:s.fontFamily,weight:s.fontWeight,size:parseFloat(s.fontSize),spacing:parseFloat(s.letterSpacing)}});
 assert(sample.family.includes('NeoEssay'));assert.equal(sample.weight,'400');assert(Math.abs(sample.size-31.216)<.02);
+for(const width of [1920,1440,1280,1024,390]){
+ await page.setViewportSize({width,height:1000});
+ const rows=await bodySample.evaluate(el=>{
+  const node=el.firstChild,rows=[];if(!node||node.nodeType!==Node.TEXT_NODE)throw Error('Paragraph text node missing');
+  for(let i=0;i<node.textContent.length;i++){const r=document.createRange();r.setStart(node,i);r.setEnd(node,i+1);const b=r.getBoundingClientRect();let row=rows.find(x=>Math.abs(x.y-b.y)<.5);if(!row){row={y:b.y,text:''};rows.push(row);}row.text+=node.textContent[i];}
+  return rows.map(x=>x.text.trim());
+ });
+ assert.deepEqual(rows,["정방형 구조를 가진 서체일수록 본문에서의 여백 설계는","더욱 세밀하고 정교해야 합니다. 자간의 미세한 조율은 문단의","질감을 결정하며 사용자에게 전달되는 정보의 명확성을 좌우","하는 결정적인 장치가 됩니다. 글자와 글자 사이에 형성되는 공","간은 단순히 비어 있는 영역이 아니라, 각각의 글자가 독립적인","형태를 유지하면서도 하나의 유기적인 흐름을 만들어내도록","돕는 시각적 요소입니다. 일정한 크기와 비례를 가진 글자들이","반복적으로 배열될 때, 자간의 작은 변화는 문장 전체의 밀도와","균형에 영향을 미치며 읽는 과정에서 자연스러운 리듬을 형성","합니다. . 지나치게 좁은 자간은 글자 사이의 경계를 모호하게","만들어 시각적 피로를 유발하고, 반대로 지나치게 넓은 자간은","문장의 연결성을 약화시켜 정보의 흐름을 방해할 수 있습니다."],'Figma paragraph line breaks at '+width+'px');
+}
+await page.setViewportSize({width:1440,height:1000});
+console.log('NEO_PARAGRAPH_WRAP_PASS '+JSON.stringify({lines:12,widths:[1920,1440,1280,1024,390]}));
 const cdp=await page.context().newCDPSession(page);await cdp.send('DOM.enable');await cdp.send('CSS.enable');const doc=await cdp.send('DOM.getDocument');const sampleNode=await cdp.send('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'[data-node-id="1390:4345"]'});const usedFonts=await cdp.send('CSS.getPlatformFontsForNode',{nodeId:sampleNode.nodeId});assert(usedFonts.fonts.some(f=>f.isCustomFont&&/Nanum/i.test(f.familyName)&&f.glyphCount>0));
 console.log('ACTUAL_SAMPLE_FONTS '+JSON.stringify(usedFonts));
 const first=page.locator('.neo-body [data-node-id="862:2201"]');const leadingDemo=page.locator('.neo-body [data-node-id="862:2213"]');await first.scrollIntoViewIfNeeded();await page.mouse.move(1430,600);await page.waitForTimeout(100);
