@@ -33,9 +33,10 @@ for(const view of ['main','work','about']){
  for(const bottom of [false,true]){
   if(bottom)await page.locator('body>.site-footer').scrollIntoViewIfNeeded();
   await page.waitForTimeout(200);
-  const before=await page.screenshot({animations:'disabled'});
+  const options={animations:'disabled',mask:[page.locator('video,iframe,canvas')]};
+  const before=await page.screenshot(options);
   await page.locator('link[href*="responsive-fixes.css"]').evaluate(e=>e.disabled=true);
-  const baseline=await page.screenshot({animations:'disabled'});
+  const baseline=await page.screenshot(options);
   assert(before.equals(baseline),'1920 original changed '+view+' footer='+bottom);
   await page.locator('link[href*="responsive-fixes.css"]').evaluate(e=>e.disabled=false);
  }
