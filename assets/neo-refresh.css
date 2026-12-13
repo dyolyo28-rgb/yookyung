@@ -1,6 +1,6 @@
 /* Neo detail: current Figma frame 1376:4031, native 1920px layout. */
-.neo-body .neo-stage{height:calc(16135px * var(--neo-scale,1))}
-.neo-body .neo-canvas{height:16135px!important}
+.neo-body .neo-stage{height:calc(16009px * var(--neo-scale,1))}
+.neo-body .neo-canvas{height:16009px!important}
 .neo-canvas .neo-refresh-section{position:absolute;overflow:hidden}
 .neo-canvas .neo-refresh-section>img{position:absolute;inset:auto;display:block;max-width:none;width:100%;height:100%;object-fit:fill}
 .neo-canvas .neo-refresh-text{position:absolute;margin:0;padding:0;font-family:NeoEssay,Pretendard,sans-serif;font-style:normal;font-synthesis:none;white-space:pre-wrap;overflow-wrap:normal}
@@ -12,7 +12,7 @@
 .neo-canvas .neo-refresh-kiosk-art{object-fit:fill}
 .neo-canvas [data-node-id="870:2724"]{top:5028px}
 .neo-canvas [data-node-id="862:2159"]{top:6108.00390625px}
-.neo-canvas .neo-laptop-mockup{top:13836px;left:calc(50% + 4px);height:1081px}
+.neo-canvas .neo-laptop-mockup{top:13710px;left:calc(50% + 4px);height:1081px}
 .neo-canvas [data-node-id="862:2274"]{position:absolute;display:block;left:123px;top:4255px;width:1681px;height:633px}
 .neo-canvas [data-node-id="862:2276"]{position:relative;display:block;width:1681px;height:633px}
 .neo-canvas [data-node-id="862:2277"]{position:absolute;left:0;top:0;width:1681px;height:258px}
