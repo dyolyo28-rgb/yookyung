@@ -14,6 +14,12 @@ for(const [id,y,w,h] of [['870:2724',4118,1920,1080],['872:2844',9229,1920,1081]
  assert(Math.abs(dimensions.y-y)<.1);assert(Math.abs(dimensions.w-w)<.1);assert(Math.abs(dimensions.h-h)<.1);assert(dimensions.naturalWidth>0);assert(dimensions.naturalHeight>0);
 }
 
+const kiosk=page.locator('.neo-kiosk-mockup');
+assert.equal(await kiosk.count(),1);
+assert.equal(await kiosk.locator('img').count(),2);
+const kioskFit=await kiosk.evaluate(el=>{const outer=el.getBoundingClientRect(),plane=el.querySelector('.neo-kiosk-screen').getBoundingClientRect(),poster=el.querySelector('.neo-kiosk-screen img');return {inside:plane.left>=outer.left&&plane.right<=outer.right&&plane.top>=outer.top&&plane.bottom<=outer.bottom,loaded:poster.complete&&poster.naturalWidth>0,ratio:parseFloat(getComputedStyle(poster).width)/parseFloat(getComputedStyle(poster).height)}});
+assert(kioskFit.inside&&kioskFit.loaded);assert(Math.abs(kioskFit.ratio-522/738.3634)<.001);
+console.log('NEO_KIOSK_PASS '+JSON.stringify(kioskFit));
 const motion=page.locator('.neo-motion-mockup');
 await motion.scrollIntoViewIfNeeded();
 await page.waitForFunction(()=>document.querySelector('.neo-motion-mockup').classList.contains('is-motion-visible'));

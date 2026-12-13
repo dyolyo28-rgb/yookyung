@@ -19,3 +19,9 @@
 
 .neo-canvas .neo-laptop-mockup{left:50%;height:1080px;background:#b7fe04;overflow:hidden}
 .neo-laptop-mockup>video{display:block;width:100%;height:100%;object-fit:contain}
+
+.neo-canvas .neo-kiosk-mockup{left:0;height:1081px;overflow:hidden;background:#111;isolation:isolate}
+.neo-canvas .neo-kiosk-scene{position:absolute;inset:0;width:1920px;height:1081px;object-fit:fill}
+.neo-kiosk-screen{position:absolute;left:0;top:0;width:522px;height:900px;transform-origin:0 0;transform:matrix3d(0.6068728533292527,-0.0482469564034551,0,-0.0000821827744904668,0,0.6739583333333334,0,0,0,0,1,0,751.875,168.75,0,1);border-radius:30px;overflow:hidden;background:#090909}
+.neo-canvas .neo-kiosk-screen>img{position:absolute;left:0;top:80.8183px;width:522px;height:738.3634px;object-fit:contain}
+.neo-kiosk-glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.035),transparent 60%);mix-blend-mode:screen}
