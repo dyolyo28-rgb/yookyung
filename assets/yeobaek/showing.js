@@ -5,8 +5,8 @@ let active=true;
 const motions=[...document.querySelectorAll('[data-logo-motion]')].map(el=>({el,time:0,visible:false,wasVisible:false,items:data.map(d=>{const img=new Image();img.alt='';img.src='data:image/png;base64,'+d.data;Object.assign(img.style,{left:d.x/10.8+'%',top:d.y/10.8+'%',width:d.w/10.8+'%',height:d.h/10.8+'%'});el.append(img);return {...d,img};})}));
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function draw(m){const s=m.el.clientWidth/1080;for(const d of m.items){const p=ease((m.time-d.start)/(d.end-d.start));d.img.style.opacity=p;d.img.style.filter=p>=.999?'none':'blur('+(d.blur*Math.pow(1-p,1.65)*s)+'px)';}m.el.dataset.time=m.time.toFixed(2);}
-function size(){const scale=document.documentElement.clientWidth/1920;root.style.zoom=scale;const height=root.getBoundingClientRect().height;parent.postMessage({type:'yeobaek:height',height},location.origin);}
-new ResizeObserver(size).observe(document.documentElement);document.fonts.ready.then(size);addEventListener('load',size);
+function size(){const width=document.documentElement.clientWidth,scale=width/1920,mobile=width<=760||matchMedia("(pointer:coarse)").matches;root.style.zoom=mobile?'1':String(scale);root.style.transform=mobile?'scale('+scale+')':'';const height=root.getBoundingClientRect().height;const bodyHeight=mobile?Math.ceil(height)+'px':'';if(document.body.style.height!==bodyHeight)document.body.style.height=bodyHeight;parent.postMessage({type:'yeobaek:height',height},location.origin);}
+let sizeFrame=0;function scheduleSize(){if(sizeFrame)return;sizeFrame=requestAnimationFrame(()=>{sizeFrame=0;size()});}const layoutObserver=new ResizeObserver(scheduleSize);layoutObserver.observe(document.documentElement);layoutObserver.observe(root);document.fonts.ready.then(scheduleSize);addEventListener('load',scheduleSize);
 const videos=[...document.querySelectorAll('video')];videos.forEach(v=>{v.muted=true;v.defaultMuted=true;});
 function update(){const frame=window.frameElement,host=frame&&parent.document.querySelector('#project-detail');const frameBox=frame?.getBoundingClientRect();const hostBox=host?.getBoundingClientRect();const top=frameBox&&hostBox?Math.max(0,hostBox.top-frameBox.top):0;const bottom=frameBox&&hostBox?Math.min(innerHeight,hostBox.bottom-frameBox.top):innerHeight;
 for(const m of motions){const b=m.el.getBoundingClientRect();const visible=active&&b.bottom>top&&b.top<bottom;if(visible&&!m.wasVisible)m.time=0;m.visible=visible;m.wasVisible=visible;if(reduce.matches)m.time=6;draw(m);}
@@ -14,5 +14,5 @@ for(const v of videos){const b=v.getBoundingClientRect();const visible=active&&!
 }
 let last=performance.now();function tick(now){const dt=Math.min((now-last)/1000,.1);last=now;for(const m of motions)if(m.visible&&active&&!document.hidden&&!reduce.matches&&m.time<6){m.time=Math.min(6,m.time+dt);draw(m);}requestAnimationFrame(tick);}requestAnimationFrame(tick);
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='yeobaek:active')return;active=!!e.data.active;update();});
-addEventListener('resize',()=>{size();update()});addEventListener('scroll',update,{passive:true});document.addEventListener('visibilitychange',update);setInterval(update,200);size();update();
+addEventListener('resize',()=>{scheduleSize();update()});addEventListener('scroll',update,{passive:true});document.addEventListener('visibilitychange',update);setInterval(update,200);size();update();
 })();
