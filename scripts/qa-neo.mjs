@@ -9,10 +9,31 @@ await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...d
 const geometry=await page.evaluate(()=>{const canvas=document.querySelector('.neo-canvas'),stage=document.querySelector('.neo-stage'),panel=document.querySelector('#project-detail'),contents=document.querySelector('.work-contents');return {canvas:canvas.getBoundingClientRect().toJSON(),stage:stage.getBoundingClientRect().toJSON(),panel:panel.getBoundingClientRect().toJSON(),contents:contents.getBoundingClientRect().toJSON()};});
 assert(Math.abs(geometry.canvas.height-geometry.stage.height)<2);
 assert(geometry.contents.left>=geometry.panel.right);
-for(const [id,y,w,h] of [['870:2724',4118,1920,1134.506],['872:2844',9229,1920,1081]]){
+for(const [id,y,w,h] of [['870:2724',4118,1920,1080],['872:2844',9229,1920,1081]]){
  const dimensions=await page.locator(`.neo-body [data-node-id="${id}"]`).evaluate(el=>{const base=el.closest('.neo-canvas'),s=base.getBoundingClientRect().width/1920,b=el.getBoundingClientRect(),r=base.getBoundingClientRect();return {y:(b.y-r.y)/s,w:b.width/s,h:b.height/s,naturalWidth:el.querySelector('img').naturalWidth,naturalHeight:el.querySelector('img').naturalHeight};});
  assert(Math.abs(dimensions.y-y)<.1);assert(Math.abs(dimensions.w-w)<.1);assert(Math.abs(dimensions.h-h)<.1);assert(dimensions.naturalWidth>0);assert(dimensions.naturalHeight>0);
 }
+
+const motion=page.locator('.neo-motion-mockup');
+await motion.scrollIntoViewIfNeeded();
+await page.waitForFunction(()=>document.querySelector('.neo-motion-mockup').classList.contains('is-motion-visible'));
+assert.equal(await motion.locator('.neo-poster-line').count(),13);
+const poses=await motion.evaluate(el=>{
+ const lines=[...el.querySelectorAll('.neo-poster-line')],a=lines.map(x=>x.getAnimations()[0]);
+ if(a.some(x=>!x))throw Error('Missing poster animation');
+ const pose=t=>{a.forEach(x=>{x.pause();x.currentTime=t});return lines.map(x=>({transform:getComputedStyle(x).transform,spacing:getComputedStyle(x).letterSpacing,leading:getComputedStyle(x).lineHeight}))};
+ const rest=pose(0),spread=pose(3200),returned=pose(6000);
+ a.forEach(x=>x.play());
+ return {rest,spread,returned};
+});
+assert.deepEqual(poses.rest,poses.returned);
+assert.notEqual(poses.rest[0].transform,poses.spread[0].transform);
+assert.notEqual(poses.rest[10].leading,poses.spread[10].leading);
+assert.notEqual(poses.rest[10].transform,poses.spread[10].transform);
+await page.emulateMedia({reducedMotion:'reduce'});
+assert.equal(await motion.locator('.neo-poster-line').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+await page.emulateMedia({reducedMotion:'no-preference'});
+console.log('NEO_MOTION_POSTER_PASS '+JSON.stringify({lines:13,bodyAndHeadlineMotion:true,restoredLayout:true,reducedMotion:true}));
 const glyph=page.locator('.neo-body [data-node-id="835:2781"]');
 await glyph.scrollIntoViewIfNeeded();
 assert.equal(await glyph.locator('.neo-jamo-row').count(),7);
