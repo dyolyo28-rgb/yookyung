@@ -141,3 +141,6 @@
 - 2026-12-14 메인·Work·About 공통 푸터를 Work 기준 단일 스타일로 통일(타이포/위치/높이/모바일 포함). 메인 푸터의 기존 칩 트레일 이벤트 제거. detail-open에서는 공통 푸터를 visibility:hidden 처리해 상세 패널 위 겹침을 없애고 문서 높이·기존 스크롤 복원 유지.
 - About 콘텐츠 상단/좌측 인셋과 h1 폰트를 Work의 --work-top/--work-edge 및 Helvetica Roman으로 통일, 모바일 상단88px/제목42px 적용. 넓은 화면에서도 시작점이 어긋나지 않도록 About 최대 폭 제한 해제.
 - 검증: 1440/1024/390px에서 Work/About 네비게이션과 제목의 실제 글자 시작 좌표 일치, 세 페이지 푸터 위치·폰트·높이 일치, Work 하단→Neo 상세 진입 시 푸터 숨김/비노출·닫기 후 복원 확인. 브라우저 오류0건.
+
+
+- 2026-12-14 GitHub Pages 기본 배포가 deployment_queued/syncing_files 상태에서 10분 제한으로 취소되는 문제 대응. Pages Source를 GitHub Actions로 전환하고 main push 자동 배포 워크플로 추가. 기존 정적 파일 그대로 패키징하며 공개 배포 단계의 대기 한도를30분으로 확대, 기존 URL/콘텐츠/HTTPS 유지.
