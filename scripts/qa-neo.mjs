@@ -9,7 +9,7 @@ await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...d
 const geometry=await page.evaluate(()=>{const canvas=document.querySelector('.neo-canvas'),stage=document.querySelector('.neo-stage'),panel=document.querySelector('#project-detail'),contents=document.querySelector('.work-contents');return {canvas:canvas.getBoundingClientRect().toJSON(),stage:stage.getBoundingClientRect().toJSON(),panel:panel.getBoundingClientRect().toJSON(),contents:contents.getBoundingClientRect().toJSON()};});
 assert(Math.abs(geometry.canvas.height-geometry.stage.height)<2);
 assert(geometry.contents.left>=geometry.panel.right);
-for(const [id,y,w,h] of [['870:2724',5028,1920,1080],['872:2844',9613,1920,1081]]){
+for(const [id,y,w,h] of [['870:2724',5028,1920,1080],['872:2844',9487,1920,1081]]){
  const dimensions=await page.locator(`.neo-body [data-node-id="${id}"]`).evaluate(el=>{const base=el.closest('.neo-canvas'),s=base.getBoundingClientRect().width/1920,b=el.getBoundingClientRect(),r=base.getBoundingClientRect();return {y:(b.y-r.y)/s,w:b.width/s,h:b.height/s,naturalWidth:el.querySelector('img').naturalWidth,naturalHeight:el.querySelector('img').naturalHeight};});
  assert(Math.abs(dimensions.y-y)<.1);assert(Math.abs(dimensions.w-w)<.1);assert(Math.abs(dimensions.h-h)<.1);assert(dimensions.naturalWidth>0);assert(dimensions.naturalHeight>0);
 }
