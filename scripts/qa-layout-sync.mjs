@@ -1,0 +1,38 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch(),page=await browser.newPage();
+await page.emulateMedia({reducedMotion:'reduce'});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const heading=selector=>page.locator(selector).evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);const b=r.getBoundingClientRect();return {x:b.x,y:b.y};});
+const navigation=()=>page.locator('.main-header').evaluate(el=>[...el.querySelectorAll('.work,.about,.header-email')].map(n=>{const s=getComputedStyle(n),b=n.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,line:s.lineHeight,spacing:s.letterSpacing,display:s.display};}));
+const footer=()=>page.locator('body>.site-footer').evaluate(el=>{const base=el.getBoundingClientRect(),inner=el.querySelector('.site-footer-inner').getBoundingClientRect();return {height:inner.height,background:getComputedStyle(el).backgroundColor,items:['.footer-menu','.footer-social','.connect-title','.footer-copyright','.footer-back-top'].map(sel=>{const n=el.querySelector(sel),b=n.getBoundingClientRect(),s=getComputedStyle(n);return {x:b.x-base.x,y:b.y-base.y,font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,color:s.color,spacing:s.letterSpacing};})};});
+for(const width of [1440,1024,390]){
+ await page.setViewportSize({width,height:1000});
+ await page.goto('http://127.0.0.1:8765/#work');
+ await page.locator('#work-page-title').waitFor();await page.evaluate(()=>document.fonts.ready);
+ const workStart=await heading('#work-page-title'),workNav=await navigation();
+ await page.locator('body>.site-footer').scrollIntoViewIfNeeded();
+ const workFooter=await footer();
+ assert(await page.locator('body>.site-footer').isVisible());
+ const before=await page.evaluate(()=>scrollY);assert(before>0);
+ if(width>760)await page.locator('.contents-link[data-project="07"]').click();
+ else await page.evaluate(()=>{location.hash='work-07-detail';});
+ await page.locator('#project-detail').waitFor({state:'visible'});
+ assert(await page.locator('body').evaluate(el=>el.classList.contains('detail-open')));
+ const hidden=await page.locator('body>.site-footer').evaluate(el=>({visibility:getComputedStyle(el).visibility,hits:document.elementsFromPoint(20,innerHeight-20).some(n=>n===el||el.contains(n))}));
+ assert.equal(hidden.visibility,'hidden');assert.equal(hidden.hits,false);
+ await page.locator('.project-close').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});
+ assert.equal(await page.locator('body>.site-footer').evaluate(el=>getComputedStyle(el).visibility),'visible');
+ await page.goto('http://127.0.0.1:8765/#about');await page.locator('#about-title').waitFor();await page.evaluate(()=>document.fonts.ready);
+ const aboutStart=await heading('#about-title'),aboutNav=await navigation();
+ assert(Math.abs(workStart.x-aboutStart.x)<.5,JSON.stringify({width,workStart,aboutStart}));
+ assert(Math.abs(workStart.y-aboutStart.y)<.5,JSON.stringify({width,workStart,aboutStart}));
+ assert.deepEqual(aboutNav,workNav,'Work/About navigation at '+width);
+ await page.locator('body>.site-footer').scrollIntoViewIfNeeded();
+ assert.deepEqual(await footer(),workFooter,'About footer at '+width);
+ await page.goto('http://127.0.0.1:8765/#main');
+ await page.locator('body>.site-footer').scrollIntoViewIfNeeded();await page.evaluate(()=>document.fonts.ready);
+ assert.deepEqual(await footer(),workFooter,'Main footer at '+width);
+ console.log('LAYOUT_SYNC_PASS '+JSON.stringify({width,heading:workStart,footerHeight:workFooter.height,detailFooterHidden:true,sharedNavigation:true}));
+}
+assert.deepEqual(errors,[]);await browser.close();

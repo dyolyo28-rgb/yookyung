@@ -1,0 +1,26 @@
+name: Verify shared footer and content alignment
+on:
+  push:
+    branches: [layout-sync-20261214]
+    paths:
+      - index.html
+      - assets/work-redesign.css
+      - assets/about-page.css
+      - scripts/qa-layout-sync.mjs
+      - .github/workflows/qa-layout-sync.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check navigation, footer consistency and detail overlays
+        run: |
+          python3 -m http.server 8765 >/tmp/layout-server.log 2>&1 &
+          node scripts/qa-layout-sync.mjs
