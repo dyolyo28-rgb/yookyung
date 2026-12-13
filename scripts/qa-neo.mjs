@@ -79,10 +79,10 @@ const cdp=await page.context().newCDPSession(page);await cdp.send('DOM.enable');
 console.log('ACTUAL_SAMPLE_FONTS '+JSON.stringify(usedFonts));
 const first=page.locator('.neo-body [data-node-id="862:2201"]');const leadingDemo=page.locator('.neo-body [data-node-id="862:2213"]');await first.scrollIntoViewIfNeeded();await page.mouse.move(1430,600);await page.waitForTimeout(100);
 const baseline=await Promise.all([first,leadingDemo].map(el=>el.getAttribute('data-neo-state')));
-await page.waitForTimeout(2900);
-const cycle1=await Promise.all([first,leadingDemo].map(el=>el.getAttribute('data-neo-state')));for(let i=0;i<2;i++)assert.notEqual(cycle1[i],baseline[i],'Both demos continue with the pointer over spacing');
-await leadingDemo.hover();await page.waitForTimeout(2900);
-const cycle2=await Promise.all([first,leadingDemo].map(el=>el.getAttribute('data-neo-state')));for(let i=0;i<2;i++)assert.notEqual(cycle2[i],cycle1[i],'Both demos continue with the pointer over leading');
+async function nextDemoStates(initial){return Promise.all([first,leadingDemo].map(async(el,i)=>{const id=i?'862:2213':'862:2201';await page.waitForFunction(({id,state})=>document.querySelector('[data-node-id="'+id+'"]').dataset.neoState!==state,{id,state:initial[i]},{timeout:4500});return el.getAttribute('data-neo-state')}));}
+const cycle1=await nextDemoStates(baseline);for(let i=0;i<2;i++)assert.notEqual(cycle1[i],baseline[i],'Both demos continue with the pointer over spacing');
+await leadingDemo.hover();
+const cycle2=await nextDemoStates(cycle1);for(let i=0;i<2;i++)assert.notEqual(cycle2[i],cycle1[i],'Both demos continue with the pointer over leading');
 const scrollTrace=[];const startScroll=await page.locator('#project-detail').evaluate(el=>el.scrollTop);
 for(let i=0;i<70;i++){await page.locator('#project-detail').evaluate((el,{start,i})=>el.scrollTop=start+(i%2?75:-75),{start:startScroll,i});await page.waitForTimeout(100);scrollTrace.push({scroll:await page.locator('#project-detail').evaluate(el=>el.scrollTop),spacing:await first.getAttribute('data-neo-state'),leading:await leadingDemo.getAttribute('data-neo-state')});}
 assert(new Set(scrollTrace.map(x=>x.scroll)).size>1,'Test must actually scroll');for(const key of ['spacing','leading'])assert(scrollTrace.filter((x,i)=>i&&x[key]!==scrollTrace[i-1][key]).length>=2,'Must keep cycling during scrolling: '+key);
