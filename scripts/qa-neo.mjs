@@ -77,6 +77,18 @@ for(let i=0;i<70;i++){await page.locator('#project-detail').evaluate((el,{start,
 assert(new Set(scrollTrace.map(x=>x.scroll)).size>1,'Test must actually scroll');for(const key of ['spacing','leading'])assert(scrollTrace.filter((x,i)=>i&&x[key]!==scrollTrace[i-1][key]).length>=2,'Must keep cycling during scrolling: '+key);
 console.log('SCROLL_PLAYBACK_PASS '+JSON.stringify({samples:scrollTrace.length,spacingChanges:scrollTrace.filter((x,i)=>i&&x.spacing!==scrollTrace[i-1].spacing).length,leadingChanges:scrollTrace.filter((x,i)=>i&&x.leading!==scrollTrace[i-1].leading).length}));
 console.log('CONTINUOUS_DEMOS_PASS '+JSON.stringify({baseline,cycle1,cycle2}));
+
+const laptop=page.locator('.neo-laptop-mockup');
+assert.equal(await laptop.count(),1);
+assert.equal(await laptop.locator('video[data-loop-video]').count(),1);
+await laptop.scrollIntoViewIfNeeded();
+await page.waitForFunction(()=>{const v=document.querySelector('.neo-laptop-mockup video');return v?.readyState>=2&&!v.paused});
+const media=await laptop.locator('video').evaluate(v=>({time:v.currentTime,muted:v.muted,loop:v.loop,inline:v.playsInline,width:v.videoWidth,height:v.videoHeight,duration:v.duration}));
+assert(media.muted&&media.loop&&media.inline);assert.equal(media.width,1920);assert.equal(media.height,1080);assert(media.duration>2.8&&media.duration<2.9);
+await page.waitForTimeout(700);
+const after=await laptop.locator('video').evaluate(v=>v.currentTime);assert(Math.abs(after-media.time)>.1);
+const fit=await laptop.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('video').getBoundingClientRect();return {width:Math.abs(a.width-b.width),height:Math.abs(a.height-b.height),left:Math.abs(a.x-b.x)}});assert(fit.width<.1&&fit.height<.1&&fit.left<.1);
+console.log('NEO_LAPTOP_PASS '+JSON.stringify({...media,playing:true,fit}));
 const footer=page.locator('.neo-body>.project-footer');assert.equal(await footer.count(),1);assert.equal(await footer.locator('.project-footer-name').innerText(),'나눔스퀘어 네오');assert.equal(await page.locator('.neo-return,[data-node-id="878:3200"]').count(),0);await footer.scrollIntoViewIfNeeded();console.log('FOOTER_IMAGE_START'+(await footer.screenshot({type:'jpeg',quality:90})).toString('base64')+'FOOTER_IMAGE_END');await footer.locator('.project-back').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});
 for(const id of ['01','02','07']){await page.locator(`.contents-link[data-project="${id}"]`).click();await page.waitForURL(`**/#work-${id}-detail`);await page.locator('#project-detail').waitFor({state:'visible'});await page.locator('.project-close').click();await page.waitForURL('**/#work');await page.locator('#project-detail').waitFor({state:'hidden'});}
 await page.setViewportSize({width:390,height:844});await page.goto('http://127.0.0.1:8765/#work-07-detail');await page.locator('.neo-body').waitFor();assert.equal(Math.round((await page.locator('#project-detail').boundingBox()).width),390);

@@ -16,3 +16,6 @@
 
 .neo-canvas .neo-poster-fixed{animation:none;transform:none;letter-spacing:-.04em}
 .neo-canvas [data-node-id="862:2159"]{top:5198px}
+
+.neo-canvas .neo-laptop-mockup{left:50%;height:1080px;background:#b7fe04;overflow:hidden}
+.neo-laptop-mockup>video{display:block;width:100%;height:100%;object-fit:contain}
