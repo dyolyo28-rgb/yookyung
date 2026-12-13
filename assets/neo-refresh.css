@@ -42,7 +42,7 @@
 .neo-banner-live>svg{position:absolute;inset:0;width:1800px;height:793px;overflow:visible}
 .neo-canvas .neo-banner-live>.neo-banner-letter{position:absolute;left:0;top:0;padding:0;margin:0;font-family:NeoEssay,Pretendard,sans-serif;font-style:normal;font-synthesis:none;white-space:pre;will-change:transform}
 
-.neo-cover-live{position:absolute;left:555px;top:400px;width:954.1953125px;height:517.0015869140625px;transform:scale(0.5470578121290027);transform-origin:0 0;mix-blend-mode:multiply;pointer-events:none}
+.neo-cover-live{position:absolute;left:555px;top:310px;width:954.1953125px;height:517.0015869140625px;transform:scale(0.5470578121290027);transform-origin:0 0;mix-blend-mode:multiply;pointer-events:none}
 .neo-cover-live>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .neo-canvas .neo-cover-live>p{position:absolute;margin:0;padding:0;font-family:NeoEssay,Pretendard,sans-serif;font-weight:800;font-style:normal;font-synthesis:none;white-space:pre}
 

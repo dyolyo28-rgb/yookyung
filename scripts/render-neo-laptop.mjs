@@ -2,7 +2,7 @@ import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import assert from 'node:assert/strict';
-const W=1920,H=1080,FPS=60,D=2.845187545776367,frames=Math.round(D*FPS);
+const W=1920,H=1080,FPS=60,D=3.244187545776367,frames=Math.round(D*FPS);
 function homography(w,h,quad){
  const src=[[0,0],[w,0],[w,h],[0,h]],rows=[];
  for(let i=0;i<4;i++){const [x,y]=src[i],[u,v]=quad[i];rows.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]);}
@@ -30,17 +30,22 @@ const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-vcodec','m
 const exit=once(ff,'exit');
 for(let i=0;i<frames;i++){
  await page.evaluate(({time})=>{
-  const leg=1.0220937728881836,hold=.8;
+  const leg=1.0220937728881836,hold=.6;
   function spring(p){const t=p*leg,w=Math.sqrt(100-7.5**2);const s=t=>1-Math.exp(-7.5*t)*(Math.cos(w*t)+7.5/w*Math.sin(w*t));return s(t)/s(leg)}
-  let small=time<leg?spring(time/leg):time<leg+hold?1:1-spring((time-leg-hold)/leg);
+  const grow=time<hold?0:time<hold+leg?spring((time-hold)/leg):time<hold+leg+hold?1:1-spring((time-hold-leg-hold)/leg);
+  const scale=1+.23*grow;
   for(const el of document.querySelectorAll('.type')){
-   const size=287.334228515625+(105.08222811671088-287.334228515625)*small;
-   el.style.left=(111.1326293945312+(650-111.1326293945312)*small)+'px';
-   el.style.top=(Number(el.dataset.row)-103.37002563476562*(1-small))+'px';
-   el.style.fontSize=size+'px';
-   el.style.opacity=String(Math.max(0,Math.min(1,el.classList.contains('light')?small:1-small)));
+   el.style.left='111.1326293945312px';
+   el.style.top=(Number(el.dataset.row)-103.37002563476562)+'px';
+   el.style.fontSize='287.334228515625px';
+   el.style.opacity=el.classList.contains('heavy')?'1':'0';
   }
+  const screen=document.querySelector('.screen');
+  let typeGroup=document.querySelector('.type-group');
+  if(!typeGroup){typeGroup=document.createElement('div');typeGroup.className='type-group';typeGroup.style.cssText='position:absolute;inset:0;transform-origin:50% 50%';screen.prepend(typeGroup);for(const el of [...screen.querySelectorAll('.type')])typeGroup.append(el);}
+  typeGroup.style.transform='scale('+scale+')';
  },{time:i/FPS});
+ if([0,Math.round(FPS*(.6+1.0220937728881836))].includes(i))await page.screenshot({path:'outputs/neo-laptop-'+i+'.png'});
  const jpg=await page.screenshot({type:'jpeg',quality:97});
  if(!ff.stdin.write(jpg))await once(ff.stdin,'drain');
 }

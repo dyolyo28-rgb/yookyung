@@ -1,0 +1,44 @@
+name: Render Neo cover and enlarged laptop motion
+on:
+  push:
+    branches: [neo-cover-motion-20261213]
+    paths:
+      - .github/workflows/neo-motion-update.yml
+      - scripts/render-neo-laptop.mjs
+      - scripts/render-neo-thumbnails.mjs
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Render and verify media
+        run: |
+          mkdir -p outputs
+          python3 -m http.server 8765 >/tmp/neo-server.log 2>&1 &
+          node scripts/render-neo-laptop.mjs
+          node scripts/render-neo-thumbnails.mjs
+          node scripts/qa-neo-thumbnails.mjs
+          node scripts/qa-neo.mjs >outputs/qa-neo.log 2>&1
+          ffprobe -v error -show_entries stream=codec_type,width,height -of json assets/neo-laptop-prototype.mp4
+      - name: Save regenerated media
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/neo-laptop-prototype.mp4 assets/work-thumbnails/07-filled.png assets/work-thumbnails/07-motion.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m 'Render relocated Neo covers and larger laptop type loop'
+            git push
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neo-update-review
+          path: outputs/
