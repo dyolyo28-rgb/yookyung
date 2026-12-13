@@ -1,7 +1,7 @@
 @font-face{font-family:Pretendard;src:url('../rove/assets/PretendardVariable.ttf') format('truetype');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Arita Buri';src:url('./media/arita-buri-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Arita Buri';src:url('./media/arita-buri-Light.woff2') format('woff2');font-weight:300;font-display:swap}
-*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;overflow-x:clip}body{font-family:Pretendard,Arial,sans-serif;line-height:1.5}p,h1,h2,h3{margin:0}img,video{display:block;max-width:none}button{font:inherit}
+*{box-sizing:border-box;--tx:0px;--ty:0px;--rot:0deg;--sy:1}html,body{margin:0;padding:0;background:#fff;overflow-x:clip}body{font-family:Pretendard,Arial,sans-serif;line-height:1.5}p,h1,h2,h3{margin:0}img,video{display:block;max-width:none}button{font:inherit}
 .yeobaek-canvas{position:relative;width:1920px;background:#fff;overflow:hidden}
 [data-node-id="377:1889"]{position:relative!important}
 .identity-motion{position:absolute;width:600px;height:600px;left:50%;top:181.8889px;transform:translateX(-50%);pointer-events:none;isolation:isolate}
@@ -546,3 +546,14 @@
  html,body{overflow:hidden}
  .yeobaek-canvas{position:absolute;left:0;top:0;transform-origin:0 0}
 }
+
+/* Competitor cards share the same 1848px content grid as adjacent panels. */
+[data-node-id="377:4350"]{display:block}
+[data-node-id="377:4351"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;height:556px;align-items:stretch}
+[data-node-id="377:4351"]>[data-node-id]{width:auto;height:556px;min-width:0;border-radius:20px;overflow:hidden}
+[data-node-id="377:4862"]{width:100%;height:556px}
+[data-node-id="377:4862"] img{height:auto;top:-58.3265%}
+[data-node-id="377:4864"]{width:100%;height:750px;left:0;top:-185px}
+[data-node-id="377:4864"] img{height:100%;width:100%;object-fit:cover}
+[data-node-id="377:4355"],[data-node-id="377:4356"],[data-node-id="377:4357"]{left:36px;width:calc(100% - 72px)}
+[data-node-id="377:4365"],[data-node-id="377:4366"],[data-node-id="377:4367"]{left:36px}
