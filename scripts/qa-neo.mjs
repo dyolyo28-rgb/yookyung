@@ -15,6 +15,7 @@ for(const [id,y,w,h] of [['870:2724',5028,1920,1080],['872:2844',9487,1920,1081]
 }
 
 const cover=page.locator('.neo-cover-live');await cover.scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('.neo-cover-live')?.dataset.coverPlaying==='true');assert.equal(await cover.locator('rect').count(),7);
+const coverStyle=await cover.evaluate(el=>({left:parseFloat(getComputedStyle(el).left),top:parseFloat(getComputedStyle(el).top)}));assert.equal(coverStyle.left,555);assert.equal(coverStyle.top,310);
 const coverPoses=await cover.evaluate(root=>{const a=[...root.querySelectorAll('rect')].map(e=>e.getAnimations()[0]);const widths=t=>{a.forEach(x=>{x.pause();x.currentTime=t});return [...root.querySelectorAll('rect')].map(e=>parseFloat(getComputedStyle(e).width));};const initial=widths(0),filled=widths(3000),returned=widths(3807),iterations=a[0].effect.getTiming().iterations;a.forEach(x=>x.play());return {initial,filled,returned,infinite:iterations===Infinity}});assert(coverPoses.infinite);assert(coverPoses.filled.every((w,i)=>w>coverPoses.initial[i]+100));assert(coverPoses.returned.every((w,i)=>Math.abs(w-coverPoses.initial[i])<.1));
 const grid=await page.locator('.neo-overview').evaluate(el=>{const canvas=el.closest('.neo-canvas'),b=canvas.getBoundingClientRect(),s=b.width/1920,copy=el.querySelector('p').getBoundingClientRect(),table=el.querySelector('dl').getBoundingClientRect();return {copyLeft:(copy.left-b.left)/s,tableLeft:(table.left-b.left)/s,tableRight:(table.right-b.left)/s}});assert(Math.abs(grid.copyLeft-120)<.2);assert(Math.abs(grid.tableLeft-960)<.2);assert(Math.abs(grid.tableRight-1800)<.2);console.log('NEO_COVER_GRID_PASS '+JSON.stringify({highlights:7,loop:true,grid}));
 const kiosk=page.locator('.neo-refresh-kiosk');
@@ -78,7 +79,7 @@ for(const id of ['862:2277','862:2285']){
 }
 const bodySample=page.locator('[data-node-id="1390:4345"]');await bodySample.scrollIntoViewIfNeeded();
 const sample=await bodySample.evaluate(el=>{const s=getComputedStyle(el);return {family:s.fontFamily,weight:s.fontWeight,size:parseFloat(s.fontSize),spacing:parseFloat(s.letterSpacing)}});
-assert(sample.family.includes('NeoEssay'));assert.equal(sample.weight,'400');assert(Math.abs(sample.size-32.29675)<.02);
+assert(sample.family.includes('NeoEssay'));assert.equal(sample.weight,'400');assert(Math.abs(sample.size-31.216)<.02);
 const cdp=await page.context().newCDPSession(page);await cdp.send('DOM.enable');await cdp.send('CSS.enable');const doc=await cdp.send('DOM.getDocument');const sampleNode=await cdp.send('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'[data-node-id="1390:4345"]'});const usedFonts=await cdp.send('CSS.getPlatformFontsForNode',{nodeId:sampleNode.nodeId});assert(usedFonts.fonts.some(f=>f.isCustomFont&&/Nanum/i.test(f.familyName)&&f.glyphCount>0));
 console.log('ACTUAL_SAMPLE_FONTS '+JSON.stringify(usedFonts));
 const first=page.locator('.neo-body [data-node-id="862:2201"]');const leadingDemo=page.locator('.neo-body [data-node-id="862:2213"]');await first.scrollIntoViewIfNeeded();await page.mouse.move(1430,600);await page.waitForTimeout(100);
@@ -99,7 +100,7 @@ assert.equal(await laptop.locator('video[data-loop-video]').count(),1);
 await laptop.scrollIntoViewIfNeeded();
 await page.waitForFunction(()=>{const v=document.querySelector('.neo-laptop-mockup video');return v?.readyState>=2&&!v.paused});
 const media=await laptop.locator('video').evaluate(v=>({time:v.currentTime,muted:v.muted,loop:v.loop,inline:v.playsInline,width:v.videoWidth,height:v.videoHeight,duration:v.duration}));
-assert(media.muted&&media.loop&&media.inline);assert.equal(media.width,1920);assert.equal(media.height,1080);assert(media.duration>2.8&&media.duration<2.9);
+assert(media.muted&&media.loop&&media.inline);assert.equal(media.width,1920);assert.equal(media.height,1080);assert(media.duration>3.2&&media.duration<3.3);
 await page.waitForTimeout(700);
 const after=await laptop.locator('video').evaluate(v=>v.currentTime);assert(Math.abs(after-media.time)>.1);
 const fit=await laptop.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('video').getBoundingClientRect();return {width:Math.abs(a.width-b.width),height:Math.abs(a.height-b.height),left:Math.abs(a.x-b.x)}});assert(fit.width<.1&&fit.height<.1&&fit.left<.1);

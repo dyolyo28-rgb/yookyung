@@ -117,3 +117,9 @@
 - Work: silent looping 1920×1080/60fps cover MP4. Main: static cover with all seven green highlights filled.
 - Separate spacing/leading demo cycles shortened from 2600/2800ms to 1600/1800ms; movement transitions unchanged.
 - Verified generated media, autoplay/loop, main static image, full Neo desktop/mobile regression; no page errors.
+
+
+- 2026-12-13 Neo 표지 타이포를 Figma 1376:4219 기준 (555,310)으로 이동(기존 y400). 상세 하이라이트 모션 유지, Work 무음 반복 MP4와 메인 전체 강조 PNG도 같은 배치로 다시 렌더링하고 캐시 갱신.
+- 노트북 ‘크기 무게 질감’은 첨부의 큰 Heavy 세 줄 상태로 시작해 23% 추가 확대 후 복귀하는 약3.25초 반복으로 변경. 원본 사진·화면 투시·노치·무음 반복·화면 밖 정지 유지.
+- Figma 1477:1429 행간 비교: 제목 169.965px/125%, 본문 31.216px/160%와 원본 위치·폭 반영, 제목 안내 176pt로 동기화. 기존 나눔스퀘어 Neo 폰트·배너·포스터·자간/행간 모션·상세 주소 유지.
+- 검증: 1920×1080/60fps 무음 영상 생성 및 썸네일 자동 재생·메인 정지 이미지 검사 통과. 전체 Neo 데스크톱/390px 반응형·자형·폰트·상세 경로·재생 회귀 검사 통과, 브라우저 오류0건.
