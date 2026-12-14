@@ -1,0 +1,23 @@
+name: Prepare Yeobaek competitor image
+on:
+  push:
+    branches: [yeobaek-quick-add-20261214]
+    paths: ['.github/workflows/yeobaek-quick-image.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm install --no-save sharp
+      - run: curl -f -L --retry 2 --max-time 90 -sS 'https://www.figma.com/api/mcp/asset/4f78be8c-fba3-434c-a242-41b6355144ff/0be92722023ab81f.png' -o /tmp/source.png
+      - name: Optimize the single requested image
+        run: |
+          node --input-type=module <<'JS'
+          import sharp from 'sharp';import fs from 'node:fs/promises';import crypto from 'node:crypto';
+          const input='/tmp/source.png',output='/tmp/0be92722023ab81f.webp',m=await sharp(input).metadata(),lossless=!!m.hasAlpha&&!(await sharp(input).stats()).isOpaque;
+          await sharp(input).webp({quality:94,lossless,effort:6}).toFile(output);
+          const b=await fs.readFile(output),v=await sharp(output).metadata();if(v.width!==m.width||v.height!==m.height)throw Error('Image size changed');
+          console.log('IMAGE_META '+JSON.stringify({name:'0be92722023ab81f.png',file:'0be92722023ab81f.webp',originalBytes:(await fs.stat(input)).size,bytes:b.length,width:v.width,height:v.height,lossless,sha:crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')}));
+          const s=b.toString('base64');for(let i=0;i<s.length;i+=60000)console.log('IMAGE_DATA '+s.slice(i,i+60000));
+          JS
