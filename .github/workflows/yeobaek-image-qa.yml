@@ -1,0 +1,27 @@
+name: Verify synchronized Yeobaek images
+on:
+  push:
+    branches: [yeobaek-image-update-20261214]
+    paths: ['assets/yeobaek/**','yeobaek/**','scripts/**','index.html','.github/workflows/yeobaek-image-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright esbuild
+      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          node --check scripts/build-yeobaek.mjs
+          npx esbuild scripts/yeobaek-source.jsx --outfile=/tmp/yeobaek-source.js --jsx=automatic
+      - run: python3 -m http.server 8765 >/tmp/yeobaek-images-http.log 2>&1 &
+      - run: node scripts/qa-yeobaek-images.mjs
+      - run: node scripts/qa-yeobaek-iphone-fonts.mjs
+      - run: node scripts/qa-yeobaek-layout.mjs
+      - run: node scripts/qa-yeobaek.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yeobaek-images-review
+          path: /tmp/yeobaek-images-qa

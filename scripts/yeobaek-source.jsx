@@ -1,8 +1,8 @@
 const assetPathPrefix = "./media";
 const imgImage475 = `${assetPathPrefix}/4449fb83a6cdc6a6.png`;
-const imgRectangle656 = `${assetPathPrefix}/353773c24361823f.png`;
+const imgRectangle656 = `${assetPathPrefix}/443b3573a31d285d.png`;
 const imgImage49 = `${assetPathPrefix}/717327d224c804b9.png`;
-const imgImage50 = `${assetPathPrefix}/ad8dfa63bbba1c17.png`;
+const imgImage50 = `${assetPathPrefix}/9e846571ab695a0f.png`;
 const imgImage48 = `${assetPathPrefix}/0e0059f4e5191611.png`;
 const imgImage417 = `${assetPathPrefix}/2c10aee9f5b7cc3c.png`;
 const imgImage478 = `${assetPathPrefix}/257c0ad85fafedd0.png`;
@@ -20,7 +20,7 @@ const imgImage2416 = `${assetPathPrefix}/14b95bcdc62c731d.png`;
 const imgImage2421 = `${assetPathPrefix}/b72f6a44ffd71e14.png`;
 const imgImage2422 = `${assetPathPrefix}/4640d4d8652dfe91.png`;
 const imgImage2424 = `${assetPathPrefix}/c09eeec6e6276f48.png`;
-const imgImage2417 = `${assetPathPrefix}/e4c843965747645b.png`;
+const imgImage2417 = `${assetPathPrefix}/a7412b3d56c2ec78.png`;
 const imgImage2415 = `${assetPathPrefix}/4e384b6a1da73961.png`;
 const imgImage435 = `${assetPathPrefix}/48cf447441f0e11d.png`;
 const imgImage436 = `${assetPathPrefix}/3cdbd4776688389a.png`;
@@ -47,7 +47,7 @@ const imgImage2426 = `${assetPathPrefix}/d6f0a0f25c9482ec.png`;
 const imgImage2427 = `${assetPathPrefix}/a7e99475bc4e0b6e.png`;
 const imgImage2429 = `${assetPathPrefix}/699b1bff9f1c0d55.png`;
 const imgLine752 = `${assetPathPrefix}/10f3d01bcb3baf4a.svg`;
-const imgLine753 = `${assetPathPrefix}/683ae9316665a349.svg`;
+const imgLine753 = `${assetPathPrefix}/b1d9e7f42c3441a6.svg`;
 const imgLine757 = `${assetPathPrefix}/cb9259a1f790e9b2.svg`;
 const imgRectangle346603537 = `${assetPathPrefix}/2a3e5d0d6cdb38f2.svg`;
 const imgSetings = `${assetPathPrefix}/6fd3360a032597cc.svg`;
@@ -68,6 +68,9 @@ const imgSetings1 = `${assetPathPrefix}/12abd8e230d8c6d5.svg`;
 const imgGroup3 = `${assetPathPrefix}/c5b4e8acc4ab5afc.svg`;
 const imgGroup1707488003 = `${assetPathPrefix}/c5e5db87830eace6.svg`;
 
+const imgImage2451 = `${assetPathPrefix}/31fc13cc751578c6.png`;
+const imgImage2452 = `${assetPathPrefix}/f4891c6109a9f7d0.png`;
+const imgImage2450 = `${assetPathPrefix}/0c3bf27e46408bf2.png`;
 export default function YeobaekShowing() {
   return (
     <div className="y0 y1 y2" data-node-id="377:1888" data-name="과제11_22561123_한유경_쇼잉1">
@@ -155,64 +158,57 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y4 y5 y6 y41 y1 y14 y52" data-node-id="377:4345">
-            <div className="y4 y5 y6 y69 y70 y1 y14 y52" data-node-id="377:4349">
-              <div className="y71 y72 y73 y74 y1 y14 y52" data-node-id="377:4350">
-                <div className="y75 y4 y5 y76 y77 y8 y78 y79 y1 y80 y52" data-node-id="377:4351">
-                  <div className="y81 y1 y82 y14 y83" data-node-id="377:4352">
-                    <div aria-hidden className="y3 y35 y38 y82">
-                      <div className="y3 y35 y84 y82">
-                        <img alt="" className="y3 y85 y9 y36 y86 y52" src={imgRectangle656} />
-                      </div>
-                      <div className="y3 y87 y88 y35 y82 y89 y90" />
+          <div className="yi0 yi1 yi2 yi3 yi4 yi5 yi6" data-node-id="377:4345">
+            <div className="yi0 yi1 yi2 yi7 yi8 yi4 yi5 yi6" data-node-id="377:4349">
+              <div className="yi9 yi10 yi11 yi12 yi4 yi5 yi6" data-node-id="377:4350">
+                <div className="yi13 yi0 yi1 yi14 yi15 yi16 yi17 yi18 yi4 yi19 yi6" data-node-id="377:4351">
+                  <div className="yi20 yi13 yi21 yi22 yi17 yi18 yi23 yi4 yi19 yi24 yi25 yi26 yi27" data-node-id="377:4870"><div className="yi28 yi4 yi29 yi5 yi30" data-node-id="377:4352">
+                    <div className="yi31 yi32 yi33 yi34 yi29">
+                      <img alt="" className="yi31 yi35 yi36 yi37 yi38 yi39" src={imgRectangle656} />
                     </div>
                   </div>
-                  <div className="y81 y13 y1 y68 y14 y91" data-node-id="377:4866">
-                    <div className="y3 y92 y93 y94 y95" data-node-id="377:4864" data-name="image 49">
-                      <div className="y3 y35 y84 y38">
-                        <img alt="" className="y3 y96 y9 y36 y97 y52" src={imgImage49} />
-                      </div>
-                    </div>
-                    <p className="y24 y3 y98 y99 y100 y28 y101 y102 y103 y104 y105 y106" data-node-id="377:4355">
-                      실험적 조형과 초현실적 이미지
-                      <br aria-hidden />
-                      {`	강렬한 시각적 경험`}
-                    </p>
-                    <p className="y24 y3 y51 y99 y107 y28 y108 y102 y109 y110 y62" data-node-id="377:4366">{`	TAMBURINS`}</p>
-                  </div>
-                  <div className="y81 y13 y1 y68 y14 y83" data-node-id="377:4867">
-                    <div className="y3 y5 y8 y111 y112 y113 y114" data-node-id="377:4868">
-                      <div className="y115 y116 y117">
-                        <div className="y1 y113" data-name="image 50">
-                          <div className="y3 y35 y84 y38">
-                            <img alt="" className="y3 y118 y36 y119 y120" src={imgImage50} />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <p className="y24 y3 y98 y99 y121 y28 y101 y102 y103 y104 y105" data-node-id="377:4356">
-                      {`이미지	예술적 서사와 헤리티지`}
-                      <br aria-hidden />
-                      상징적인 일러스트레이션
-                    </p>
-                    <p className="y24 y3 y51 y99 y122 y28 y108 y102 y109 y110 y62" data-node-id="377:4367">{`	DIPTYQUE`}</p>
-                  </div>
-                </div>
-                <div className="y75 y123 y78 y79 y1 y80 y124" data-node-id="377:4870">
-                  <div className="y3 y69 y9 y68 y10 y125" data-node-id="377:4862" data-name="image 48">
-                    <div className="y3 y35 y84 y38 y68">
-                      <img alt="" className="y3 y126 y127 y36 y128 y129" src={imgImage48} />
-                    </div>
-                  </div>
-                  <p className="y24 y3 y98 y99 y130 y28 y101 y102 y103 y104 y105" data-node-id="377:4357">
+                  <p className="yi31 yi40 yi41 yi42 yi43" data-node-id="377:4357">
                     일상의 감각과 리추얼
                     <br aria-hidden />
                     절제된 표현
                   </p>
-                  <p className="y24 y3 y51 y99 y131 y28 y108 y102 y109 y110 y62" data-node-id="377:4365">
+                  <p className="yi31 yi44 yi41 yi45 yi46" data-node-id="377:4365">
                     NONFICTION
                   </p>
                 </div>
+                  <div className="yi28 yi47 yi4 yi48 yi5 yi49" data-node-id="377:4866">
+                    <div className="yi50 yi31 yi51 yi52 yi53 yi54" data-node-id="480:6094" data-name="image 2451">
+                      <div aria-hidden className="yi31 yi32 yi34">
+                        <img alt="" className="yi31 yi37 yi55 yi56 yi57" src={imgImage2451} />
+                        <img alt="" className="yi31 yi37 yi55 yi57" src={imgImage2452} />
+                      </div>
+                    </div>
+                    <p className="yi20 yi31 yi40 yi22 yi58 yi23 yi24 yi25 yi59 yi26 yi43" data-node-id="377:4355">
+                      실험적 조형과 초현실적 이미지
+                      <br aria-hidden />
+                      강렬한 시각적 경험
+                    </p>
+                    <p className="yi20 yi31 yi44 yi22 yi60 yi23 yi24 yi25 yi45 yi26 yi46" data-node-id="377:4366">{`	TAMBURINS`}</p>
+                  </div>
+                  <div className="yi28 yi47 yi4 yi48 yi5 yi30" data-node-id="377:4867">
+                    <div className="yi31 yi1 yi61 yi16 yi62 yi63 yi64 yi65" data-node-id="377:4868">
+                      <div className="yi66 yi67 yi68">
+                        <div className="yi61 yi4 yi65" data-name="image 50">
+                          <div className="yi31 yi32 yi33 yi34">
+                            <img alt="" className="yi31 yi69 yi70 yi37 yi71 yi6" src={imgImage50} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <p className="yi20 yi31 yi40 yi22 yi72 yi23 yi24 yi25 yi42 yi26 yi46" data-node-id="377:4356">
+                      {`이미지	예술적 서사와 헤리티지`}
+                      <br aria-hidden />
+                      상징적인 일러스트레이션
+                    </p>
+                    <p className="yi20 yi31 yi44 yi22 yi73 yi23 yi24 yi25 yi45 yi26 yi46" data-node-id="377:4367">{`	DIPTYQUE`}</p>
+                  </div>
+                </div>
+                
               </div>
             </div>
           </div>
@@ -394,69 +390,70 @@ export default function YeobaekShowing() {
               </p>
             </div>
           </div>
-          <div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="405:5323">
-            <div className="y4 y5 y137 y41 y1 y14" data-node-id="410:5375">
-              <div className="y151 y228 y13 y1 y229 y14 y230" data-node-id="377:4769">
-                <div className="y3 y5 y231 y8 y111 y232 y233 y234" data-node-id="417:5518">
-                  <div className="y115 y116 y117">
-                    <div className="y231 y1 y234" data-name="image 2423">
-                      <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2423} />
+          <div className="yi0 yi1 yi2 yi74 yi3 yi4 yi5" data-node-id="405:5323">
+            <div className="yi0 yi1 yi74 yi3 yi4 yi5" data-node-id="410:5375">
+              <div className="yi75 yi76 yi47 yi4 yi77 yi5 yi78" data-node-id="377:4769">
+                <div className="yi31 yi1 yi79 yi16 yi62 yi80 yi81 yi82" data-node-id="417:5518">
+                  <div className="yi66 yi67 yi68">
+                    <div className="yi79 yi4 yi82" data-name="image 2423">
+                      <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2423} />
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="y151 y228 y13 y1 y229 y14 y230" data-node-id="410:5371">
-                <div className="y3 y235 y9 y236 y230" data-node-id="410:5372" data-name="image 2414">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2414} />
+              <div className="yi75 yi76 yi47 yi4 yi77 yi5 yi78" data-node-id="410:5371">
+                <div className="yi31 yi83 yi70 yi84 yi78" data-node-id="410:5372" data-name="image 2414">
+                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2414} />
                 </div>
               </div>
-              <div className="y151 y228 y13 y1 y229 y14 y230" data-node-id="410:5373">
-                <div className="y3 y237 y238 y239 y240" data-node-id="410:5376" data-name="image 469">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage469} />
+              <div className="yi75 yi76 yi47 yi4 yi77 yi5 yi78" data-node-id="410:5373">
+                <div className="yi31 yi85 yi86 yi87 yi88" data-node-id="410:5376" data-name="image 469">
+                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage469} />
                 </div>
               </div>
             </div>
-            <div className="y4 y5 y137 y41 y1 y14" data-node-id="410:5370">
-              <div className="y151 y67 y13 y1 y68 y14 y50" data-node-id="405:5360">
-                <div className="y3 y241 y242 y243 y244" data-node-id="410:5367" data-name="image 453">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage453} />
+            <div className="yi0 yi1 yi74 yi3 yi4 yi5" data-node-id="410:5370">
+              <div className="yi75 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="405:5360">
+                <div className="yi31 yi91 yi92 yi93 yi94" data-node-id="410:5367" data-name="image 453">
+                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage453} />
                 </div>
               </div>
-              <div className="y0 y67 y13 y1 y68 y14 y50" data-node-id="410:5365">
-                <div className="y3 y245 y246 y247 y248" data-node-id="410:5392" data-name="image 2419">
-                  <div aria-hidden className="y3 y35 y38">
-                    <img alt="" className="y3 y36 y37 y249 y2" src={imgImage2419} />
-                    <img alt="" className="y3 y36 y37 y2" src={imgImage2420} />
+              <div className="yi95 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="410:5365">
+                <div className="yi31 yi96 yi97 yi98 yi99" data-node-id="410:5392" data-name="image 2419">
+                  <div aria-hidden className="yi31 yi32 yi34">
+                    <img alt="" className="yi31 yi37 yi55 yi100 yi57" src={imgImage2419} />
+                    <img alt="" className="yi31 yi37 yi55 yi57" src={imgImage2420} />
                   </div>
                 </div>
               </div>
             </div>
-            <div className="y4 y5 y137 y41 y1 y14" data-node-id="410:5394">
-              <div className="y151 y67 y13 y1 y68 y14 y50" data-node-id="410:5395">
-                <div className="y15 y16 y3 y250 y251 y252 y253" data-node-id="410:5366" data-name="image 2416">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2416} />
+            <div className="yi0 yi1 yi74 yi3 yi4 yi5" data-node-id="410:5394">
+              <div className="yi75 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="410:5395">
+                <div className="yi50 yi101 yi31 yi102 yi103 yi104 yi105" data-node-id="410:5366" data-name="image 2416">
+                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2416} />
                 </div>
               </div>
-              <div className="y151 y67 y13 y1 y68 y14 y50" data-node-id="410:5397">
-                <div className="y3 y148 y9 y254 y150" data-node-id="410:5400" data-name="image 2420">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2421} />
+              <div className="yi75 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="410:5397">
+                <div className="yi31 yi106 yi70 yi107 yi108" data-node-id="410:5400" data-name="image 2420">
+                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2421} />
                 </div>
               </div>
             </div>
-            <div className="y4 y5 y137 y41 y1 y14" data-node-id="410:5378">
-              <div className="y151 y228 y13 y1 y229 y14 y230" data-node-id="410:5379">
-                <div className="y3 y255 y256 y257 y258" data-node-id="410:5403" data-name="image 2421">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2422} />
+            <div className="yi0 yi1 yi74 yi3 yi4 yi5" data-node-id="484:6108">
+              <div className="yi75 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="484:6111">
+                <div className="yi31 yi109 yi110 yi111 yi112" data-node-id="410:5386" data-name="image 2417">
+                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2417} />
                 </div>
               </div>
-              <div className="y151 y228 y13 y1 y229 y14 y230" data-node-id="410:5381">
-                <div className="y3 y259 y260 y261 y262" data-node-id="412:5406" data-name="image 2422">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2424} />
-                </div>
-              </div>
-              <div className="y151 y228 y13 y1 y229 y14 y230" data-node-id="410:5383">
-                <div className="y3 y263 y238 y257 y264" data-node-id="410:5386" data-name="image 2417">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2417} />
+              <div className="yi75 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="484:6109">
+                <div className="yi31 yi1 yi113 yi16 yi62 yi114 yi115 yi116" data-node-id="410:5403">
+                  <div className="yi66 yi67 yi68">
+                    <div className="yi113 yi4 yi116" data-name="image 2421">
+                      <div className="yi31 yi32 yi33 yi34">
+                        <img alt="" className="yi31 yi117 yi118 yi37 yi119 yi120" src={imgImage2422} />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -473,95 +470,100 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4788">
-            <div className="y147 y67 y13 y1 y68 y14 y42" data-node-id="377:4772">
-              <div className="y3 y0 y265 y266 y13 y267 y268" data-node-id="416:5473" data-name="A4 - 5">
-                <div className="y3 y5 y269 y8 y111 y270 y10 y271" data-node-id="417:5476">
-                  <div className="y115 y116 y117">
-                    <div className="y269 y1 y271" data-name="image 2415">
-                      <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2415} />
+          <div className="yi121 yi89 yi47 yi4 yi48 yi5 yi122" data-node-id="476:6062">
+            <div className="yi31 yi123 yi124 yi125 yi126" data-node-id="476:6087" data-name="image 2450">
+              <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2450} />
+            </div>
+            <div className="yi31 yi0 yi1 yi127 yi16 yi128 yi129" data-node-id="476:6089">
+              <div className="yi95 yi130 yi131 yi132 yi133 yi47 yi4 yi5 yi134" data-node-id="476:6063" data-name="A4 - 5">
+                <div className="yi31 yi1 yi135 yi16 yi62 yi136 yi137 yi138" data-node-id="476:6064">
+                  <div className="yi66 yi67 yi68">
+                    <div className="yi135 yi4 yi138" data-name="image 2415">
+                      <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2415} />
                     </div>
                   </div>
                 </div>
-                <p className="y24 y3 y25 y158 y272 y28 y160 y273 y274 y275 y62" data-node-id="417:5501">
+                <p className="yi20 yi31 yi139 yi140 yi141 yi23 yi142 yi143 yi144 yi145 yi46" data-node-id="476:6065">
                   빛이
                 </p>
-                <p className="y24 y3 y25 y158 y272 y28 y160 y273 y276 y275 y62" data-node-id="417:5502">
+                <p className="yi20 yi31 yi139 yi140 yi141 yi23 yi142 yi143 yi146 yi145 yi46" data-node-id="476:6066">
                   머무는
                 </p>
-                <p className="y24 y3 y165 y158 y277 y28 y160 y273 y278 y275 y62" data-node-id="417:5503">
+                <p className="yi20 yi31 yi147 yi140 yi148 yi23 yi142 yi143 yi149 yi145 yi46" data-node-id="476:6067">
                   香
                 </p>
-                <p className="y24 y3 y25 y158 y277 y28 y160 y273 y279 y275 y62" data-node-id="417:5504">
+                <p className="yi20 yi31 yi139 yi140 yi148 yi23 yi142 yi143 yi150 yi145 yi46" data-node-id="476:6068">
                   자리,
                 </p>
-                <p className="y24 y3 y25 y158 y280 y28 y160 y273 y278 y275 y62" data-node-id="417:5505">
+                <p className="yi20 yi31 yi139 yi140 yi151 yi23 yi142 yi143 yi149 yi145 yi46" data-node-id="476:6069">
                   이 남다
                 </p>
-                <div className="y3 y5 y281 y8 y111 y282 y283 y173" data-node-id="417:5506">
-                  <div className="y116 y174">
-                    <div className="y175 y1 y284">
-                      <div className="y3 y285">
-                        <img alt="" className="y178 y36 y2" src={imgLine753} />
+                <div className="yi31 yi1 yi152 yi16 yi62 yi153 yi154 yi155" data-node-id="476:6070">
+                  <div className="yi67 yi156">
+                    <div className="yi157 yi4 yi158">
+                      <div className="yi31 yi159">
+                        <img alt="" className="yi160 yi37 yi57" src={imgLine753} />
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="y3 y286 y287 y288" data-node-id="417:5493" data-name="image 475">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage475} />
+                <div className="yi31 yi161 yi162 yi163" data-node-id="476:6071" data-name="image 475">
+                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage475} />
                 </div>
               </div>
-              <div className="y3 y0 y265 y289 y13 y267 y268" data-node-id="417:5477" data-name="A4 - 6">
-                <div className="y15 y16 y3 y290 y291 y292 y293" data-node-id="378:4962" data-name="image 435">
-                  <div aria-hidden className="y3 y35 y38">
-                    <img alt="" className="y3 y36 y37 y294 y2" src={imgImage435} />
-                    <img alt="" className="y3 y36 y37 y295 y2" src={imgImage436} />
+              <div className="yi95 yi130 yi131 yi132 yi133 yi47 yi4 yi5 yi134" data-node-id="476:6072" data-name="A4 - 6">
+                <div className="yi50 yi101 yi31 yi164 yi165 yi166 yi167" data-node-id="476:6073" data-name="image 435">
+                  <div aria-hidden className="yi31 yi32 yi34">
+                    <img alt="" className="yi31 yi37 yi55 yi168 yi57" src={imgImage435} />
+                    <img alt="" className="yi31 yi37 yi55 yi169 yi57" src={imgImage436} />
                   </div>
                 </div>
-                <div className="y3 y19 y296 y297" data-node-id="417:5494">
-                  <div className="y15 y16 y3 y19 y298 y299" data-node-id="417:5495">
-                    <p className="y24 y3 y25 y26 y300 y28 y29 y301 y302 y303 y304" data-node-id="417:5496">
+                <div className="yi31 yi170 yi171 yi172" data-node-id="476:6074">
+                  <div className="yi50 yi101 yi31 yi170 yi173 yi174" data-node-id="476:6075">
+                    <p className="yi20 yi31 yi139 yi175 yi176 yi23 yi177 yi178 yi179 yi180 yi181" data-node-id="476:6076">
                       여백의
                     </p>
                   </div>
-                  <div className="y3 y296 y305 y297" data-node-id="417:5497" data-name="image 475">
-                    <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage475} />
+                  <div className="yi31 yi182 yi183 yi184" data-node-id="476:6077" data-name="image 475">
+                    <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage475} />
                   </div>
-                  <p className="y24 y3 y25 y26 y300 y28 y29 y301 y306 y303 y304" data-node-id="417:5498">
+                  <p className="yi20 yi31 yi139 yi175 yi176 yi23 yi177 yi178 yi185 yi180 yi181" data-node-id="476:6078">
                     향
                   </p>
                 </div>
               </div>
-              <div className="y3 y0 y265 y307 y13 y267 y268" data-node-id="417:5487" data-name="A4 - 7">
-                <div className="y3 y308 y309 y310 y311" data-node-id="417:5492" data-name="image 472">
-                  <div aria-hidden className="y3 y35 y38">
-                    <img alt="" className="y3 y36 y37 y312 y2" src={imgImage472} />
-                    <img alt="" className="y3 y36 y37 y2" src={imgImage473} />
+              <div className="yi95 yi130 yi131 yi132 yi133 yi47 yi4 yi5 yi134" data-node-id="476:6079" data-name="A4 - 7">
+                <div className="yi31 yi186 yi187 yi188 yi189" data-node-id="476:6080" data-name="image 472">
+                  <div aria-hidden className="yi31 yi32 yi34">
+                    <img alt="" className="yi31 yi37 yi55 yi190 yi57" src={imgImage472} />
+                    <img alt="" className="yi31 yi37 yi55 yi57" src={imgImage473} />
                   </div>
                 </div>
-                <p className="y313 y24 y3 y25 y140 y314 y28 y160 y315 y316 y317 y318 y62" data-node-id="417:5509">
+                <p className="yi191 yi20 yi31 yi139 yi192 yi193 yi23 yi142 yi194 yi195 yi196 yi197 yi46" data-node-id="476:6081">
                   발견하는
                 </p>
-                <p className="y313 y24 y3 y25 y140 y319 y28 y160 y315 y316 y320 y318 y62" data-node-id="417:5511">
+                <p className="yi191 yi20 yi31 yi139 yi192 yi198 yi23 yi142 yi194 yi195 yi199 yi197 yi46" data-node-id="476:6082">
                   나의 향
                 </p>
-                <div className="y3 y286 y287 y288" data-node-id="417:5499" data-name="image 475">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage475} />
+                <div className="yi31 yi161 yi162 yi163" data-node-id="476:6083" data-name="image 475">
+                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage475} />
                 </div>
-                <p className="y313 y24 y3 y25 y140 y321 y28 y160 y315 y316 y322 y318 y62" data-node-id="417:5508">
+                <p className="yi191 yi20 yi31 yi139 yi192 yi200 yi23 yi142 yi194 yi195 yi201 yi197 yi46" data-node-id="476:6084">
                   여백 속에서
                 </p>
-                <div className="y3 y5 y281 y8 y111 y323 y324 y173" data-node-id="417:5513">
-                  <div className="y116 y174">
-                    <div className="y175 y1 y284">
-                      <div className="y3 y285">
-                        <img alt="" className="y178 y36 y2" src={imgLine753} />
+                <div className="yi31 yi1 yi152 yi16 yi62 yi202 yi203 yi155" data-node-id="476:6085">
+                  <div className="yi67 yi156">
+                    <div className="yi157 yi4 yi158">
+                      <div className="yi31 yi159">
+                        <img alt="" className="yi160 yi37 yi57" src={imgLine753} />
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+          </div><div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4788">
+            
             <div className="y4 y5 y137 y41 y1 y14" data-node-id="433:5826">
               <div className="y66 y67 y13 y1 y68 y14 y50" data-node-id="433:5827">
                 <div className="y15 y16 y3 y325 y326 y17 y327 y328" data-node-id="433:5878" data-name="image 2425">
