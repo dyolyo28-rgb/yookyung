@@ -1061,7 +1061,7 @@ export default function YeobaekShowing() {
             </div>
           </div>
 <div className="digital-intro" data-node-id="377:4799"><div data-node-id="377:4800"><div className="digital-copy" data-node-id="377:4801"><p className="digital-title" data-node-id="377:4802">스크롤을 따라 펼쳐지는, 여백의 향</p><p data-node-id="377:4803">정적인 이미지에 담긴 여백과 빛, 소재의 감각을 디지털 환경에서도 경험할 수 있도록 캠페인 웹사이트를 설계했습니다. 넉넉한 여백과 이미지 중심의 레이아웃을 바탕으로, 스크롤을 따라 캠페인의 메시지와 제품, 감각적인 장면들이 자연스럽게 이어지도록 구성했습니다. 데스크톱에서는 넓은 화면을 활용해 몰입감을 전달하고, 모바일에서는 세로형 구도와 콘텐츠의 흐름을 통해 일관된 브랜드 경험을 제공합니다.</p></div></div></div>
-<div className="digital-showing" data-node-id="494:6146"><div className="digital-panel digital-web" data-node-id="489:6135"><div className="digital-device" data-node-id="489:6133"></div></div><div className="digital-panel digital-mobile" data-node-id="494:6144"><div className="digital-device" data-node-id="494:6142"></div></div></div>
+<div className="digital-showing" data-node-id="494:6146"><div className="digital-panel digital-web" data-node-id="489:6135"><div className="laptop-background" data-node-id="511:6212" data-name="image 2455"><img alt="" className="laptop-background-photo" src="./media/bff55f7322427f68.png" /></div><div className="digital-device" data-node-id="489:6133"></div></div><div className="digital-panel digital-mobile" data-node-id="494:6144"><div className="digital-device" data-node-id="494:6142"></div></div></div>
 <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4826">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4827">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4828">

@@ -21,7 +21,7 @@ await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...d
   assert((await page.locator('[data-node-id="433:5873"]>img').evaluate(e=>getComputedStyle(e).filter)).includes('drop-shadow'));
   const crop=await page.locator('.revised-final-image').evaluate(e=>({x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.getBoundingClientRect().height/(document.querySelector('.yeobaek-canvas').getBoundingClientRect().width/1920)}));assert.equal(crop.x,0);assert.equal(crop.w,1848);assert(Math.abs(crop.h-1035.692)<.1);
   const row=await page.locator('.digital-showing').evaluate(e=>({w:e.offsetWidth,gap:parseFloat(getComputedStyle(e).gap)}));assert.deepEqual(row,{w:1850,gap:24});
-  const devices=await page.locator('.digital-device').evaluateAll(es=>es.map(e=>({w:e.offsetWidth,h:e.offsetHeight,r:getComputedStyle(e).borderRadius,overflow:getComputedStyle(e).overflow})));assert.deepEqual(devices,[{w:954,h:536,r:'40px',overflow:'hidden'},{w:280,h:616,r:'40px',overflow:'hidden'}]);
+  const devices=await page.locator('.digital-device').evaluateAll(es=>es.map(e=>({w:e.offsetWidth,h:e.offsetHeight,r:getComputedStyle(e).borderRadius,overflow:getComputedStyle(e).overflow})));assert.deepEqual(devices,[{w:1050,h:591,r:'9px',overflow:'hidden'},{w:280,h:616,r:'40px',overflow:'hidden'}]);
   for(const id of ['489:6133','494:6142']){
    const device=page.locator('[data-node-id="'+id+'"]');await device.scrollIntoViewIfNeeded();await page.waitForTimeout(1500);
    const video=device.locator('video');await video.evaluate(e=>e.readyState>=2?Promise.resolve():new Promise((r,j)=>{e.addEventListener('loadeddata',r,{once:true});setTimeout(()=>j(Error('demo load timeout')),20000)}));

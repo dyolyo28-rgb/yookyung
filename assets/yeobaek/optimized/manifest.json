@@ -463,8 +463,16 @@
       "width": 1024,
       "height": 576,
       "lossless": false
+    },
+    "bff55f7322427f68.png": {
+      "originalBytes": 1498063,
+      "file": "bff55f7322427f68.png",
+      "width": 1672,
+      "height": 941,
+      "lossless": true,
+      "bytes": 1498063
     }
   },
-  "originalBytes": 105492058,
-  "optimizedBytes": 33528163
+  "originalBytes": 106990121,
+  "optimizedBytes": 35026226
 }
