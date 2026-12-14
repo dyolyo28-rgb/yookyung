@@ -35,14 +35,6 @@
       "lossless": false,
       "bytes": 229912
     },
-    "31fc13cc751578c6.png": {
-      "originalBytes": 711270,
-      "file": "31fc13cc751578c6.webp",
-      "width": 819,
-      "height": 1024,
-      "lossless": true,
-      "bytes": 483970
-    },
     "f4891c6109a9f7d0.png": {
       "originalBytes": 124376,
       "file": "f4891c6109a9f7d0.webp",
@@ -58,14 +50,6 @@
       "height": 1152,
       "lossless": false,
       "bytes": 58958
-    },
-    "fd00f358453d9c66.png": {
-      "originalBytes": 647574,
-      "file": "fd00f358453d9c66.webp",
-      "width": 1024,
-      "height": 574,
-      "lossless": true,
-      "bytes": 440444
     },
     "257c0ad85fafedd0.png": {
       "originalBytes": 696748,
@@ -178,14 +162,6 @@
       "height": 1024,
       "lossless": false,
       "bytes": 33956
-    },
-    "4640d4d8652dfe91.png": {
-      "originalBytes": 635084,
-      "file": "4640d4d8652dfe91.webp",
-      "width": 960,
-      "height": 1200,
-      "lossless": false,
-      "bytes": 64668
     },
     "0c3bf27e46408bf2.png": {
       "originalBytes": 2195085,
@@ -455,8 +431,32 @@
       "height": 576,
       "lossless": false,
       "bytes": 32096
+    },
+    "ad3e715d8e385c05.png": {
+      "originalBytes": 908749,
+      "file": "ad3e715d8e385c05.webp",
+      "width": 819,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 624664
+    },
+    "1d76fd2382e62874.png": {
+      "originalBytes": 338428,
+      "file": "1d76fd2382e62874.webp",
+      "width": 1344,
+      "height": 756,
+      "lossless": false,
+      "bytes": 67518
+    },
+    "0dd178bc8d99242d.png": {
+      "originalBytes": 686869,
+      "file": "0dd178bc8d99242d.webp",
+      "width": 895,
+      "height": 1120,
+      "lossless": false,
+      "bytes": 258286
     }
   },
-  "originalBytes": 104723664,
-  "optimizedBytes": 33503799
+  "originalBytes": 104663782,
+  "optimizedBytes": 33465185
 }
