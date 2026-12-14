@@ -19,8 +19,9 @@ for(const [node,name,label]of [['489:6133','yeobaek-web-demo.mp4','여백의 향
  $('[data-node-id="'+node+'"]').append('<video class="story-film" src="./media/'+name+'" autoplay muted loop playsinline preload="metadata" aria-label="'+label+'"></video>');
 }
 $('img').each((i,el)=>{if(!$(el).attr('alt'))$(el).attr('alt','');$(el).attr('decoding','async');});
-const content=$.html();
-const page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여백의 향 — 캠페인 쇼잉</title><link rel="stylesheet" href="./showing.css?v=device-showing-5"></head><body>'+content+'<script src="./showing.js?v=device-showing-5"></script></body></html>';
+const {optimizeMarkup}=await import('./yeobaek-optimize-markup.mjs');
+const content=await optimizeMarkup($.html());
+const page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여백의 향 — 캠페인 쇼잉</title><link rel="stylesheet" href="./showing.css?v=optimized-media-1"></head><body>'+content+'<script src="./showing.js?v=optimized-media-1"></script></body></html>';
 await fs.writeFile('assets/yeobaek/detail.html',page);
-await fs.mkdir('yeobaek',{recursive:true});await fs.writeFile('yeobaek/index.html',page.replaceAll('./media/','../assets/yeobaek/media/').replaceAll('./showing.','../assets/yeobaek/showing.'));
+await fs.mkdir('yeobaek',{recursive:true});await fs.writeFile('yeobaek/index.html',page.replaceAll('./media/','../assets/yeobaek/media/').replaceAll('./optimized/','../assets/yeobaek/optimized/').replaceAll('./showing.','../assets/yeobaek/showing.'));
 console.log('BUILT_STATIC_SHOWING '+JSON.stringify({bytes:Buffer.byteLength(page),images:$('img').length,motions:$('[data-logo-motion]').length,videos:$('video').length}));
