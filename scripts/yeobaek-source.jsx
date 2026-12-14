@@ -1102,8 +1102,8 @@ export default function YeobaekShowing() {
                 </div>
               </div>
             </div>
-          </div>
-          <div className="y66 y67 y13 y1 y68 y14 y42" data-node-id="433:5961"><div className="revised-final-image" data-node-id="455:6032" data-name="160d5eb71a0a4653.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/160d5eb71a0a4653.png" /></div></div>
+          <div className="y66 y67 y13 y1 y68 y14 y42" data-node-id="433:5961"><div className="revised-final-image" data-node-id="455:6032" data-name="160d5eb71a0a4653.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/160d5eb71a0a4653.png" /></div></div></div>
+          
           <div className="y523 y1 y14 y50" data-node-id="377:4850" />
         </div>
       </div>
