@@ -8,8 +8,6 @@ const compiled=await import('../.yeobaek-component.cjs');
 const Showing=compiled.default.default||compiled.default;
 const $=cheerio.load(renderToStaticMarkup(React.createElement(Showing)),null,false);
 $('link[rel="preload"]').remove();
-const nonfictionCard=$('[data-node-id="377:4870"]').remove();
-$('[data-node-id="377:4352"]').replaceWith(nonfictionCard);
 $('[data-node-id="455:6034"]').append('<video class="story-film" src="./media/Organza_perfume_no_logo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="여백의 향 오간자 캠페인 표지"></video>');
 const root=$('[data-node-id="377:1888"]');root.attr('class','yeobaek-canvas');
 $('[data-node-id="377:4334"]').append('<video class="story-film" src="./media/perfume_edited.mp4" autoplay muted loop playsinline preload="metadata" aria-label="여백의 향 캠페인 표지"></video>');
@@ -19,7 +17,7 @@ for(const [node,name]of [['431:5524','perfume_1_clean.mp4'],['431:5522','perfume
 }
 $('img').each((i,el)=>{if(!$(el).attr('alt'))$(el).attr('alt','');$(el).attr('decoding','async');});
 const content=$.html();
-const page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여백의 향 — 캠페인 쇼잉</title><link rel="stylesheet" href="./showing.css?v=showing-revision-2"></head><body>'+content+'<script src="./showing.js?v=showing-revision-2"></script></body></html>';
+const page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여백의 향 — 캠페인 쇼잉</title><link rel="stylesheet" href="./showing.css?v=images-sync-3"></head><body>'+content+'<script src="./showing.js?v=images-sync-3"></script></body></html>';
 await fs.writeFile('assets/yeobaek/detail.html',page);
 await fs.mkdir('yeobaek',{recursive:true});await fs.writeFile('yeobaek/index.html',page.replaceAll('./media/','../assets/yeobaek/media/').replaceAll('./showing.','../assets/yeobaek/showing.'));
 console.log('BUILT_STATIC_SHOWING '+JSON.stringify({bytes:Buffer.byteLength(page),images:$('img').length,motions:$('[data-logo-motion]').length,videos:$('video').length}));
