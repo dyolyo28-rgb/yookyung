@@ -11,6 +11,7 @@ for(const[name,engine,width,touch]of [['desktop',chromium,1920,false],['tablet',
   const imgs=await page.locator('.yeobaek-canvas img').evaluateAll(es=>es.map(i=>({src:i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0})));
   assert(imgs.every(i=>i.loaded));for(const file of expected)assert(imgs.some(i=>i.src.endsWith(file)),'Missing updated asset '+file);
   const cards=await page.locator('[data-node-id="377:4351"]>div').evaluateAll(es=>es.map(e=>({w:e.offsetWidth,h:e.offsetHeight,x:e.offsetLeft})));
+  console.log('IMAGE_GRID '+JSON.stringify({name,route,cards}));await page.locator('[data-node-id="377:4345"]').screenshot({path:'/tmp/yeobaek-images-qa/grid-check-'+name+'.png'});
   assert.equal(cards.length,3);assert(cards.every(c=>c.w===600&&c.h===556));assert.equal(cards[1].x-cards[0].x,624);assert.equal(cards[2].x-cards[1].x,624);
   const geom=await page.locator('[data-node-id="405:5323"],[data-node-id="476:6062"],[data-node-id="377:4788"]').evaluateAll(es=>es.map(e=>({id:e.dataset.nodeId,x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight})));
   assert.equal(await page.locator('[data-node-id="484:6108"]').count(),1);assert.equal(await page.locator('[data-node-id="377:4772"]').count(),0);assert.equal(await page.locator('video').count(),5);assert.equal(await page.locator('[data-logo-motion]').count(),2);

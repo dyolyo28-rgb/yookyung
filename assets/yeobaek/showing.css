@@ -780,3 +780,6 @@
 [data-node-id="377:4365"],[data-node-id="377:4366"],[data-node-id="377:4367"]{font-size:20px;color:#000;font-weight:400;letter-spacing:-.4px}
 
 [data-node-id="377:4355"]{top:470px}
+
+[data-node-id="377:4350"]{display:block}
+[data-node-id="377:4351"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;height:556px;align-items:stretch}
