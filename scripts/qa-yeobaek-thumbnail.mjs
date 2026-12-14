@@ -1,0 +1,31 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+await fs.mkdir('/tmp/yeobaek-thumbnail',{recursive:true});
+const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:1920,height:1080}}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+await page.setContent('<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden}.cover{position:relative;width:1920px;height:1080px}.cover video,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style><div class="cover"><video muted playsinline src="http://127.0.0.1:8765/assets/yeobaek/media/Organza_perfume_no_logo.mp4"></video><img src="http://127.0.0.1:8765/assets/work-thumbnails/yeobaek-cover-overlay.svg"></div>');
+await page.locator('video').evaluate(async v=>{v.muted=true;await new Promise((resolve,reject)=>{if(v.readyState>=2)return resolve();v.addEventListener('loadeddata',resolve,{once:true});v.addEventListener('error',reject,{once:true});});await new Promise(resolve=>{v.addEventListener('seeked',resolve,{once:true});v.currentTime=1;});v.pause();});
+await page.locator('img').evaluate(i=>i.decode());
+await page.locator('img').evaluate(i=>i.style.visibility='hidden');
+await page.screenshot({path:'assets/work-thumbnails/03-video-poster.jpeg',type:'jpeg',quality:92});
+await page.locator('img').evaluate(i=>i.style.visibility='visible');
+await page.screenshot({path:'assets/work-thumbnails/03-current.jpeg',type:'jpeg',quality:92});
+await fs.copyFile('assets/work-thumbnails/03-current.jpeg','/tmp/yeobaek-thumbnail/03-current.jpeg');
+await fs.copyFile('assets/work-thumbnails/03-video-poster.jpeg','/tmp/yeobaek-thumbnail/03-video-poster.jpeg');
+for(const width of [1920,390]){
+ await page.setViewportSize({width,height:1080});await page.goto('http://127.0.0.1:8765/#work');
+ const card=page.locator('#work-project-03');await card.scrollIntoViewIfNeeded();
+ const video=card.locator('video');await video.waitFor();
+ await page.waitForTimeout(1600);
+ const media=await video.evaluate(v=>({src:v.getAttribute('src'),w:v.videoWidth,h:v.videoHeight,t:v.currentTime,muted:v.muted,loop:v.loop}));
+ assert(media.src.includes('Organza_perfume_no_logo.mp4'));assert.equal(media.w,1920);assert.equal(media.h,1080);assert(media.t>0&&media.muted&&media.loop);
+ const cover=await card.locator('.motion-cover').boundingBox(),logo=await card.locator('.motion-cover-overlay').boundingBox();
+ assert(Math.abs(cover.x-logo.x)<1&&Math.abs(cover.y-logo.y)<1&&Math.abs(cover.width-logo.width)<1&&Math.abs(cover.height-logo.height)<1);
+ await card.locator('.work-thumb').screenshot({path:'/tmp/yeobaek-thumbnail/work-'+width+'.png'});
+ console.log('YEOBАEK_THUMB_PASS '+JSON.stringify({width,media,cover,logo}));
+}
+await page.goto('http://127.0.0.1:8765/#main');
+const images=page.locator('.image-trail-card').filter({});const sources=await images.evaluateAll(es=>es.map(i=>i.getAttribute('src')));assert(sources.some(s=>s.includes('03-current.jpeg')));assert(!sources.some(s=>s.includes('/03.jpeg')));
+const posters=await page.locator('.image-trail-card[src*="03-current.jpeg"]').evaluateAll(async es=>{await Promise.all(es.map(i=>i.decode()));return es.map(i=>({w:i.naturalWidth,h:i.naturalHeight}));});assert(posters.length>0&&posters.every(i=>i.w===1920&&i.h===1080));assert.deepEqual(errors,[]);
+console.log('YEOBАEK_MAIN_THUMB_PASS '+JSON.stringify({posters}));await browser.close();
