@@ -85,4 +85,6 @@ html:has(body.viewing-about)::-webkit-scrollbar{display:none}
 
 .award-preview { overflow: hidden; }
 .award-preview video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.award-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+
+.award-preview.motion-cover { position: absolute; width: min(360px, 70vw); height: auto; }
