@@ -1,0 +1,43 @@
+name: Transfer verified Yeobaek optimized files
+on:
+  push:
+    branches: [yeobaek-optimized-assets-20261214]
+    paths: ['.github/workflows/yeobaek-export.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 9
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: yeobaek-optimized-review
+          run-id: 49218410248
+          github-token: ${{ github.token }}
+          path: /tmp/verified
+      - name: Transfer verified public design files
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python3 - <<'PY'
+          import pathlib,base64,hashlib,json,os
+          root=pathlib.Path('/tmp/verified')
+          files=list((root/'optimized').glob('*'))+[root/'detail.html',root/'index.html']
+          files += [root/'review'/n for n in ['494-6146.png','433-5873.png','iphone-devices.png','performance.json'] if (root/'review'/n).exists()]
+          bins=[[] for _ in range(9)];sizes=[0]*9
+          for f in sorted(files,key=lambda p:p.stat().st_size,reverse=True):
+              i=min(range(9),key=lambda j:sizes[j]);bins[i].append(f);sizes[i]+=f.stat().st_size
+          print('TRANSFER_INDEX '+json.dumps({'parts':sizes,'files':len(files)}))
+          for f in bins[int(os.environ['PART'])]:
+              b=f.read_bytes();name=f.relative_to(root).as_posix()
+              sha=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()
+              print('OAI_ASSET_BEGIN '+json.dumps({'name':name,'bytes':len(b),'sha':sha}))
+              s=base64.b64encode(b).decode()
+              for p in range(0,len(s),60000): print('OAI_ASSET_DATA '+s[p:p+60000])
+              print('OAI_ASSET_END '+name)
+          PY
