@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "assets": {
+    "Organza_perfume_no_logo.mp4": {
+      "originalBytes": 1691107,
+      "file": "Organza_perfume_no_logo.mp4",
+      "poster": "Organza_perfume_no_logo.poster.webp",
+      "width": 1920,
+      "height": 1080,
+      "duration": 4.011,
+      "bytes": 923596
+    },
+    "perfume_edited.mp4": {
+      "originalBytes": 2041273,
+      "file": "perfume_edited.mp4",
+      "poster": "perfume_edited.poster.webp",
+      "width": 1920,
+      "height": 1080,
+      "duration": 6,
+      "bytes": 919394
+    },
+    "ef7fc5720732fbde.png": {
+      "originalBytes": 6259362,
+      "file": "ef7fc5720732fbde.webp",
+      "width": 2440,
+      "height": 1220,
+      "lossless": true,
+      "bytes": 3186198
+    },
+    "443b3573a31d285d.png": {
+      "originalBytes": 2368697,
+      "file": "443b3573a31d285d.webp",
+      "width": 3798,
+      "height": 3798,
+      "lossless": false,
+      "bytes": 229912
+    },
+    "31fc13cc751578c6.png": {
+      "originalBytes": 711270,
+      "file": "31fc13cc751578c6.webp",
+      "width": 819,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 483970
+    },
+    "f4891c6109a9f7d0.png": {
+      "originalBytes": 124376,
+      "file": "f4891c6109a9f7d0.webp",
+      "width": 819,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 73950
+    },
+    "9e846571ab695a0f.png": {
+      "originalBytes": 438917,
+      "file": "9e846571ab695a0f.webp",
+      "width": 864,
+      "height": 1152,
+      "lossless": false,
+      "bytes": 58958
+    },
+    "fd00f358453d9c66.png": {
+      "originalBytes": 647574,
+      "file": "fd00f358453d9c66.webp",
+      "width": 1024,
+      "height": 574,
+      "lossless": true,
+      "bytes": 440444
+    },
+    "257c0ad85fafedd0.png": {
+      "originalBytes": 696748,
+      "file": "257c0ad85fafedd0.webp",
+      "width": 1024,
+      "height": 575,
+      "lossless": true,
+      "bytes": 447080
+    },
+    "926cb74706187519.png": {
+      "originalBytes": 1239249,
+      "file": "926cb74706187519.webp",
+      "width": 820,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 858964
+    },
+    "fa6f8c0257f9dd7d.png": {
+      "originalBytes": 1179638,
+      "file": "fa6f8c0257f9dd7d.webp",
+      "width": 820,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 758382
+    },
+    "c1f29bc500dfcf7f.png": {
+      "originalBytes": 1121181,
+      "file": "c1f29bc500dfcf7f.webp",
+      "width": 847,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 782098
+    },
+    "01a8fa40954401b9.png": {
+      "originalBytes": 1692694,
+      "file": "01a8fa40954401b9.webp",
+      "width": 1456,
+      "height": 816,
+      "lossless": false,
+      "bytes": 95320
+    },
+    "ac2370ed40a4d82e.png": {
+      "originalBytes": 1548433,
+      "file": "ac2370ed40a4d82e.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": false,
+      "bytes": 70926
+    },
+    "00bcbab85180bd9e.png": {
+      "originalBytes": 1540633,
+      "file": "00bcbab85180bd9e.webp",
+      "width": 960,
+      "height": 1200,
+      "lossless": false,
+      "bytes": 42372
+    },
+    "2d6388d6930f18e0.png": {
+      "originalBytes": 1220406,
+      "file": "2d6388d6930f18e0.webp",
+      "width": 820,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 793066
+    },
+    "20e8de122fe6d6fb.png": {
+      "originalBytes": 1617383,
+      "file": "20e8de122fe6d6fb.webp",
+      "width": 960,
+      "height": 1200,
+      "lossless": false,
+      "bytes": 88742
+    },
+    "eb37f42f2c9e8294.png": {
+      "originalBytes": 740963,
+      "file": "eb37f42f2c9e8294.webp",
+      "width": 820,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 516626
+    },
+    "fb1ea56c3ad7d7ed.png": {
+      "originalBytes": 248507,
+      "file": "fb1ea56c3ad7d7ed.webp",
+      "width": 960,
+      "height": 1200,
+      "lossless": true,
+      "bytes": 159892
+    },
+    "14b95bcdc62c731d.png": {
+      "originalBytes": 1242151,
+      "file": "14b95bcdc62c731d.webp",
+      "width": 820,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 771708
+    },
+    "b72f6a44ffd71e14.png": {
+      "originalBytes": 1015168,
+      "file": "b72f6a44ffd71e14.webp",
+      "width": 820,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 621134
+    },
+    "a7412b3d56c2ec78.png": {
+      "originalBytes": 909805,
+      "file": "a7412b3d56c2ec78.webp",
+      "width": 768,
+      "height": 1024,
+      "lossless": false,
+      "bytes": 33956
+    },
+    "4640d4d8652dfe91.png": {
+      "originalBytes": 635084,
+      "file": "4640d4d8652dfe91.webp",
+      "width": 960,
+      "height": 1200,
+      "lossless": false,
+      "bytes": 64668
+    },
+    "0c3bf27e46408bf2.png": {
+      "originalBytes": 2195085,
+      "file": "0c3bf27e46408bf2.webp",
+      "width": 1524,
+      "height": 1032,
+      "lossless": false,
+      "bytes": 142032
+    },
+    "4e384b6a1da73961.png": {
+      "originalBytes": 1462376,
+      "file": "4e384b6a1da73961.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": false,
+      "bytes": 68670
+    },
+    "4449fb83a6cdc6a6.png": {
+      "originalBytes": 52240,
+      "file": "4449fb83a6cdc6a6.webp",
+      "width": 300,
+      "height": 300,
+      "lossless": true,
+      "bytes": 27796
+    },
+    "48cf447441f0e11d.png": {
+      "originalBytes": 1546134,
+      "file": "48cf447441f0e11d.webp",
+      "width": 819,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 1032006
+    },
+    "3cdbd4776688389a.png": {
+      "originalBytes": 255779,
+      "file": "3cdbd4776688389a.webp",
+      "width": 895,
+      "height": 1120,
+      "lossless": true,
+      "bytes": 138838
+    },
+    "aca9e3cee73130b8.png": {
+      "originalBytes": 1430853,
+      "file": "aca9e3cee73130b8.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": false,
+      "bytes": 61046
+    },
+    "cd219cd3a512f485.png": {
+      "originalBytes": 981366,
+      "file": "cd219cd3a512f485.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": true,
+      "bytes": 569602
+    },
+    "34b712ded29ae55d.png": {
+      "originalBytes": 2911287,
+      "file": "34b712ded29ae55d.webp",
+      "width": 1354,
+      "height": 1801,
+      "lossless": true,
+      "bytes": 1709018
+    },
+    "55b84adc6d0087b4.png": {
+      "originalBytes": 471264,
+      "file": "55b84adc6d0087b4.webp",
+      "width": 1024,
+      "height": 1024,
+      "lossless": false,
+      "bytes": 57610
+    },
+    "68b59b1cd1847b20.png": {
+      "originalBytes": 179997,
+      "file": "68b59b1cd1847b20.webp",
+      "width": 1024,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 93526
+    },
+    "93aee84b46f7fab8.png": {
+      "originalBytes": 1623419,
+      "file": "93aee84b46f7fab8.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": false,
+      "bytes": 78030
+    },
+    "b968ce8c47ff403f.png": {
+      "originalBytes": 893511,
+      "file": "b968ce8c47ff403f.webp",
+      "width": 772,
+      "height": 1024,
+      "lossless": true,
+      "bytes": 617138
+    },
+    "502105de9c8a138a.png": {
+      "originalBytes": 1579359,
+      "file": "502105de9c8a138a.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": false,
+      "bytes": 53204
+    },
+    "fa4f195d6927d82d.png": {
+      "originalBytes": 507872,
+      "file": "fa4f195d6927d82d.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": true,
+      "bytes": 314336
+    },
+    "1e7045c320d1d3ef.png": {
+      "originalBytes": 2119776,
+      "file": "1e7045c320d1d3ef.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": false,
+      "bytes": 263886
+    },
+    "eb28942547482a49.png": {
+      "originalBytes": 1975422,
+      "file": "eb28942547482a49.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": true,
+      "bytes": 1140036
+    },
+    "873d4e4eaa5bd82b.png": {
+      "originalBytes": 1706853,
+      "file": "873d4e4eaa5bd82b.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": false,
+      "bytes": 116860
+    },
+    "ba02c57b280a30f5.png": {
+      "originalBytes": 541583,
+      "file": "ba02c57b280a30f5.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": true,
+      "bytes": 320330
+    },
+    "59e38d9807500783.png": {
+      "originalBytes": 1412381,
+      "file": "59e38d9807500783.webp",
+      "width": 895,
+      "height": 1120,
+      "lossless": true,
+      "bytes": 289364
+    },
+    "6f529f8c1e314eee.png": {
+      "originalBytes": 1580133,
+      "file": "6f529f8c1e314eee.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": false,
+      "bytes": 84110
+    },
+    "8e5ac28dc305d833.png": {
+      "originalBytes": 336289,
+      "file": "8e5ac28dc305d833.webp",
+      "width": 928,
+      "height": 1232,
+      "lossless": true,
+      "bytes": 200768
+    },
+    "a8885bed71065ac6.png": {
+      "originalBytes": 1603863,
+      "file": "a8885bed71065ac6.webp",
+      "width": 895,
+      "height": 1120,
+      "lossless": true,
+      "bytes": 300612
+    },
+    "3b93251b9fdd88e0.png": {
+      "originalBytes": 566062,
+      "file": "3b93251b9fdd88e0.webp",
+      "width": 880,
+      "height": 1344,
+      "lossless": true,
+      "bytes": 359214
+    },
+    "96959a8a9f64d087.png": {
+      "originalBytes": 2300358,
+      "file": "96959a8a9f64d087.webp",
+      "width": 1066,
+      "height": 2198,
+      "lossless": true,
+      "bytes": 994952
+    },
+    "perfume_1_clean.mp4": {
+      "originalBytes": 2347122,
+      "file": "perfume_1_clean.mp4",
+      "poster": "perfume_1_clean.poster.webp",
+      "width": 1080,
+      "height": 1920,
+      "duration": 4.011,
+      "bytes": 1141344
+    },
+    "perfume_2_clean.mp4": {
+      "originalBytes": 3811773,
+      "file": "perfume_2_clean.mp4",
+      "poster": "perfume_2_clean.poster.webp",
+      "width": 1080,
+      "height": 1920,
+      "duration": 4.011,
+      "bytes": 1830273
+    },
+    "perfume_3_clean.mp4": {
+      "originalBytes": 4030442,
+      "file": "perfume_3_clean.mp4",
+      "poster": "perfume_3_clean.poster.webp",
+      "width": 1080,
+      "height": 1920,
+      "duration": 4.011,
+      "bytes": 2269457
+    },
+    "yeobaek-web-demo.mp4": {
+      "originalBytes": 21800598,
+      "file": "yeobaek-web-demo.mp4",
+      "poster": "yeobaek-web-demo.poster.webp",
+      "width": 1920,
+      "height": 1080,
+      "duration": 23.528,
+      "bytes": 5003920
+    },
+    "yeobaek-mobile-demo.mp4": {
+      "originalBytes": 4280628,
+      "file": "yeobaek-mobile-demo.mp4",
+      "poster": "yeobaek-mobile-demo.poster.webp",
+      "width": 370,
+      "height": 812,
+      "duration": 27.066633,
+      "bytes": 979221
+    },
+    "d6f0a0f25c9482ec.png": {
+      "originalBytes": 2354771,
+      "file": "d6f0a0f25c9482ec.webp",
+      "width": 1456,
+      "height": 816,
+      "lossless": false,
+      "bytes": 314594
+    },
+    "b1c952986471b756.png": {
+      "originalBytes": 2384273,
+      "file": "b1c952986471b756.webp",
+      "width": 1456,
+      "height": 816,
+      "lossless": false,
+      "bytes": 345756
+    },
+    "699b1bff9f1c0d55.png": {
+      "originalBytes": 1793122,
+      "file": "699b1bff9f1c0d55.webp",
+      "width": 960,
+      "height": 1200,
+      "lossless": false,
+      "bytes": 132798
+    },
+    "160d5eb71a0a4653.png": {
+      "originalBytes": 757054,
+      "file": "160d5eb71a0a4653.webp",
+      "width": 1024,
+      "height": 576,
+      "lossless": false,
+      "bytes": 32096
+    }
+  },
+  "originalBytes": 104723664,
+  "optimizedBytes": 33503799
+}

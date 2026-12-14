@@ -1,4 +1,4 @@
-name: Verify synchronized Yeobaek images
+name: Verify optimized Yeobaek loading
 on:
   push:
     branches: [yeobaek-image-update-20261214]
@@ -10,18 +10,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --no-save playwright esbuild
+      - run: npm install --no-save playwright esbuild sharp
       - run: npx playwright install --with-deps chromium webkit
       - run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          node --check assets/yeobaek/showing.js
           node --check scripts/build-yeobaek.mjs
           npx esbuild scripts/yeobaek-source.jsx --outfile=/tmp/yeobaek-source.js --jsx=automatic
+          node scripts/optimize-yeobaek.mjs
       - run: python3 -m http.server 8765 >/tmp/yeobaek-images-http.log 2>&1 &
+      - run: node scripts/qa-yeobaek-performance.mjs
       - run: node scripts/qa-yeobaek-images.mjs
       - run: node scripts/qa-yeobaek-iphone-fonts.mjs
       - run: node scripts/qa-yeobaek-layout.mjs
       - run: node scripts/qa-yeobaek.mjs
+      - name: Collect optimized media and review files
+        if: always()
+        run: |
+          mkdir -p /tmp/yeobaek-optimized-package
+          cp -r assets/yeobaek/optimized /tmp/yeobaek-optimized-package/ || true
+          cp assets/yeobaek/detail.html /tmp/yeobaek-optimized-package/detail.html
+          cp yeobaek/index.html /tmp/yeobaek-optimized-package/index.html
+          cp -r /tmp/yeobaek-images-qa /tmp/yeobaek-optimized-package/review || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: yeobaek-images-review
-          path: /tmp/yeobaek-images-qa
+          name: yeobaek-optimized-review
+          path: /tmp/yeobaek-optimized-package

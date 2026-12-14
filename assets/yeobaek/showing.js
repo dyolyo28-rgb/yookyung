@@ -8,8 +8,17 @@ const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function draw(m){const s=m.el.clientWidth/1080;for(const d of m.items){const p=ease((m.time-d.start)/(d.end-d.start));d.img.style.opacity=p;d.img.style.filter=p>=.999?'none':'blur('+(d.blur*Math.pow(1-p,1.65)*s)+'px)';}m.el.dataset.time=m.time.toFixed(2);}
 function size(){const width=document.documentElement.clientWidth,scale=width/1920,mobile=width<=760||matchMedia("(pointer:coarse)").matches;root.style.zoom=mobile?'1':String(scale);root.style.transform=mobile?'scale('+scale+')':'';const height=root.getBoundingClientRect().height;const bodyHeight=mobile?Math.ceil(height)+'px':'';if(document.body.style.height!==bodyHeight)document.body.style.height=bodyHeight;parent.postMessage({type:'yeobaek:height',height},location.origin);}
 let sizeFrame=0;function scheduleSize(){if(sizeFrame)return;sizeFrame=requestAnimationFrame(()=>{sizeFrame=0;size()});}const layoutObserver=new ResizeObserver(scheduleSize);layoutObserver.observe(document.documentElement);layoutObserver.observe(root);document.fonts.ready.then(scheduleSize);addEventListener('load',scheduleSize);
+const pendingMedia=new Set(document.querySelectorAll('[data-media-src]'));
+function hydrateUpcoming(top,bottom){
+ if(document.hidden||!active)return;
+ for(const el of pendingMedia){if(el.dataset.mediaLoaded==='1'){pendingMedia.delete(el);continue;}const b=el.getBoundingClientRect();if(b.bottom>=top-400&&b.top<=bottom+1000){
+  el.src=el.dataset.mediaSrc;el.dataset.mediaLoaded='1';pendingMedia.delete(el);
+  if(el.tagName==='VIDEO')el.load();
+ }}
+}
 const videos=[...document.querySelectorAll('video')];videos.forEach(v=>{v.muted=true;v.defaultMuted=true;});
 function update(){const frame=window.frameElement,host=frame&&parent.document.querySelector('#project-detail');const frameBox=frame?.getBoundingClientRect();const hostBox=host?.getBoundingClientRect();const top=frameBox&&hostBox?Math.max(0,hostBox.top-frameBox.top):0;const bottom=frameBox&&hostBox?Math.min(innerHeight,hostBox.bottom-frameBox.top):innerHeight;
+hydrateUpcoming(top,bottom);
 for(const m of motions){const b=m.el.getBoundingClientRect();const visible=active&&b.bottom>top&&b.top<bottom;if(visible&&!m.wasVisible)m.time=0;m.visible=visible;m.wasVisible=visible;if(reduce.matches)m.time=6;draw(m);}
 for(const v of videos){const b=v.getBoundingClientRect();const visible=active&&!document.hidden&&b.bottom>top&&b.top<bottom;if(visible)v.play().catch(()=>{});else v.pause();}
 }

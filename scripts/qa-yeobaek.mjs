@@ -8,7 +8,8 @@ for(const width of [1920,1440,390]){
  await page.setViewportSize({width,height:1080});
  await page.goto('http://127.0.0.1:8765/assets/yeobaek/detail.html');
  await page.evaluate(()=>document.fonts.ready);
- await page.locator('.yeobaek-canvas img').evaluateAll(async es=>Promise.all(es.map(e=>e.decode().catch(()=>{}))));
+ await page.locator('.yeobaek-canvas img[data-media-src]').evaluateAll(es=>{for(const e of es){e.loading='eager';e.src=e.dataset.mediaSrc;e.dataset.mediaLoaded='1';}});
+await page.locator('.yeobaek-canvas img').evaluateAll(async es=>Promise.all(es.map(e=>e.decode().catch(()=>{}))));
  const broken=await page.locator('.yeobaek-canvas img').evaluateAll(es=>es.filter(e=>!e.naturalWidth).map(e=>e.src));
  assert.deepEqual(broken,[],'all original images decode');
  const bounds=await page.locator('.yeobaek-canvas').boundingBox();assert(Math.abs(bounds.width-width)<1);
