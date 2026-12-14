@@ -1,0 +1,20 @@
+name: Sync Yeobaek portfolio thumbnail
+on:
+  push:
+    branches: [yeobaek-thumbnail-20261214]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8765 >/tmp/yeobaek-thumbnail-http.log 2>&1 &
+      - run: node scripts/qa-yeobaek-thumbnail.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yeobaek-thumbnail-review
+          path: /tmp/yeobaek-thumbnail

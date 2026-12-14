@@ -5,7 +5,7 @@
 .motion-cover-chak>.motion-cover-overlay{width:19.4271%}
 .motion-cover-fica>.motion-cover-overlay{width:11.831875%}
 .motion-cover-rove>.motion-cover-overlay{width:12.08333%}
-.motion-cover-nonfiction>.motion-cover-overlay{width:4.270833%;top:34.58796%;transform:translateX(-50%)}
+.motion-cover-nonfiction>.motion-cover-overlay{width:100%;height:100%;object-fit:cover;top:50%;transform:translate(-50%,-50%)}
 .work-thumb>.motion-cover{position:absolute;inset:0;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .work-card:hover .motion-cover{transform:scale(1.018)}
 .project-hero>.motion-cover{height:auto}
