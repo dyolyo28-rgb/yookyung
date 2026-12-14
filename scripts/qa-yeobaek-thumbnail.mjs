@@ -21,6 +21,7 @@ for(const width of [1920,390]){
  const media=await video.evaluate(v=>({src:v.getAttribute('src'),w:v.videoWidth,h:v.videoHeight,t:v.currentTime,muted:v.muted,loop:v.loop}));
  assert(media.src.includes('Organza_perfume_no_logo.mp4'));assert.equal(media.w,1920);assert.equal(media.h,1080);assert(media.t>0&&media.muted&&media.loop);
  const cover=await card.locator('.motion-cover').boundingBox(),logo=await card.locator('.motion-cover-overlay').boundingBox();
+ console.log('THUMB_GEOMETRY '+JSON.stringify({width,cover,logo,style:await card.locator('.motion-cover-overlay').evaluate(e=>({css:getComputedStyle(e).cssText,height:getComputedStyle(e).height,width:getComputedStyle(e).width,transform:getComputedStyle(e).transform}))}));await card.locator('.work-thumb').screenshot({path:'/tmp/yeobaek-thumbnail/work-'+width+'.png'});
  assert(Math.abs(cover.x-logo.x)<1&&Math.abs(cover.y-logo.y)<1&&Math.abs(cover.width-logo.width)<1&&Math.abs(cover.height-logo.height)<1);
  await card.locator('.work-thumb').screenshot({path:'/tmp/yeobaek-thumbnail/work-'+width+'.png'});
  console.log('YEOBАEK_THUMB_PASS '+JSON.stringify({width,media,cover,logo}));
