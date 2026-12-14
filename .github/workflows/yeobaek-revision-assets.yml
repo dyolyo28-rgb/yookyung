@@ -1,0 +1,24 @@
+name: Prepare revised Yeobaek media
+on:
+  push:
+    branches: [yeobaek-revision-20261214]
+    paths: ['.github/workflows/yeobaek-revision-assets.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original Figma assets
+        run: |
+          mkdir -p /tmp/yeobaek-revised
+          curl -f -L --retry 3 --max-time 120 -sS 'https://www.figma.com/api/mcp/asset/ef52cf14-17bb-45bc-b30a-cca9a9fdaf73/ef7fc5720732fbde.png' -o '/tmp/yeobaek-revised/ef7fc5720732fbde.png'
+          curl -f -L --retry 3 --max-time 120 -sS 'https://www.figma.com/api/mcp/asset/ef52cf14-17bb-45bc-b30a-cca9a9fdaf73/fd00f358453d9c66.png' -o '/tmp/yeobaek-revised/fd00f358453d9c66.png'
+          curl -f -L --retry 3 --max-time 120 -sS 'https://www.figma.com/api/mcp/asset/ef52cf14-17bb-45bc-b30a-cca9a9fdaf73/257c0ad85fafedd0.png' -o '/tmp/yeobaek-revised/257c0ad85fafedd0.png'
+          curl -f -L --retry 3 --max-time 120 -sS 'https://www.figma.com/api/mcp/asset/ef52cf14-17bb-45bc-b30a-cca9a9fdaf73/fa6f8c0257f9dd7d.png' -o '/tmp/yeobaek-revised/fa6f8c0257f9dd7d.png'
+          curl -f -L --retry 3 --max-time 120 -sS 'https://www.figma.com/api/mcp/asset/ef52cf14-17bb-45bc-b30a-cca9a9fdaf73/b1c952986471b756.png' -o '/tmp/yeobaek-revised/b1c952986471b756.png'
+          curl -f -L --retry 3 --max-time 120 -sS 'https://www.figma.com/api/mcp/asset/ef52cf14-17bb-45bc-b30a-cca9a9fdaf73/160d5eb71a0a4653.png' -o '/tmp/yeobaek-revised/160d5eb71a0a4653.png'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yeobaek-revised-media
+          path: /tmp/yeobaek-revised

@@ -5,9 +5,9 @@ const imgImage49 = `${assetPathPrefix}/717327d224c804b9.png`;
 const imgImage50 = `${assetPathPrefix}/ad8dfa63bbba1c17.png`;
 const imgImage48 = `${assetPathPrefix}/0e0059f4e5191611.png`;
 const imgImage417 = `${assetPathPrefix}/2c10aee9f5b7cc3c.png`;
-const imgImage478 = `${assetPathPrefix}/a126540ff35b3ebc.png`;
+const imgImage478 = `${assetPathPrefix}/257c0ad85fafedd0.png`;
 const imgImage476 = `${assetPathPrefix}/926cb74706187519.png`;
-const imgImage477 = `${assetPathPrefix}/2c01155c2e7a7b71.png`;
+const imgImage477 = `${assetPathPrefix}/fa6f8c0257f9dd7d.png`;
 const imgImage2410 = `${assetPathPrefix}/c1f29bc500dfcf7f.png`;
 const imgImage2411 = `${assetPathPrefix}/01a8fa40954401b9.png`;
 const imgImage2423 = `${assetPathPrefix}/ac2370ed40a4d82e.png`;
@@ -73,7 +73,7 @@ export default function YeobaekShowing() {
     <div className="y0 y1 y2" data-node-id="377:1888" data-name="과제11_22561123_한유경_쇼잉1">
       <div className="y3 y4 y5 y6 y7 y8 y9 y10 y11" data-node-id="377:1889">
         <div className="y12 y13 y1 y14 y11" data-node-id="377:4333" style={{ backgroundImage: "linear-gradient(132.9214895987558deg, rgb(252, 252, 250) 12.971%, rgb(242, 242, 241) 29.933%, rgb(237, 237, 237) 86.798%)" }} data-name="과제7(직무1)_22561123_한유경_쇼잉_2">
-          <div className="y15 y16 y3 y12 y17 y18 y11" data-node-id="377:4334" data-name="perfume_edited 1" />
+          <div className="y15 y16 y3 y12 y17 y18 y11" data-node-id="455:6034" data-name="Organza_perfume_no_logo 1" />
           <div className="y3 y19 y20 y21" data-node-id="385:5230">
             <div className="y15 y16 y3 y19 y22 y23" data-node-id="377:4337">
               <p className="y24 y3 y25 y26 y27 y28 y29 y30 y31 y32 y33" data-node-id="377:4336">
@@ -129,7 +129,7 @@ export default function YeobaekShowing() {
               <p className="y53 y63 y64 y1 y65 y14" data-node-id="377:1913">{`	Campaign Planning, Art Direction, Visual Design`}</p>
             </div>
           </div>
-          <div className="y66 y67 y1 y68 y14 y52" data-node-id="377:1914" />
+          <div className="y66 y67 y13 y1 y68 y14 y52" data-node-id="377:1914"><div className="y15 y16 y3 y12 y17 y11 revised-secondary-video" data-node-id="377:4334" data-name="perfume_edited 1"></div></div>
           <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:1921">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:1922">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:1923">
@@ -142,7 +142,7 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y66 y67 y1 y68 y14 y52" data-node-id="377:4359" />
+          <div className="y66 y67 y13 y1 y68 y14 y52" data-node-id="377:4359"><div className="revised-context-image" data-node-id="449:6029" data-name="ef7fc5720732fbde.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/ef7fc5720732fbde.png" /></div></div>
           <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4360">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4361">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4362">
@@ -229,9 +229,7 @@ export default function YeobaekShowing() {
             </div>
           </div>
           <div className="y132 y67 y13 y1 y68 y14 y42" data-node-id="377:4338">
-            <div className="y3 y133 y134 y135 y136" data-node-id="385:5237" data-name="image 417">
-              <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage417} />
-            </div>
+            <div className="revised-concept-image" data-node-id="449:6026" data-name="fd00f358453d9c66.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/fd00f358453d9c66.png" /></div>
           </div>
           <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4383">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4384">
@@ -324,14 +322,7 @@ export default function YeobaekShowing() {
                 </div>
               </div>
             </div>
-            <div className="y132 y67 y13 y1 y68 y14 y42" data-node-id="398:5303">
-              <div className="y15 y3 y184 y185 y186 y149 y187" data-node-id="398:5306" />
-              <div className="y15 y3 y184 y185 y186 y188 y187" data-node-id="398:5309" />
-              <div className="y15 y3 y184 y185 y17 y149 y187" data-node-id="398:5307" />
-              <div className="y15 y3 y184 y185 y17 y188 y187" data-node-id="398:5310" />
-              <div className="y15 y3 y184 y185 y189 y149 y187" data-node-id="398:5308" />
-              <div className="y15 y3 y184 y185 y189 y188 y187" data-node-id="398:5311" />
-            </div>
+            <div className="keyword-board" data-node-id="398:5303"><p data-node-id="449:6010">여백</p><p data-node-id="449:6017">리추얼</p><p data-node-id="449:6018">자기발견</p><p data-node-id="449:6020">여운</p><p data-node-id="449:6021">절제</p><p data-node-id="449:6022">물성</p><p data-node-id="449:6023">고요함</p><p data-node-id="449:6024">한국적 조형</p></div>
           </div>
           <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4724">
             <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4725">
@@ -1079,33 +1070,8 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4799">
-            <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4800">
-              <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4801">
-                <p className="y51 y1 y14 y52" data-node-id="377:4802">
-                  스크롤을 따라 펼쳐지는, 여백의 향
-                </p>
-                <p className="y53 y1 y14 y52" data-node-id="377:4803">
-                  정적인 이미지에 담긴 여백과 빛, 소재의 감각을 디지털 환경에서도 경험할 수 있도록 캠페인 웹사이트를 설계했습니다. 넉넉한 여백과 이미지 중심의 레이아웃을 바탕으로, 스크롤을 따라 캠페인의 메시지와 제품, 감각적인 장면들이 자연스럽게 이어지도록 구성했습니다. 데스크톱에서는 넓은 화면을 활용해 몰입감을 전달하고, 모바일에서는 세로형 구도와 콘텐츠의 흐름을 통해 일관된 브랜드 경험을 제공합니다.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4831">
-            <div className="y66 y67 y1 y68 y14 y42" data-node-id="377:4804" />
-            <div className="y4 y5 y67 y8 y146 y1 y14 y42" data-node-id="377:4805">
-              <div className="y66 y67 y1 y68 y14 y50" data-node-id="377:4806" />
-              <div className="y66 y67 y1 y68 y14 y50" data-node-id="377:4807" />
-            </div>
-            <div className="y4 y5 y67 y8 y146 y1 y14 y42" data-node-id="377:4819">
-              <div className="y66 y67 y1 y68 y14 y50" data-node-id="377:4820" />
-              <div className="y66 y67 y1 y68 y14 y50" data-node-id="377:4821" />
-            </div>
-            <div className="y4 y5 y67 y8 y146 y1 y14 y42" data-node-id="377:4822">
-              <div className="y66 y67 y1 y68 y14 y50" data-node-id="377:4823" />
-              <div className="y66 y67 y1 y68 y14 y50" data-node-id="377:4824" />
-            </div>
-          </div>
+          
+          
           <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4826">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4827">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4828">
@@ -1126,9 +1092,7 @@ export default function YeobaekShowing() {
             </div>
             <div className="y4 y5 y67 y8 y146 y1 y14 y42" data-node-id="377:4833">
               <div className="y147 y67 y13 y1 y68 y14 y50" data-node-id="377:4834">
-                <div className="y15 y16 y3 y148 y17 y18 y155" data-node-id="433:5887" data-name="image 2427">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2427} />
-                </div>
+                <div className="revised-store-image" data-node-id="433:5890" data-name="b1c952986471b756.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/b1c952986471b756.png" /></div>
               </div>
               <div className="y151 y67 y13 y1 y68 y14 y50" data-node-id="377:4835">
                 <div className="y15 y16 y3 y148 y17 y18 y150" data-node-id="433:5896" data-name="image 2429">
@@ -1137,7 +1101,7 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y66 y67 y1 y68 y14 y42" data-node-id="433:5961" />
+          <div className="y66 y67 y13 y1 y68 y14 y42" data-node-id="433:5961"><div className="revised-final-image" data-node-id="455:6032" data-name="160d5eb71a0a4653.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/160d5eb71a0a4653.png" /></div></div>
           <div className="y523 y1 y14 y50" data-node-id="377:4850" />
         </div>
       </div>
