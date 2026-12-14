@@ -787,3 +787,13 @@
 /* Follow the transparent phone silhouette, including its rounded corners. */
 [data-node-id="433:5873"]{box-shadow:none}
 [data-node-id="433:5873"]>img{filter:drop-shadow(4px 5px 11.2px #00000069)}
+
+.digital-intro{position:relative;flex-shrink:0}
+.digital-copy{display:flex;flex-direction:column;gap:15.127px;width:1149.641px;font-family:'Pretendard',sans-serif;font-weight:400;font-size:25.211px;line-height:1.5;letter-spacing:-.5042px;color:#000;word-break:break-word}
+.digital-copy p{margin:0;width:100%}.digital-title{font-weight:600}
+.digital-showing{position:relative;display:flex;gap:24px;align-items:center;width:1850px;flex-shrink:0}
+.digital-panel{position:relative;flex-shrink:0;height:1020px;background:#f4f4f4;border-radius:20px;overflow:clip}
+.digital-web{width:1224px}.digital-mobile{width:602px}
+.digital-device{position:absolute;border:9px solid #000;border-radius:40px;overflow:hidden;box-shadow:8px 9px 26.5px #00000040}
+.digital-web .digital-device{width:954px;height:536px;left:135px;top:242px}
+.digital-mobile .digital-device{border-width:7px;width:280px;height:616px;left:161px;top:201.87px}
