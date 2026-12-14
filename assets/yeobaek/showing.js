@@ -17,9 +17,26 @@ function hydrateUpcoming(top,bottom){
   if(el.tagName==='VIDEO')el.load();
  }}
 }
+
+const essenceEl=document.querySelector('[data-node-id="398:5300"]');
+if(essenceEl){
+ const lines=[...essenceEl.children].filter(e=>e.tagName==='P'),label=lines.map(p=>p.textContent.trim()).join(' ');
+ essenceEl.classList.add('essence-typewriter');essenceEl.setAttribute('role','img');essenceEl.setAttribute('aria-label',label);
+ let delay=.12;
+ lines.forEach((p,lineIndex)=>{const chars=Array.from(p.textContent.trim());p.setAttribute('aria-hidden','true');p.replaceChildren();
+  chars.forEach((char,i)=>{const span=document.createElement('span');span.className='essence-char';span.textContent=char;span.style.setProperty('--type-delay',delay.toFixed(2)+'s');span.style.setProperty('--caret-duration',(i===chars.length-1?(lineIndex===lines.length-1?.6:.38):.14)+'s');p.append(span);delay+=.14;});
+  delay+=.24;
+ });
+}
+function updateEssence(top,bottom){
+ if(!essenceEl)return;const b=essenceEl.getBoundingClientRect();
+ essenceEl.classList.toggle('is-typing',active&&b.bottom>top&&b.top<bottom);
+ essenceEl.classList.toggle('is-paused',document.hidden);
+}
+
 const videos=[...document.querySelectorAll('video')];videos.forEach(v=>{v.muted=true;v.defaultMuted=true;});
 function update(){const frame=window.frameElement,host=frame&&parent.document.querySelector('#project-detail');const frameBox=frame?.getBoundingClientRect();const hostBox=host?.getBoundingClientRect();const top=frameBox&&hostBox?Math.max(0,hostBox.top-frameBox.top):0;const bottom=frameBox&&hostBox?Math.min(innerHeight,hostBox.bottom-frameBox.top):innerHeight;
-hydrateUpcoming(top,bottom);
+hydrateUpcoming(top,bottom);updateEssence(top,bottom);
 for(const m of motions){const b=m.el.getBoundingClientRect();const visible=active&&b.bottom>top&&b.top<bottom;if(visible&&!m.wasVisible)m.time=0;m.visible=visible;m.wasVisible=visible;if(reduce.matches)m.time=6;draw(m);}
 for(const v of videos){const b=v.getBoundingClientRect();const visible=active&&!document.hidden&&b.bottom>top&&b.top<bottom;if(visible)v.play().catch(()=>{});else v.pause();}
 }
