@@ -543,7 +543,7 @@
 /* iOS must scale text and artwork together, without CSS zoom font boosting. */
 @media(max-width:760px),(pointer:coarse){
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
- html,body{overflow:hidden}
+ html.is-embedded,html.is-embedded body{overflow:hidden}
  .yeobaek-canvas{position:absolute;left:0;top:0;transform-origin:0 0}
 }
 
@@ -557,3 +557,15 @@
 [data-node-id="377:4864"] img{height:100%;width:100%;object-fit:cover}
 [data-node-id="377:4355"],[data-node-id="377:4356"],[data-node-id="377:4357"]{left:36px;width:calc(100% - 72px)}
 [data-node-id="377:4365"],[data-node-id="377:4366"],[data-node-id="377:4367"]{left:36px}
+
+/* Revised showing media, preserving each original Figma crop. */
+[data-node-id="377:4333"]>.identity-motion{width:486.3px;height:486.3px;left:calc(50% + 8.76px);top:14.25px}
+.revised-context-image{position:absolute;width:2026px;height:1013px;left:-89px;top:7px}
+.revised-concept-image{position:absolute;width:1928px;height:1080px;left:-40px;top:-30px}
+.revised-store-image{position:absolute;width:1802px;height:1010px;left:-491px;top:0}
+.revised-final-image{position:absolute;width:1820px;height:1020px;left:28px;top:0}
+.keyword-board{position:relative;flex-shrink:0;width:1848px;height:1020px;display:grid;grid-template-columns:452px 470px 454px 472px;grid-template-rows:510px 510px;background:#fff}
+.keyword-board>p{display:flex;align-items:center;justify-content:center;font-family:'Arita Buri',serif;font-weight:500;font-size:51.105px;line-height:1.25;letter-spacing:-2.0442px;color:#12322d}
+.keyword-board>p:nth-child(1),.keyword-board>p:nth-child(3),.keyword-board>p:nth-child(6),.keyword-board>p:nth-child(8){background:#f4f4f4}
+
+.revised-secondary-video{top:calc(50% - 30px)}

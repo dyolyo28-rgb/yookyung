@@ -1,0 +1,26 @@
+name: Verify revised Yeobaek showing
+on:
+  push:
+    branches: [yeobaek-revision-20261214]
+    paths: ['assets/yeobaek/**','yeobaek/**','scripts/**','.github/workflows/yeobaek-revision-qa.yml','index.html']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save esbuild react react-dom cheerio playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Build showing and standalone page
+        run: node scripts/build-yeobaek.mjs
+      - run: python3 -m http.server 8765 >/tmp/yeobaek-revision-http.log 2>&1 &
+      - run: node scripts/qa-yeobaek-revision.mjs
+      - run: node scripts/qa-yeobaek-iphone-fonts.mjs
+      - run: node scripts/qa-yeobaek-layout.mjs
+      - run: node scripts/qa-yeobaek.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yeobaek-revision-review
+          path: /tmp/yeobaek-revision-qa
