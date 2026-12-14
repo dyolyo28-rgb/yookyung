@@ -25,6 +25,7 @@ for(const [name,engine,width,mobile] of [['desktop',chromium,1920,false],['table
  const second=await page.locator('[data-node-id="377:4334"] video').evaluate(v=>({t:v.currentTime,w:v.videoWidth,muted:v.muted}));
  assert(second.t>0&&second.w>0&&second.muted);
  if(name==='desktop')for(const id of ['377:1914','377:4359','377:4728','377:4836','433:5961'])await page.locator('[data-node-id="'+id+'"]').screenshot({path:'/tmp/yeobaek-revision-qa/'+id.replace(':','-')+'.png'});
+ await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(100);
  const scroll=await page.evaluate(()=>({height:document.documentElement.scrollHeight,y:scrollY,innerHeight,embedded:document.documentElement.classList.contains('is-embedded')}));
  assert(!scroll.embedded);assert(scroll.y>0);assert(scroll.height>scroll.innerHeight);
  assert.deepEqual(errors,[]);

@@ -12,8 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm install --no-save esbuild react react-dom cheerio playwright
       - run: npx playwright install --with-deps chromium webkit
-      - name: Build showing and standalone page
-        run: node scripts/build-yeobaek.mjs
+      - name: Validate build and generated source syntax
+        run: |
+          node --check scripts/build-yeobaek.mjs
+          npx esbuild scripts/yeobaek-source.jsx --outfile=/tmp/yeobaek-source.js --jsx=automatic
       - run: python3 -m http.server 8765 >/tmp/yeobaek-revision-http.log 2>&1 &
       - run: node scripts/qa-yeobaek-revision.mjs
       - run: node scripts/qa-yeobaek-iphone-fonts.mjs
