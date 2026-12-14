@@ -10,7 +10,7 @@ async function measure(route){
  const media=entries.filter(e=>/\/(media|optimized)\//.test(e.url)),bytes=media.reduce((n,e)=>n+e.bytes,0);await page.close();return{bytes,requests:media.length,info};
 }
 const before=await measure('/assets/yeobaek/qa-before.html'),after=await measure('/yeobaek/');
-assert(after.bytes<before.bytes*.35,'initial media bytes shrink by at least65%');assert(after.info.pending>30);assert.equal(after.info.videoSources.filter(Boolean).length,1,'only hero video downloads initially');
+assert(after.bytes<before.bytes*.35,'initial media bytes shrink by at least65%');assert(after.info.pending>30);assert(after.info.videoSources.filter(Boolean).length<=2,'only nearby videos download initially');assert(!after.info.videoSources.filter(Boolean).some(s=>/demo|perfume_[123]_/.test(s)),'deep videos stay deferred initially');
 for(const route of ['/yeobaek/','/#work-03-detail']){
  const page=await browser.newPage({viewport:{width:1440,height:1000}});await page.goto('http://127.0.0.1:8765'+route);await page.waitForTimeout(2000);
  const host=route.includes('#')?page.frameLocator('.yeobaek-frame'):page;

@@ -7,7 +7,7 @@ for(const[name,engine,width,touch]of [['desktop',chromium,1920,false],['tablet',
  const browser=await engine.launch(),page=await browser.newPage({viewport:{width,height:1080},isMobile:touch,hasTouch:touch}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  let layouts=[];
  for(const route of ['/assets/yeobaek/detail.html','/yeobaek/']){
-  await page.goto('http://127.0.0.1:8765'+route);await page.locator('.yeobaek-canvas img[data-media-src]').evaluateAll(es=>{for(const e of es){e.src=e.dataset.mediaSrc;e.dataset.mediaLoaded='1';}});
+  await page.goto('http://127.0.0.1:8765'+route);await page.locator('.yeobaek-canvas img[data-media-src]').evaluateAll(es=>{for(const e of es){e.loading='eager';e.src=e.dataset.mediaSrc;e.dataset.mediaLoaded='1';}});
 await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
   const imgs=await page.locator('.yeobaek-canvas img').evaluateAll(es=>es.map(i=>({src:i.dataset.assetOriginal||i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0})));
   assert(imgs.every(i=>i.loaded));for(const file of expected)assert(imgs.some(i=>i.src.endsWith(file)),'Missing updated asset '+file);
