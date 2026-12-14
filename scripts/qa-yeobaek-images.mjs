@@ -2,7 +2,7 @@ import {chromium,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 await fs.mkdir('/tmp/yeobaek-images-qa',{recursive:true});
-const expected=['443b3573a31d285d.png','31fc13cc751578c6.png','f4891c6109a9f7d0.png','9e846571ab695a0f.png','a7412b3d56c2ec78.png','0c3bf27e46408bf2.png','b1d9e7f42c3441a6.svg'];
+const expected=['443b3573a31d285d.png','ad3e715d8e385c05.png','f4891c6109a9f7d0.png','9e846571ab695a0f.png','a7412b3d56c2ec78.png','0c3bf27e46408bf2.png','b1d9e7f42c3441a6.svg','1d76fd2382e62874.png','0dd178bc8d99242d.png'];
 for(const[name,engine,width,touch]of [['desktop',chromium,1920,false],['tablet',chromium,1440,false],['iphone',webkit,390,true]]){
  const browser=await engine.launch(),page=await browser.newPage({viewport:{width,height:1080},isMobile:touch,hasTouch:touch}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  let layouts=[];

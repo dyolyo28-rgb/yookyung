@@ -17,8 +17,11 @@ await page.locator('.yeobaek-canvas img').evaluateAll(async es=>Promise.all(es.m
  assert.equal(await page.locator('video').count(),7);
  assert(await page.evaluate(()=>document.fonts.check('500 40px "Arita Buri"')));
  const geometry=await page.locator('[data-node-id="377:1899"],[data-node-id="405:5334"],[data-node-id="377:4788"],[data-node-id="377:4836"]').evaluateAll(es=>es.map(e=>({id:e.dataset.nodeId,box:e.getBoundingClientRect().toJSON()})));
+ const heroBefore=Number(await page.locator('[data-logo-motion="0"]').getAttribute('data-time'));
  await page.waitForTimeout(4200);
- assert(Number(await page.locator('[data-logo-motion="0"]').getAttribute('data-time'))>3.4,'hero identity plays');
+ const heroAfter=Number(await page.locator('[data-logo-motion="0"]').getAttribute('data-time'));
+ assert(Number.isFinite(heroAfter)&&heroAfter!==heroBefore,'hero identity loop keeps playing');
+ assert(['reveal','hold','fade-out'].includes(await page.locator('[data-logo-motion="0"]').getAttribute('data-phase')),'hero retains its reveal/hold/fade loop');
  await page.screenshot({path:'/tmp/yeobaek-qa/hero-'+width+'.png'});
  await page.locator('[data-node-id="405:5334"]').scrollIntoViewIfNeeded();await page.waitForTimeout(4200);
  assert(Number(await page.locator('[data-logo-motion="1"]').getAttribute('data-time'))>3.4,'second identity plays');
