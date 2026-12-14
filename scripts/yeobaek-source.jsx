@@ -270,6 +270,14 @@ export default function YeobaekShowing() {
               </div>
             </div>
             <div className="y4 y5 y67 y8 y146 y1 y14 y42" data-node-id="377:4729">
+              <div className="y24 y66 y67 y28 y13 y1 y68 y14 y50 y62" data-node-id="377:4730">
+                <p className="y3 y53 y49 y179 y45 y46 y157 y47" data-node-id="398:5285">{`BRAND ESSENCE `}</p>
+                <div className="y15 y3 y25 y73 y17 y160 y180 y142 y181 y182" data-node-id="398:5300">
+                  <p className="y140 y183">여백 속에서</p>
+                  <p className="y140 y183">발견하는</p>
+                  <p className="y140">나의 향</p>
+                </div>
+              </div>
               <div className="y151 y67 y13 y1 y68 y14 y50" data-node-id="377:4731">
                 <div className="y15 y16 y3 y5 y148 y8 y111 y17 y154 y155" data-node-id="398:5298">
                   <div className="y115 y116 y117">
@@ -304,14 +312,6 @@ export default function YeobaekShowing() {
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
-              <div className="y24 y66 y67 y28 y13 y1 y68 y14 y50 y62" data-node-id="377:4730">
-                <p className="y3 y53 y49 y179 y45 y46 y157 y47" data-node-id="398:5285">{`BRAND ESSENCE `}</p>
-                <div className="y15 y3 y25 y73 y17 y160 y180 y142 y181 y182" data-node-id="398:5300">
-                  <p className="y140 y183">여백 속에서</p>
-                  <p className="y140 y183">발견하는</p>
-                  <p className="y140">나의 향</p>
                 </div>
               </div>
             </div>

@@ -811,7 +811,6 @@
 .spray-image{position:absolute;left:-68px;top:0;width:1916px;height:1074px}
 .spray-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none}
 .keyword-board{border-radius:20px;overflow:hidden}
-.keyword-board>p{border-radius:20px}
 
 .laptop-background{position:absolute;width:1812px;height:1020px;left:-294px;top:-.13px}
 .laptop-background-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none}
@@ -821,10 +820,16 @@
 
 [data-node-id="398:5300"]{font-size:76px;letter-spacing:-3.04px;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 80px);text-align:center;line-height:1.35}
 [data-node-id="398:5300"]>p{margin:0;line-height:1.35;text-align:center;white-space:nowrap}
-.essence-char{position:relative;display:inline-block;white-space:pre;opacity:0}
-.essence-typewriter.is-typing .essence-char{animation:essence-reveal .01s steps(1,end) both;animation-delay:var(--type-delay)}
-.essence-typewriter.is-typing .essence-char::after{content:"";position:absolute;right:-.04em;top:.16em;height:.9em;border-right:2px solid currentColor;animation:essence-caret var(--caret-duration) linear both;animation-delay:var(--type-delay)}
-.essence-typewriter.is-paused .essence-char,.essence-typewriter.is-paused .essence-char::after{animation-play-state:paused}
-@keyframes essence-reveal{from{opacity:0}to{opacity:1}}
-@keyframes essence-caret{0%{opacity:0}5%,95%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.essence-typewriter .essence-char{opacity:1!important;animation:none!important}.essence-char::after{display:none!important}}
+@media (prefers-reduced-motion: no-preference) {
+ .essence-line-reveal > p { opacity: 0; }
+ .essence-line-reveal.is-revealing > p {
+  animation: essence-line-in .68s cubic-bezier(.2,.7,.3,1) both;
+ }
+ .essence-line-reveal.is-revealing > p:nth-child(2) { animation-delay: .26s; }
+ .essence-line-reveal.is-revealing > p:nth-child(3) { animation-delay: .52s; }
+ .essence-line-reveal.is-paused > p { animation-play-state: paused; }
+}
+@keyframes essence-line-in {
+ from { opacity: 0; translate: 0 16px; }
+ to { opacity: 1; translate: 0 0; }
+}

@@ -19,19 +19,12 @@ function hydrateUpcoming(top,bottom){
 }
 
 const essenceEl=document.querySelector('[data-node-id="398:5300"]');
-if(essenceEl){
- const lines=[...essenceEl.children].filter(e=>e.tagName==='P'),label=lines.map(p=>p.textContent.trim()).join(' ');
- essenceEl.classList.add('essence-typewriter');essenceEl.setAttribute('role','img');essenceEl.setAttribute('aria-label',label);
- let delay=.12;
- lines.forEach((p,lineIndex)=>{const chars=Array.from(p.textContent.trim());p.setAttribute('aria-hidden','true');p.replaceChildren();
-  chars.forEach((char,i)=>{const span=document.createElement('span');span.className='essence-char';span.textContent=char;span.style.setProperty('--type-delay',delay.toFixed(2)+'s');span.style.setProperty('--caret-duration',(i===chars.length-1?(lineIndex===lines.length-1?.6:.38):.14)+'s');p.append(span);delay+=.14;});
-  delay+=.24;
- });
-}
-function updateEssence(top,bottom){
- if(!essenceEl)return;const b=essenceEl.getBoundingClientRect();
- essenceEl.classList.toggle('is-typing',active&&b.bottom>top&&b.top<bottom);
- essenceEl.classList.toggle('is-paused',document.hidden);
+if (essenceEl) essenceEl.classList.add('essence-line-reveal');
+function updateEssence(top, bottom) {
+ if (!essenceEl) return;
+ const box = essenceEl.getBoundingClientRect();
+ essenceEl.classList.toggle('is-revealing', active && box.bottom > top && box.top < bottom);
+ essenceEl.classList.toggle('is-paused', document.hidden);
 }
 
 const videos=[...document.querySelectorAll('video')];videos.forEach(v=>{v.muted=true;v.defaultMuted=true;});
