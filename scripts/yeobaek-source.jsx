@@ -18,7 +18,7 @@ const imgImage2419 = `${assetPathPrefix}/eb37f42f2c9e8294.png`;
 const imgImage2420 = `${assetPathPrefix}/fb1ea56c3ad7d7ed.png`;
 const imgImage2416 = `${assetPathPrefix}/14b95bcdc62c731d.png`;
 const imgImage2421 = `${assetPathPrefix}/b72f6a44ffd71e14.png`;
-const imgImage2422 = `${assetPathPrefix}/4640d4d8652dfe91.png`;
+const imgImage2422 = `${assetPathPrefix}/0dd178bc8d99242d.png`;
 const imgImage2424 = `${assetPathPrefix}/c09eeec6e6276f48.png`;
 const imgImage2417 = `${assetPathPrefix}/a7412b3d56c2ec78.png`;
 const imgImage2415 = `${assetPathPrefix}/4e384b6a1da73961.png`;
@@ -68,7 +68,7 @@ const imgSetings1 = `${assetPathPrefix}/12abd8e230d8c6d5.svg`;
 const imgGroup3 = `${assetPathPrefix}/c5b4e8acc4ab5afc.svg`;
 const imgGroup1707488003 = `${assetPathPrefix}/c5e5db87830eace6.svg`;
 
-const imgImage2451 = `${assetPathPrefix}/31fc13cc751578c6.png`;
+const imgImage2451 = `${assetPathPrefix}/ad3e715d8e385c05.png`;
 const imgImage2452 = `${assetPathPrefix}/f4891c6109a9f7d0.png`;
 const imgImage2450 = `${assetPathPrefix}/0c3bf27e46408bf2.png`;
 export default function YeobaekShowing() {
@@ -91,8 +91,7 @@ export default function YeobaekShowing() {
             </p>
           </div>
         </div>
-        <div className="y4 y5 y6 y40 y41 y1 y14 y42" data-node-id="377:1898">
-          <div className="y24 y4 y5 y43 y44 y41 y28 y1 y14 y45 y46 y47 y42" data-node-id="377:1899">
+        <div className="updated-content-wrap" data-node-id="505:6199"><div className="y4 y5 y6 y40 y41 y1 y14 y42" data-node-id="377:1898"><div className="y24 y4 y5 y43 y44 y41 y28 y1 y14 y45 y46 y47 y42" data-node-id="377:1899">
             <div className="y4 y5 y6 y48 y41 y49 y1 y14 y50" data-node-id="377:1900">
               <p className="y51 y1 y14 y52" data-node-id="377:1901">
                 여백의 향
@@ -132,21 +131,8 @@ export default function YeobaekShowing() {
               <p className="y53 y63 y64 y1 y65 y14" data-node-id="377:1913">{`	Campaign Planning, Art Direction, Visual Design`}</p>
             </div>
           </div>
-          <div className="y66 y67 y13 y1 y68 y14 y52" data-node-id="377:1914"><div className="y15 y16 y3 y12 y17 y11 revised-secondary-video" data-node-id="377:4334" data-name="perfume_edited 1"></div></div>
-          <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:1921">
-            <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:1922">
-              <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:1923">
-                <p className="y51 y1 y14 y52" data-node-id="377:1924">
-                  논픽션의 감각에 한국적 맥락을 더하다
-                </p>
-                <p className="y53 y1 y14 y52" data-node-id="377:1925">
-                  서울에서 시작한 논픽션은 향을 통해 일상 속 자신을 발견하는 리추얼을 제안해 왔습니다. 글로벌 접점이 확대되는 가운데 브랜드가 지닌 철학과 문화적 배경을 시각적으로 전달할 수 있는 새로운 가능성에 주목했습니다. 기존의 차분하고 절제된 아이덴티티를 유지하면서 한국적 형태와 소재를 통해 논픽션만의 감각을 더욱 선명하게 전달하고자 했습니다.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="y66 y67 y13 y1 y68 y14 y52" data-node-id="377:4359"><div className="revised-context-image" data-node-id="449:6029" data-name="ef7fc5720732fbde.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/ef7fc5720732fbde.png" /></div></div>
-          <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4360">
+<div className="y66 y67 y13 y1 y68 y14 y52" data-node-id="377:1914"><div className="y15 y16 y3 y12 y17 y11 revised-secondary-video" data-node-id="377:4334" data-name="perfume_edited 1"></div></div>
+<div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4360">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4361">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4362">
                 <p className="y51 y1 y14 y52" data-node-id="377:4363">
@@ -158,7 +144,7 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="yi0 yi1 yi2 yi3 yi4 yi5 yi6" data-node-id="377:4345">
+<div className="yi0 yi1 yi2 yi3 yi4 yi5 yi6" data-node-id="377:4345">
             <div className="yi0 yi1 yi2 yi7 yi8 yi4 yi5 yi6" data-node-id="377:4349">
               <div className="yi9 yi10 yi11 yi12 yi4 yi5 yi6" data-node-id="377:4350">
                 <div className="yi13 yi0 yi1 yi14 yi15 yi16 yi17 yi18 yi4 yi19 yi6" data-node-id="377:4351">
@@ -212,7 +198,18 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4368">
+<div className="y4 y5 y6 y41 y1 y14" data-node-id="377:1921">
+            <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:1922">
+              <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:1923">
+                <p className="y51 y1 y14 y52" data-node-id="377:1924">
+                  논픽션의 감각에 한국적 맥락을 더하다
+                </p>
+                <p className="y53 y1 y14 y52" data-node-id="377:1925">서울에서 시작한 논픽션은 향을 통해 일상 속 자신을 발견하는 리추얼을 제안해 왔습니다. 2026년 3월 뉴욕에 미국 첫 매장을 오픈하며 글로벌 접점이 확대되는 가운데 브랜드가 지닌 철학과 문화적 배경을 시각적으로 전달할 수 있는 새로운 가능성에 주목했습니다. 기존의 차분하고 절제된 아이덴티티를 유지하면서 한국적 형태와 소재를 통해 논픽션만의 감각을 더욱 선명하게 전달하고자 했습니다.</p>
+              </div>
+            </div>
+          </div>
+<div className="updated-product-wrap" data-node-id="505:6201"><div className="y66 y67 y13 y1 y68 y14 y52" data-node-id="377:4359"><div className="revised-context-image" data-node-id="449:6029" data-name="ef7fc5720732fbde.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/ef7fc5720732fbde.png" /></div></div></div>
+<div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4368">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4369">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4370">
                 <p className="y51 y1 y14 y52" data-node-id="377:4371">
@@ -224,10 +221,10 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y132 y67 y13 y1 y68 y14 y42" data-node-id="377:4338">
-            <div className="revised-concept-image" data-node-id="449:6026" data-name="fd00f358453d9c66.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/fd00f358453d9c66.png" /></div>
+<div className="y132 y67 y13 y1 y68 y14 y42" data-node-id="377:4338">
+            <div className="revised-concept-image" data-node-id="449:6026" data-name="1d76fd2382e62874.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/1d76fd2382e62874.png" /></div>
           </div>
-          <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4383">
+<div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4383">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4384">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4385">
                 <p className="y51 y1 y14 y52" data-node-id="377:4386">
@@ -239,7 +236,7 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4728">
+<div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4728">
             <div className="y132 y67 y13 y1 y68 y14 y42" data-node-id="377:4722">
               <div className="y3 y138 y9 y139 y42" data-node-id="393:5255" data-name="image 478">
                 <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage478} />
@@ -320,7 +317,7 @@ export default function YeobaekShowing() {
             </div>
             <div className="keyword-board" data-node-id="398:5303"><p data-node-id="449:6010">여백</p><p data-node-id="449:6017">리추얼</p><p data-node-id="449:6018">자기발견</p><p data-node-id="449:6020">여운</p><p data-node-id="449:6021">절제</p><p data-node-id="449:6022">물성</p><p data-node-id="449:6023">고요함</p><p data-node-id="449:6024">한국적 조형</p></div>
           </div>
-          <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4724">
+<div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4724">
             <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4725">
               <p className="y51 y1 y14 y52" data-node-id="377:4726">
                 여백 속에서 드러나는 존재감
@@ -330,7 +327,7 @@ export default function YeobaekShowing() {
               </p>
             </div>
           </div>
-          <div className="y4 y5 y6 y137 y41 y1 y14 y52" data-node-id="405:5334">
+<div className="y4 y5 y6 y137 y41 y1 y14 y52" data-node-id="405:5334">
             <div className="y4 y5 y67 y8 y146 y1 y14 y42" data-node-id="377:4746">
               <div className="y190 y67 y13 y1 y68 y14 y50" data-node-id="377:4747">
                 <div className="y3 y0 y67 y191 y149 y192" data-node-id="405:5324" />
@@ -380,17 +377,15 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y4 y5 y6 y41 y1 y14" data-node-id="405:5319">
+<div className="y4 y5 y6 y41 y1 y14" data-node-id="405:5319">
             <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="405:5320">
               <p className="y51 y1 y14 y52" data-node-id="405:5321">
                 한국적 아름다움, 감각으로 재해석하다.
               </p>
-              <p className="y53 y1 y14 y52" data-node-id="405:5322">
-                한국 전통의 조형과 물성에서 발견한 아름다움을 현대적인 시각 언어로 재해석했습니다. 청자의 유려한 곡선, 한복의 섬세한 투명감, 빛과 그림자가 만들어내는 여백을 중심으로 캠페인의 시각적 정체성을 구축했습니다. 절제된 색채와 정제된 타이포그래피를 통해 논픽션의 브랜드 감도를 유지하면서도, 한국적 아름다움이 자연스럽게 스며드는 감각적인 비주얼을 완성했습니다.
-              </p>
+              <p className="y53 y1 y14 y52" data-node-id="405:5322">한국 전통의 조형과 물성에서 발견한 아름다움을 현대적인 시각 언어로 재해석했습니다. 청자의 유려한 곡선, 한복의 섬세한 투명감, 빛과 그림자가 만들어내는 여백을 중심으로 캠페인의 시각적 정체성을 구축했습니다. 논픽션의 브랜드 감도를 유지하면서도, 한국적 아름다움이 자연스럽게 스며드는 감각적인 비주얼을 완성했습니다.</p>
             </div>
           </div>
-          <div className="yi0 yi1 yi2 yi74 yi3 yi4 yi5" data-node-id="405:5323">
+<div className="yi0 yi1 yi2 yi74 yi3 yi4 yi5" data-node-id="405:5323">
             <div className="yi0 yi1 yi74 yi3 yi4 yi5" data-node-id="410:5375">
               <div className="yi75 yi76 yi47 yi4 yi77 yi5 yi78" data-node-id="377:4769">
                 <div className="yi31 yi1 yi79 yi16 yi62 yi80 yi81 yi82" data-node-id="417:5518">
@@ -446,19 +441,11 @@ export default function YeobaekShowing() {
                 </div>
               </div>
               <div className="yi75 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="484:6109">
-                <div className="yi31 yi1 yi113 yi16 yi62 yi114 yi115 yi116" data-node-id="410:5403">
-                  <div className="yi66 yi67 yi68">
-                    <div className="yi113 yi4 yi116" data-name="image 2421">
-                      <div className="yi31 yi32 yi33 yi34">
-                        <img alt="" className="yi31 yi117 yi118 yi37 yi119 yi120" src={imgImage2422} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <div className="upscaled-pagoda" data-node-id="410:5403"><div className="upscaled-pagoda-flip"><div className="upscaled-pagoda-image" data-name="image 2421"><img alt="" className="upscaled-pagoda-photo" src={imgImage2422} /></div></div></div>
               </div>
             </div>
           </div>
-          <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4723">
+<div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4723">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4749">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4750">
                 <p className="y51 y1 y14 y52" data-node-id="377:4751">
@@ -470,7 +457,7 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="yi121 yi89 yi47 yi4 yi48 yi5 yi122" data-node-id="476:6062">
+<div className="yi121 yi89 yi47 yi4 yi48 yi5 yi122" data-node-id="476:6062">
             <div className="yi31 yi123 yi124 yi125 yi126" data-node-id="476:6087" data-name="image 2450">
               <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2450} />
             </div>
@@ -562,7 +549,8 @@ export default function YeobaekShowing() {
                 </div>
               </div>
             </div>
-          </div><div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4788">
+          </div>
+<div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4788">
             
             <div className="y4 y5 y137 y41 y1 y14" data-node-id="433:5826">
               <div className="y66 y67 y13 y1 y68 y14 y50" data-node-id="433:5827">
@@ -1072,9 +1060,9 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          
-          
-          <div className="digital-intro" data-node-id="377:4799"><div data-node-id="377:4800"><div className="digital-copy" data-node-id="377:4801"><p className="digital-title" data-node-id="377:4802">스크롤을 따라 펼쳐지는, 여백의 향</p><p data-node-id="377:4803">정적인 이미지에 담긴 여백과 빛, 소재의 감각을 디지털 환경에서도 경험할 수 있도록 캠페인 웹사이트를 설계했습니다. 넉넉한 여백과 이미지 중심의 레이아웃을 바탕으로, 스크롤을 따라 캠페인의 메시지와 제품, 감각적인 장면들이 자연스럽게 이어지도록 구성했습니다. 데스크톱에서는 넓은 화면을 활용해 몰입감을 전달하고, 모바일에서는 세로형 구도와 콘텐츠의 흐름을 통해 일관된 브랜드 경험을 제공합니다.</p></div></div></div><div className="digital-showing" data-node-id="494:6146"><div className="digital-panel digital-web" data-node-id="489:6135"><div className="digital-device" data-node-id="489:6133"></div></div><div className="digital-panel digital-mobile" data-node-id="494:6144"><div className="digital-device" data-node-id="494:6142"></div></div></div><div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4826">
+<div className="digital-intro" data-node-id="377:4799"><div data-node-id="377:4800"><div className="digital-copy" data-node-id="377:4801"><p className="digital-title" data-node-id="377:4802">스크롤을 따라 펼쳐지는, 여백의 향</p><p data-node-id="377:4803">정적인 이미지에 담긴 여백과 빛, 소재의 감각을 디지털 환경에서도 경험할 수 있도록 캠페인 웹사이트를 설계했습니다. 넉넉한 여백과 이미지 중심의 레이아웃을 바탕으로, 스크롤을 따라 캠페인의 메시지와 제품, 감각적인 장면들이 자연스럽게 이어지도록 구성했습니다. 데스크톱에서는 넓은 화면을 활용해 몰입감을 전달하고, 모바일에서는 세로형 구도와 콘텐츠의 흐름을 통해 일관된 브랜드 경험을 제공합니다.</p></div></div></div>
+<div className="digital-showing" data-node-id="494:6146"><div className="digital-panel digital-web" data-node-id="489:6135"><div className="digital-device" data-node-id="489:6133"></div></div><div className="digital-panel digital-mobile" data-node-id="494:6144"><div className="digital-device" data-node-id="494:6142"></div></div></div>
+<div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4826">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:4827">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:4828">
                 <p className="y51 y1 y14 y52" data-node-id="377:4829">
@@ -1086,7 +1074,7 @@ export default function YeobaekShowing() {
               </div>
             </div>
           </div>
-          <div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4836">
+<div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4836">
             <div className="y132 y67 y13 y1 y68 y14 y42" data-node-id="377:4832">
               <div className="y3 y138 y9 y10 y42" data-node-id="433:5884" data-name="image 2426">
                 <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2426} />
@@ -1103,9 +1091,7 @@ export default function YeobaekShowing() {
               </div>
             </div>
           <div className="y66 y67 y13 y1 y68 y14 y42" data-node-id="433:5961"><div className="revised-final-image" data-node-id="455:6032" data-name="160d5eb71a0a4653.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/160d5eb71a0a4653.png" /></div></div></div>
-          
-          <div className="y523 y1 y14 y50" data-node-id="377:4850" />
-        </div>
+<div className="y523 y1 y14 y50" data-node-id="377:4850" /></div></div>
       </div>
       <div className="y3 y524 y525 y526 y527" data-node-id="377:2717">
         <div className="y3 y528">

@@ -8,8 +8,14 @@ const html=restoreOriginalMarkup(await fs.readFile(root+'/detail.html','utf8'));
 await fs.writeFile(root+'/qa-before.html',html);
 const names=[...new Set([...html.matchAll(/src="\.\/media\/([^"]+)"/g)].map(m=>m[1]))].filter(x=>/\.(png|mp4)$/.test(x));
 const manifest={version:1,assets:{}};
+let previous={assets:{}};try{previous=JSON.parse(await fs.readFile(dir+'/manifest.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
 for(const name of names){
- const input=root+'/media/'+name,stat=await fs.stat(input),stem=name.replace(/\.[^.]+$/,''),entry={originalBytes:stat.size};
+ const input=root+'/media/'+name,stem=name.replace(/\.[^.]+$/,'');let stat;
+ try{stat=await fs.stat(input);}catch(e){
+  const cached=previous.assets[name];if(e.code!=='ENOENT'||!cached)throw e;
+  await fs.access(dir+'/'+cached.file);manifest.assets[name]=cached;console.log('REUSE_UPSCALED '+name);continue;
+ }
+ const entry={originalBytes:stat.size};
  if(name.endsWith('.png')){
   const meta=await sharp(input).metadata(),file=stem+'.webp',lossless=!!meta.hasAlpha&&!(await sharp(input).stats()).isOpaque;
   await sharp(input).webp({quality:92,lossless,effort:6}).toFile(dir+'/'+file);

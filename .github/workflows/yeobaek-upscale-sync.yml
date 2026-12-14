@@ -1,0 +1,81 @@
+name: Verify upscaled Yeobaek images and section order
+on:
+  push:
+    branches: [yeobaek-upscale-sync-20261214]
+    paths: ['assets/yeobaek/**','yeobaek/**','scripts/**','index.html','.github/workflows/yeobaek-upscale-sync.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright esbuild react react-dom cheerio sharp
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Download the three updated Figma originals
+        run: |
+          curl -f -L --retry 2 --max-time 120 -sS 'https://www.figma.com/api/mcp/asset/3c68be5f-c6fa-4473-be5c-018ddd6ca665/ad3e715d8e385c05.png' -o 'assets/yeobaek/media/ad3e715d8e385c05.png'
+          curl -f -L --retry 2 --max-time 120 -sS 'https://www.figma.com/api/mcp/asset/3c68be5f-c6fa-4473-be5c-018ddd6ca665/1d76fd2382e62874.png' -o 'assets/yeobaek/media/1d76fd2382e62874.png'
+          curl -f -L --retry 2 --max-time 120 -sS 'https://www.figma.com/api/mcp/asset/3c68be5f-c6fa-4473-be5c-018ddd6ca665/0dd178bc8d99242d.png' -o 'assets/yeobaek/media/0dd178bc8d99242d.png'
+      - name: Preserve upscaled dimensions and compile both pages
+        run: |
+          node scripts/prepare-yeobaek-upscale.mjs
+          node --check scripts/optimize-yeobaek.mjs
+          node scripts/build-yeobaek.mjs
+      - run: python3 -m http.server 8765 >/tmp/yeobaek-upscale-http.log 2>&1 &
+      - run: node scripts/qa-yeobaek-upscale.mjs
+      - run: node scripts/qa-yeobaek-images.mjs
+      - run: node scripts/qa-yeobaek-iphone-fonts.mjs
+      - run: node scripts/qa-yeobaek-layout.mjs
+      - run: node scripts/qa-yeobaek.mjs
+      - name: Collect verified image updates
+        if: always()
+        run: |
+          mkdir -p /tmp/yeobaek-upscale-package/optimized
+          cp assets/yeobaek/optimized/ad3e715d8e385c05.webp /tmp/yeobaek-upscale-package/optimized/ || true
+          cp assets/yeobaek/optimized/1d76fd2382e62874.webp /tmp/yeobaek-upscale-package/optimized/ || true
+          cp assets/yeobaek/optimized/0dd178bc8d99242d.webp /tmp/yeobaek-upscale-package/optimized/ || true
+          cp assets/yeobaek/optimized/manifest.json /tmp/yeobaek-upscale-package/optimized/
+          cp assets/yeobaek/detail.html /tmp/yeobaek-upscale-package/detail.html
+          cp yeobaek/index.html /tmp/yeobaek-upscale-package/index.html
+          cp -r /tmp/yeobaek-upscale-review /tmp/yeobaek-upscale-package/review || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yeobaek-upscale-sync-package
+          path: /tmp/yeobaek-upscale-package
+  transfer:
+    needs: prepare
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 4
+      matrix:
+        part: [0,1,2,3]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: yeobaek-upscale-sync-package
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/verified
+      - name: Transfer verified public assets in small pieces
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python3 - <<'PY'
+          import pathlib,base64,hashlib,json,os,math
+          root=pathlib.Path('/tmp/verified');index=0
+          for f in sorted(root.rglob('*')):
+              if not f.is_file():continue
+              b=f.read_bytes();name=f.relative_to(root).as_posix();sha=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest();parts=math.ceil(len(b)/450000)
+              for part in range(parts):
+                  chunk=b[part*450000:(part+1)*450000]
+                  take=index%4==int(os.environ['PART']);index+=1
+                  if not take:continue
+                  print('SYNC_BEGIN '+json.dumps({'name':name,'part':part,'parts':parts,'bytes':len(chunk),'fileBytes':len(b),'sha':sha}))
+                  s=base64.b64encode(chunk).decode()
+                  for p in range(0,len(s),60000):print('SYNC_DATA '+s[p:p+60000])
+                  print('SYNC_END '+name)
+          PY
