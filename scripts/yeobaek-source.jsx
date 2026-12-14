@@ -197,7 +197,7 @@ export default function YeobaekShowing() {
                 
               </div>
             </div>
-          </div>
+          </div><div className="spray-section" data-node-id="511:6204"><div className="spray-panel" data-node-id="511:6205"><div className="spray-image" data-node-id="378:4908" data-name="image 417"><img alt="" className="spray-photo" src="./media/0be92722023ab81f.png" /></div></div></div>
 <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:1921">
             <div className="y4 y5 y6 y41 y1 y14" data-node-id="377:1922">
               <div className="y24 y4 y5 y6 y48 y41 y49 y28 y1 y14 y45 y46 y47 y50" data-node-id="377:1923">

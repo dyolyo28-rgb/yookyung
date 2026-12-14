@@ -455,8 +455,16 @@
       "height": 1120,
       "lossless": false,
       "bytes": 258286
+    },
+    "0be92722023ab81f.png": {
+      "file": "0be92722023ab81f.webp",
+      "originalBytes": 828276,
+      "bytes": 62978,
+      "width": 1024,
+      "height": 576,
+      "lossless": false
     }
   },
-  "originalBytes": 104663782,
-  "optimizedBytes": 33465185
+  "originalBytes": 105492058,
+  "optimizedBytes": 33528163
 }
