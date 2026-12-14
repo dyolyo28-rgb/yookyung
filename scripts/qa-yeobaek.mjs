@@ -13,7 +13,7 @@ for(const width of [1920,1440,390]){
  assert.deepEqual(broken,[],'all original images decode');
  const bounds=await page.locator('.yeobaek-canvas').boundingBox();assert(Math.abs(bounds.width-width)<1);
  assert.equal(await page.locator('[data-logo-motion]').count(),2);
- assert.equal(await page.locator('video').count(),5);
+ assert.equal(await page.locator('video').count(),7);
  assert(await page.evaluate(()=>document.fonts.check('500 40px "Arita Buri"')));
  const geometry=await page.locator('[data-node-id="377:1899"],[data-node-id="405:5334"],[data-node-id="377:4788"],[data-node-id="377:4836"]').evaluateAll(es=>es.map(e=>({id:e.dataset.nodeId,box:e.getBoundingClientRect().toJSON()})));
  await page.waitForTimeout(4200);

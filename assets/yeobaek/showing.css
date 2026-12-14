@@ -563,7 +563,7 @@
 .revised-context-image{position:absolute;width:2026px;height:1013px;left:-89px;top:7px}
 .revised-concept-image{position:absolute;width:1928px;height:1080px;left:-40px;top:-30px}
 .revised-store-image{position:absolute;width:1802px;height:1010px;left:-491px;top:0}
-.revised-final-image{position:absolute;width:1820px;height:1020px;left:28px;top:0}
+.revised-final-image{position:absolute;width:1848px;height:1035.692px;left:0;top:0}
 .keyword-board{position:relative;flex-shrink:0;width:1848px;height:1020px;display:grid;grid-template-columns:452px 470px 454px 472px;grid-template-rows:510px 510px;background:#fff}
 .keyword-board>p{display:flex;align-items:center;justify-content:center;font-family:'Arita Buri',serif;font-weight:500;font-size:51.105px;line-height:1.25;letter-spacing:-2.0442px;color:#12322d}
 .keyword-board>p:nth-child(1),.keyword-board>p:nth-child(3),.keyword-board>p:nth-child(6),.keyword-board>p:nth-child(8){background:#f4f4f4}
@@ -783,3 +783,17 @@
 
 [data-node-id="377:4350"]{display:block}
 [data-node-id="377:4351"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;height:556px;align-items:stretch}
+
+/* Follow the transparent phone silhouette, including its rounded corners. */
+[data-node-id="433:5873"]{box-shadow:none}
+[data-node-id="433:5873"]>img{filter:drop-shadow(4px 5px 11.2px #00000069)}
+
+.digital-intro{position:relative;flex-shrink:0}
+.digital-copy{display:flex;flex-direction:column;gap:15.127px;width:1149.641px;font-family:'Pretendard',sans-serif;font-weight:400;font-size:25.211px;line-height:1.5;letter-spacing:-.5042px;color:#000;word-break:break-word}
+.digital-copy p{margin:0;width:100%}.digital-title{font-weight:600}
+.digital-showing{position:relative;display:flex;gap:24px;align-items:center;width:1850px;flex-shrink:0}
+.digital-panel{position:relative;flex-shrink:0;height:1020px;background:#f4f4f4;border-radius:20px;overflow:clip}
+.digital-web{width:1224px}.digital-mobile{width:602px}
+.digital-device{position:absolute;border:9px solid #000;border-radius:40px;overflow:hidden;box-shadow:8px 9px 26.5px #00000040}
+.digital-web .digital-device{width:954px;height:536px;left:135px;top:242px}
+.digital-mobile .digital-device{border-width:7px;width:280px;height:616px;left:161px;top:201.87px}
