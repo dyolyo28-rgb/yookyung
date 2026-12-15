@@ -43,3 +43,40 @@ html:has(body>.cap-content)::-webkit-scrollbar,html:has(body>.fica-stage)::-webk
 .rove-section-native>div{height:auto!important;gap:48px!important}
 .rove-detail-content>.project-hero .motion-cover-rove>.motion-cover-overlay{width:10.833333%}
 @media(max-width:650px){.rove-detail-content>.project-overview{grid-template-columns:1fr;column-gap:0;padding-inline:20px}}
+
+/* Footer edges follow the current page's content, including wide screens. */
+body .site-footer .site-footer-inner {
+  max-width: none;
+  --footer-edge: 1.875%;
+}
+body:is(.viewing-work,.viewing-about) .site-footer-inner {
+  --footer-edge: var(--work-edge);
+}
+@media (max-width:650px) {
+  body .site-footer .site-footer-inner { --footer-edge: 20px; }
+}
+body .site-footer .footer-menu,
+body .site-footer .footer-copyright { left: var(--footer-edge); }
+body .site-footer .connect-title,
+body .site-footer .footer-back-top { right: var(--footer-edge); }
+@media (min-width:761px) {
+  body .site-footer .footer-social { left: calc(var(--footer-edge) + min(8.125cqw,156px)); }
+}
+@media (min-width:1921px) {
+  body .site-footer .footer-menu,
+  body .site-footer .footer-social { font-size:20px; gap:2px; }
+  body .site-footer .footer-menu h2,
+  body .site-footer .footer-social h2 { margin-bottom:11px; }
+  body .site-footer .connect-title { font-size:231.788px; }
+  body .site-footer .footer-copyright,
+  body .site-footer .footer-back-top { font-size:16px; }
+}
+
+/* Fixed canvases scale their 1920px design insets with the project panel. */
+.project-body > .project-footer { padding-inline:var(--project-pad); }
+.project-body:is(.chak-body,.fica-body,.nonfiction-body) > .project-footer { padding-inline:1.875%; }
+.project-body.neo-body > .project-footer { padding-inline:6.25%; }
+.rove-detail-content > .project-footer { padding-inline:1.875cqw; }
+@media (max-width:650px) {
+  .rove-detail-content > .project-footer { padding-inline:20px; }
+}
