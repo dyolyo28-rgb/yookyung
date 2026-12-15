@@ -46,7 +46,7 @@ const imgFreeTransparentIPhone18ProMockupMockuuupsStudio = `${assetPathPrefix}/9
 const imgImage2426 = `${assetPathPrefix}/d6f0a0f25c9482ec.png`;
 const imgImage2427 = `${assetPathPrefix}/a7e99475bc4e0b6e.png`;
 const imgImage2429 = `${assetPathPrefix}/699b1bff9f1c0d55.png`;
-const imgLine752 = `${assetPathPrefix}/10f3d01bcb3baf4a.svg`;
+const imgLine752 = `${assetPathPrefix}/5deb6be02995c091.svg`;
 const imgLine753 = `${assetPathPrefix}/b1d9e7f42c3441a6.svg`;
 const imgLine757 = `${assetPathPrefix}/cb9259a1f790e9b2.svg`;
 const imgRectangle346603537 = `${assetPathPrefix}/2a3e5d0d6cdb38f2.svg`;
@@ -238,9 +238,7 @@ export default function YeobaekShowing() {
           </div>
 <div className="y4 y5 y6 y137 y41 y1 y14" data-node-id="377:4728">
             <div className="y132 y67 y13 y1 y68 y14 y42" data-node-id="377:4722">
-              <div className="y3 y138 y9 y139 y42" data-node-id="393:5255" data-name="image 478">
-                <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage478} />
-              </div>
+              <div data-node-id="535:155" style={{"position":"absolute","left":0,"top":-52,"width":1848,"height":1072}}><img alt="" src="./optimized/7ee7af8844ccbbad.webp" style={{"position":"absolute","inset":0,"width":"100%","height":"100%","objectFit":"cover"}} /><div style={{position:"absolute",inset:0,background:"rgba(0,0,0,.05)"}} /></div>
               <p className="y15 y24 y3 y25 y140 y17 y28 y141 y142 y143 y144 y145 y62" data-node-id="393:5260">
                 Ritual
                 <br aria-hidden />
@@ -249,9 +247,7 @@ export default function YeobaekShowing() {
             </div>
             <div className="y4 y5 y67 y8 y146 y1 y14 y42" data-node-id="377:4549">
               <div className="y147 y67 y13 y1 y68 y14 y50" data-node-id="377:4550">
-                <div className="y3 y148 y9 y149 y150" data-node-id="390:5243" data-name="image 476">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage476} />
-                </div>
+                <div data-node-id="390:5243" style={{"position":"absolute","left":0,"top":0.46,"width":960,"height":1200}}><img alt="" src="./optimized/ff6daaf75d0de60c.webp" style={{"position":"absolute","inset":0,"width":"100%","height":"100%","objectFit":"cover"}} /><div style={{position:"absolute",inset:0,background:"rgba(0,0,0,.1)"}} /></div>
                 <p className="y15 y24 y3 y25 y140 y17 y28 y141 y142 y143 y144 y145 y62" data-node-id="393:5261">
                   Reset
                   <br aria-hidden />
@@ -397,21 +393,15 @@ export default function YeobaekShowing() {
                 </div>
               </div>
               <div className="yi75 yi76 yi47 yi4 yi77 yi5 yi78" data-node-id="410:5371">
-                <div className="yi31 yi83 yi70 yi84 yi78" data-node-id="410:5372" data-name="image 2414">
-                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2414} />
-                </div>
+                <div data-node-id="410:5372" style={{"position":"absolute","left":0,"top":-59.95,"width":597.271,"height":746.588}}><img alt="" src="./optimized/24709b2826ab0e13.webp" style={{"position":"absolute","inset":0,"width":"100%","height":"100%","objectFit":"cover"}} /></div>
               </div>
               <div className="yi75 yi76 yi47 yi4 yi77 yi5 yi78" data-node-id="410:5373">
-                <div className="yi31 yi85 yi86 yi87 yi88" data-node-id="410:5376" data-name="image 469">
-                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage469} />
-                </div>
+                <div data-node-id="410:5376" style={{"position":"absolute","left":0.46,"top":-38,"width":595.555,"height":744.443}}><img alt="" src="./optimized/76a04b98e6a16cc3.webp" style={{"position":"absolute","inset":0,"width":"100%","height":"100%","objectFit":"cover"}} /></div>
               </div>
             </div>
             <div className="yi0 yi1 yi74 yi3 yi4 yi5" data-node-id="410:5370">
               <div className="yi75 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="405:5360">
-                <div className="yi31 yi91 yi92 yi93 yi94" data-node-id="410:5367" data-name="image 453">
-                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage453} />
-                </div>
+                <div data-node-id="535:140" style={{"position":"absolute","left":0,"top":0,"width":912,"height":1020}}><img alt="" src="./optimized/f8588ff82a14fa6b.webp" style={{"position":"absolute","inset":0,"width":"100%","height":"100%","objectFit":"cover"}} /></div>
               </div>
               <div className="yi95 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="410:5365">
                 <div className="yi31 yi96 yi97 yi98 yi99" data-node-id="410:5392" data-name="image 2419">
@@ -424,9 +414,7 @@ export default function YeobaekShowing() {
             </div>
             <div className="yi0 yi1 yi74 yi3 yi4 yi5" data-node-id="410:5394">
               <div className="yi75 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="410:5395">
-                <div className="yi50 yi101 yi31 yi102 yi103 yi104 yi105" data-node-id="410:5366" data-name="image 2416">
-                  <img alt="" className="yi31 yi32 yi37 yi55 yi34 yi57" src={imgImage2416} />
-                </div>
+                <div data-node-id="410:5366" style={{"position":"absolute","left":"calc(50% - 13.82px)","top":"calc(50% + 1.07px)","width":1086.364,"height":870.143,"display":"flex","alignItems":"center","justifyContent":"center","transform":"translate(-50%, -50%)"}}><div style={{transform:"rotate(3.01deg)"}}><div style={{position:"relative",width:1044.939,height:816.404,overflow:"hidden"}}><img alt="" src="./optimized/6cc5df44be2feb9e.webp" style={{position:"absolute",height:"156.03%",left:"0.05%",top:"-25.24%",width:"99.9%",maxWidth:"none"}} /></div></div></div>
               </div>
               <div className="yi75 yi89 yi47 yi4 yi48 yi5 yi90" data-node-id="410:5397">
                 <div className="yi31 yi106 yi70 yi107 yi108" data-node-id="410:5400" data-name="image 2420">
@@ -499,12 +487,7 @@ export default function YeobaekShowing() {
                 </div>
               </div>
               <div className="yi95 yi130 yi131 yi132 yi133 yi47 yi4 yi5 yi134" data-node-id="476:6072" data-name="A4 - 6">
-                <div className="yi50 yi101 yi31 yi164 yi165 yi166 yi167" data-node-id="476:6073" data-name="image 435">
-                  <div aria-hidden className="yi31 yi32 yi34">
-                    <img alt="" className="yi31 yi37 yi55 yi168 yi57" src={imgImage435} />
-                    <img alt="" className="yi31 yi37 yi55 yi169 yi57" src={imgImage436} />
-                  </div>
-                </div>
+                <div data-node-id="476:6073" style={{"position":"absolute","left":"calc(50% - 44.99px)","top":"calc(50% + 21.07px)","width":587.093,"height":733.866,"transform":"translate(-50%, -50%)"}}><img alt="" src="./optimized/2cc94d41ca534e62.webp" style={{"position":"absolute","inset":0,"width":"100%","height":"100%","objectFit":"cover"}} /></div>
                 <div className="yi31 yi170 yi171 yi172" data-node-id="476:6074">
                   <div className="yi50 yi101 yi31 yi170 yi173 yi174" data-node-id="476:6075">
                     <p className="yi20 yi31 yi139 yi175 yi176 yi23 yi177 yi178 yi179 yi180 yi181" data-node-id="476:6076">
@@ -1082,12 +1065,10 @@ export default function YeobaekShowing() {
             </div>
             <div className="y4 y5 y67 y8 y146 y1 y14 y42" data-node-id="377:4833">
               <div className="y147 y67 y13 y1 y68 y14 y50" data-node-id="377:4834">
-                <div className="revised-store-image" data-node-id="433:5890" data-name="b1c952986471b756.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/b1c952986471b756.png" /></div>
+                <div data-node-id="433:5890" style={{"position":"absolute","left":-491,"top":0,"width":1802,"height":1010}}><img alt="" src="./optimized/d42584bff8e6af31.webp" style={{"position":"absolute","inset":0,"width":"100%","height":"100%","objectFit":"cover"}} /></div>
               </div>
               <div className="y151 y67 y13 y1 y68 y14 y50" data-node-id="377:4835">
-                <div className="y15 y16 y3 y148 y17 y18 y150" data-node-id="433:5896" data-name="image 2429">
-                  <img alt="" className="y3 y35 y36 y37 y38 y2" src={imgImage2429} />
-                </div>
+                <div data-node-id="433:5896" style={{"position":"absolute","left":"50%","top":"50%","width":960,"height":1200,"transform":"translate(-50%, -50%)"}}><img alt="" src="./optimized/1b61101df002306a.webp" style={{"position":"absolute","inset":0,"width":"100%","height":"100%","objectFit":"cover"}} /></div>
               </div>
             </div>
           <div className="y66 y67 y13 y1 y68 y14 y42" data-node-id="433:5961"><div className="revised-final-image" data-node-id="455:6032" data-name="160d5eb71a0a4653.png"><img alt="" className="y3 y35 y36 y37 y38 y2" src="./media/160d5eb71a0a4653.png" /></div></div></div>
