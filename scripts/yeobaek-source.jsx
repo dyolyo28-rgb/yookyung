@@ -331,24 +331,7 @@ export default function YeobaekShowing() {
                 <div className="y3 y196 y67 y197 y149 y198" data-node-id="405:5326" />
                 <div className="y3 y199 y67 y200 y149 y201" data-node-id="405:5327" />
               </div>
-              <div className="y24 y66 y67 y28 y13 y1 y68 y14 y202 y50 y62" data-node-id="377:4748">
-                <p className="y3 y25 y203 y204 y205 y206 y207" data-node-id="405:5328">
-                  Arita Buri KR
-                </p>
-                <p className="y3 y53 y203 y204 y205 y208 y207" data-node-id="405:5329">
-                  Pretendard
-                </p>
-                <div className="y3 y209 y73 y204 y210 y211 y212" data-node-id="405:5330">
-                  <p className="y213 y183">abcdefghijklmnop</p>
-                  <p className="y213 y183">qrstuvwxyz</p>
-                  <p className="y213">1234567890</p>
-                </div>
-                <div className="y3 y25 y73 y204 y214 y215 y216" data-node-id="405:5331">
-                  <p className="y203 y183">가나다라마바사아자차카타파하</p>
-                  <p className="y203 y183">ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅌㅋㅌㅍㅎ</p>
-                  <p className="y203">1234567890</p>
-                </div>
-              </div>
+              <div className="scent-samples y14 y50" data-node-id="534:128"><div className="y25 y66 y1 y13 y68" data-node-id="534:120"><p>Arita Buri KR</p><div>가나다라마바사아자차카타파하<br/>ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅌㅋㅌㅍㅎ<br/>1234567890</div></div><div className="y53 y66 y1 y13 y68" data-node-id="534:125"><p>Pretendard</p><div>ABCDEFGHIJKLMNOPQRSTUV</div><div>abcdefghijklmnopqrstuvwxyz</div><div>1234567890</div></div></div>
             </div>
             <div className="y193 y67 y13 y1 y68 y14 y52" data-node-id="405:5333">
               <div className="y15 y16 y3 y138 y17 y217 y42" data-node-id="405:5336" data-name="image 2411">

@@ -847,3 +847,22 @@
  width: 1em;
  text-align: center;
 }
+
+/* Campaign slogan and type specimens on the scaled 1920px canvas. */
+[data-node-id="377:4731"] .y158{font-size:37.312px;letter-spacing:-1.1194px}
+[data-node-id="398:5290"]{left:346px;top:386px}
+[data-node-id="398:5291"]{left:346px;top:434.92px}
+[data-node-id="398:5292"]{left:412.34px;top:592.46px}
+[data-node-id="398:5293"]{left:412.34px;top:545.21px}
+[data-node-id="398:5294"]{left:451.3px;top:592.46px}
+[data-node-id="398:5295"]{left:431.13px;top:493.1px;height:38.448px}
+[data-node-id="398:5295"] .y176{width:38.448px}
+[data-node-id="398:5295"] .y177{inset:-1.46px 0 0 0}
+.scent-samples{display:grid;gap:24px;grid-template-rows:495px 495px;color:#000;white-space:nowrap;line-height:1.32;letter-spacing:-.02em}
+.scent-samples>div>*{position:absolute;left:80px;top:221.62px;font-size:49.811px;letter-spacing:-.02em}
+.scent-samples>div>p{top:77px;font-size:94.839px}
+.scent-samples .y53{font-weight:300}
+.scent-samples .y53 p{left:74.89px;top:78px}
+.scent-samples .y53 div{left:82px;top:221px;font-size:50px;letter-spacing:2px;line-height:1.25}
+.scent-samples .y53 div:nth-child(3){top:286px}
+.scent-samples .y53 div:last-child{top:357px;font-size:48px;letter-spacing:0}
