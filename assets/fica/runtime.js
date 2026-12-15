@@ -23,6 +23,20 @@ function draw(now){raf=0;const delta=lastTime?Math.min(now-lastTime,70):0;lastTi
  if(visibleSection(carousel)&&!reduced.matches){carouselTime+=delta;const period=2800,step=460.196,total=period*3,cycle=(carouselTime%total)/period,index=Math.floor(cycle),fraction=cycle-index,e=ease(Math.min(1,fraction/.68));track.style.transform='translateX('+(-(index+e)*step)+'px)';const center=3+index+(fraction>.35?1:0);allCards.forEach((c,i)=>{c.classList.toggle('is-center',i===center);c.style.scale=i===center?String(1+.024*Math.sin(Math.PI*Math.min(1,fraction/.68))):'1'});running=true;}
  if(running&&view.active)raf=requestAnimationFrame(draw);else lastTime=0;
 }
-const videos=[...document.querySelectorAll('.fica-video')];function syncVideos(){for(const video of videos){video.muted=true;video.defaultMuted=true;const r=video.getBoundingClientRect();const active=view.active&&r.bottom>view.top&&r.top<view.bottom;if(active){video.play().catch(()=>{})}else video.pause()}}function request(){syncVideos();if(!raf)raf=requestAnimationFrame(draw)}
+const videos=[...document.querySelectorAll('.fica-video')];let videoFrame=0;
+for(const v of videos)v.defaultMuted=v.muted=true;
+function syncVideos(){
+ videoFrame=0;
+ const active=view.active&&!document.hidden;
+ for(const v of videos){
+  const r=v.getBoundingClientRect();
+  if(active&&r.bottom>view.top-700&&r.top<view.bottom+700&&!v.hasAttribute('src')&&v.dataset.src)v.src=v.dataset.src;
+  if(active&&r.bottom>view.top&&r.top<view.bottom){if(v.paused)v.play().catch(()=>{})}
+  else if(!v.paused)v.pause();
+ }
+}
+function request(){if(!videoFrame)videoFrame=requestAnimationFrame(syncVideos);if(!raf)raf=requestAnimationFrame(draw)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)videos.forEach(v=>v.pause());else request()});
+if(parent===window)addEventListener('scroll',request,{passive:true});
 addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='fica-viewport')return;view=e.data;request()});addEventListener('resize',resize);reduced.addEventListener('change',()=>{if(reduced.matches){lines.forEach((p,i)=>p.textContent=original[i]);typing.done=true;type.classList.add('typed');meters.forEach(m=>{m.el.style.setProperty('--progress',1);m.counter.textContent=m.max+m.suffix;m.done=true})}request()});document.fonts.ready.then(resize);resize();
 })();

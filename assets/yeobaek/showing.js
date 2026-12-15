@@ -31,9 +31,26 @@ const videos=[...document.querySelectorAll('video')];videos.forEach(v=>{v.muted=
 function update(){const frame=window.frameElement,host=frame&&parent.document.querySelector('#project-detail');const frameBox=frame?.getBoundingClientRect();const hostBox=host?.getBoundingClientRect();const top=frameBox&&hostBox?Math.max(0,hostBox.top-frameBox.top):0;const bottom=frameBox&&hostBox?Math.min(innerHeight,hostBox.bottom-frameBox.top):innerHeight;
 hydrateUpcoming(top,bottom);updateEssence(top,bottom);
 for(const m of motions){const b=m.el.getBoundingClientRect();const visible=active&&b.bottom>top&&b.top<bottom;if(visible&&!m.wasVisible)m.time=0;m.visible=visible;m.wasVisible=visible;if(reduce.matches)m.time=6;draw(m);}
-for(const v of videos){const b=v.getBoundingClientRect();const visible=active&&!document.hidden&&b.bottom>top&&b.top<bottom;if(visible)v.play().catch(()=>{});else v.pause();}
+for(const v of videos){const b=v.getBoundingClientRect();const visible=active&&!document.hidden&&b.bottom>top&&b.top<bottom;if(visible){if(v.paused)v.play().catch(()=>{});}else if(!v.paused)v.pause();}
 }
-let last=performance.now();function tick(now){const dt=Math.min((now-last)/1000,.1);last=now;for(const m of motions)if(m.visible&&active&&!document.hidden&&!reduce.matches&&(m.loop||m.time<6)){m.time=m.loop?(m.time+dt)%heroCycle:Math.min(6,m.time+dt);draw(m);}requestAnimationFrame(tick);}requestAnimationFrame(tick);
-addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='yeobaek:active')return;active=!!e.data.active;update();});
-addEventListener('resize',()=>{scheduleSize();update()});addEventListener('scroll',update,{passive:true});document.addEventListener('visibilitychange',update);setInterval(update,200);size();update();
+let last=0,animation=0,pending=0;
+function animate(){
+ if(!animation&&active&&!document.hidden&&!reduce.matches&&motions.some(m=>m.visible&&(m.loop||m.time<6)))animation=requestAnimationFrame(tick);
+ if(!animation)last=0;
+}
+function refresh(){pending=0;update();animate()}
+function scheduleUpdate(){if(!pending)pending=requestAnimationFrame(refresh)}
+function tick(now){animation=0;if(!last)last=now;const dt=Math.min((now-last)/1000,.1);last=now;for(const m of motions)if(m.visible&&active&&!document.hidden&&!reduce.matches&&(m.loop||m.time<6)){m.time=m.loop?(m.time+dt)%heroCycle:Math.min(6,m.time+dt);draw(m);}animate();}
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='yeobaek:active')return;active=!!e.data.active;scheduleUpdate();});
+addEventListener('resize',()=>{scheduleSize();scheduleUpdate()});
+const scroller=window.frameElement&&parent.document.querySelector('#project-detail');
+function attach(){scroller?.addEventListener('scroll',scheduleUpdate,{passive:true});scheduleUpdate()}
+addEventListener('pagehide',()=>scroller?.removeEventListener('scroll',scheduleUpdate));
+addEventListener('pageshow',attach);
+addEventListener('scroll',scheduleUpdate,{passive:true});
+addEventListener('load',scheduleUpdate);
+reduce.addEventListener('change',scheduleUpdate);
+document.addEventListener('visibilitychange',scheduleUpdate);
+document.fonts.ready.then(scheduleUpdate);
+size();attach();
 })();
