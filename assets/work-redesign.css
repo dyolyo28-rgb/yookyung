@@ -10,3 +10,14 @@ body .site-footer .connect-title {
  right: var(--work-edge);
  text-align: right;
 }
+
+.main-header .nav,
+.work-header a,
+.contents-link,
+.about-page h1,
+.about-page h2,
+.about-table,
+.site-footer,
+.project-footer {
+ text-transform: uppercase;
+}
