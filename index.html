@@ -15,16 +15,30 @@
 .moving-boxes .key-choice-number{display:none}
 .moving-boxes .key-preview:before{border-radius:6.95% / 7.81%}
 @media(min-width:761px){
- .moving-boxes .project-keyvisual .project-copy{margin-bottom:4.16667cqw}
- .moving-boxes .key-layout{grid-template-columns:719fr 1017fr;gap:1.36364%}
- .moving-boxes .key-menu{padding:3.3cqw 0 4.35cqw;border-radius:2.6cqw!important}
+ .moving-boxes{--project-pad:1.875cqw;--box-gap:1.25cqw;--box-columns:repeat(2,minmax(0,1fr))}
+ .moving-boxes :is(.project-overview,.type-specimens,.key-layout){grid-template-columns:var(--box-columns);column-gap:var(--box-gap)}
+ .moving-boxes .project-inset>.project-copy{width:calc((100% - var(--box-gap))/2);margin:0 0 2.5cqw auto;padding-top:6.25cqw}
+ .moving-boxes .project-objective{margin-bottom:2.5cqw}
+ .moving-boxes .objective-copy{margin-left:calc((100% + var(--box-gap))/2);width:calc((100% - var(--box-gap))/2 - 5cqw)}
+ .moving-boxes :is(.project-color,.color-system,.project-type.project-inset){padding-bottom:0}
+ .moving-boxes .project-gallery{margin-block:2.5cqw 0}
+ .moving-boxes :is(.color-system,.story-grid){column-gap:var(--box-gap)}
+ .moving-boxes .swatch-blue{grid-column:4/span 3}
+ .moving-boxes .swatch-lime{grid-column:7/span 5}
+ .moving-boxes .swatch-deep{grid-column:2/span 2}
+ .moving-boxes .swatch-olive{grid-column:4/span 2}
+ .moving-boxes .swatch-black{grid-column:7/span 2}
+ .moving-boxes .type-specimens{align-items:stretch}
+ .moving-boxes .type-card{padding-inline:2.5cqw}
+ .moving-boxes .type-latin-samples{gap:1cqw}
+ .moving-boxes .key-layout{align-items:stretch}
+ .moving-boxes .key-menu{display:flex;flex-direction:column;justify-content:space-between;padding:3.3cqw 0 4.35cqw;border-radius:2.6cqw!important}
  .moving-boxes .key-choice{height:6.445cqw;font-size:3.75cqw;padding:0 0 0 5.47cqw;letter-spacing:-.02em;line-height:1.6}
  .moving-boxes .key-choice.is-selected{padding-left:10.4167cqw}
  .moving-boxes .key-pointer{left:5.45cqw;font-size:3.15cqw;line-height:1}
- .moving-boxes .key-visual-content{padding-top:5.24cqw}
  .moving-boxes .key-preview{border-radius:3.68cqw!important}
 }
-@container(max-width:800px){
+@media(max-width:760px){
  .moving-boxes .project-copy{width:100%}
  .moving-boxes .project-overview{grid-template-columns:1fr;gap:24px}
  .moving-boxes .objective-board{padding:20px}
