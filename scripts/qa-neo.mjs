@@ -9,7 +9,7 @@ await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...d
 const geometry=await page.evaluate(()=>{const canvas=document.querySelector('.neo-canvas'),stage=document.querySelector('.neo-stage'),panel=document.querySelector('#project-detail'),contents=document.querySelector('.work-contents');return {canvas:canvas.getBoundingClientRect().toJSON(),stage:stage.getBoundingClientRect().toJSON(),panel:panel.getBoundingClientRect().toJSON(),contents:contents.getBoundingClientRect().toJSON()};});
 assert(Math.abs(geometry.canvas.height-geometry.stage.height)<2);
 assert(geometry.contents.left>=geometry.panel.right);
-for(const [id,y,w,h] of [['870:2724',5028,1920,1080],['872:2844',9487,1920,1081]]){
+for(const [id,y,w,h] of [['870:2724',5028,1920,1080],['872:2844',9487,1920,1033]]){
  const dimensions=await page.locator(`.neo-body [data-node-id="${id}"]`).evaluate(el=>{const base=el.closest('.neo-canvas'),s=base.getBoundingClientRect().width/1920,b=el.getBoundingClientRect(),r=base.getBoundingClientRect();return {y:(b.y-r.y)/s,w:b.width/s,h:b.height/s,naturalWidth:el.querySelector('img').naturalWidth,naturalHeight:el.querySelector('img').naturalHeight};});
  assert(Math.abs(dimensions.y-y)<.1);assert(Math.abs(dimensions.w-w)<.1);assert(Math.abs(dimensions.h-h)<.1);assert(dimensions.naturalWidth>0);assert(dimensions.naturalHeight>0);
 }
@@ -19,7 +19,19 @@ const coverStyle=await cover.evaluate(el=>({left:parseFloat(getComputedStyle(el)
 const coverPoses=await cover.evaluate(root=>{const a=[...root.querySelectorAll('rect')].map(e=>e.getAnimations()[0]);const widths=t=>{a.forEach(x=>{x.pause();x.currentTime=t});return [...root.querySelectorAll('rect')].map(e=>parseFloat(getComputedStyle(e).width));};const initial=widths(0),filled=widths(3000),returned=widths(3807),iterations=a[0].effect.getTiming().iterations;a.forEach(x=>x.play());return {initial,filled,returned,infinite:iterations===Infinity}});assert(coverPoses.infinite);assert(coverPoses.filled.every((w,i)=>w>coverPoses.initial[i]+100));assert(coverPoses.returned.every((w,i)=>Math.abs(w-coverPoses.initial[i])<.1));
 const grid=await page.locator('.neo-overview').evaluate(el=>{const canvas=el.closest('.neo-canvas'),b=canvas.getBoundingClientRect(),s=b.width/1920,copy=el.querySelector('p').getBoundingClientRect(),table=el.querySelector('dl').getBoundingClientRect();return {copyLeft:(copy.left-b.left)/s,tableLeft:(table.left-b.left)/s,tableRight:(table.right-b.left)/s}});assert(Math.abs(grid.copyLeft-120)<.2);assert(Math.abs(grid.tableLeft-960)<.2);assert(Math.abs(grid.tableRight-1800)<.2);console.log('NEO_COVER_GRID_PASS '+JSON.stringify({highlights:7,loop:true,grid}));
 const kiosk=page.locator('.neo-refresh-kiosk');
-assert.equal(await kiosk.count(),1);assert.equal(await kiosk.locator('img').count(),2);
+assert.equal(await kiosk.count(),1);assert.equal(await kiosk.locator('img').count(),3);
+const woven=kiosk.locator('img[src$="neo-woven-chom.jpg"]');
+for(const size of [{width:1440,height:1000},{width:390,height:844}]){
+ await page.setViewportSize(size);
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+ const outer=await kiosk.boundingBox(),right=await woven.boundingBox();
+ assert(outer.width>0 && Math.abs(outer.height-outer.width*1033/1920)<1);
+ assert(Math.abs(right.x-outer.x-outer.width/2)<1 && Math.abs(right.width-outer.width/2)<1);
+ assert(Math.abs(right.y-outer.y)<1 && Math.abs(right.height-outer.height)<1);
+ console.log('Neo split mockup passed',size.width,outer.width,right.width);
+}
+await page.setViewportSize({width:1440,height:1000});
+await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
 assert((await kiosk.locator('.neo-refresh-kiosk-art').getAttribute('src')).endsWith('neo-refresh-kiosk-poster.png'));
 const nativePositions=[['834:2635',2758],['neo-refresh-banner',1559],['862:2274',4255],['870:2724',5028],['862:2159',6108.0039],['862:2119',7188],['835:3148',8190],['872:2844',9487],['835:3414',10648],['862:2103',12125],['872:2908',13710],['neo-refresh-collage',14926]];
 for(const [id,y] of nativePositions){const actual=await page.locator('.neo-body [data-node-id="'+id+'"]').evaluate(el=>{const c=el.closest('.neo-canvas'),s=c.getBoundingClientRect().width/1920;return (el.getBoundingClientRect().top-c.getBoundingClientRect().top)/s});assert(Math.abs(actual-y)<.2,id+' expected '+y+' got '+actual);}
