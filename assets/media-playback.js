@@ -1,39 +1,48 @@
 (() => {
   "use strict";
-  const loops = new Set();
-  const bound = new WeakSet();
-  let frame = 0;
-  const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };
-  function sync() {
-    frame = 0;
-    const covered = document.body.classList.contains("detail-open");
-    const running = !document.hidden;
-    const states = [];
-    for (const v of loops) {
-      if (!v.isConnected) {
-        observer.unobserve(v);
-        loops.delete(v);
-        if (!v.paused) v.pause();
-        continue;
-      }
-      const r = v.getBoundingClientRect();
-      const active = running && r.width > 0 && r.height > 0 && !(covered && v.closest(".work-thumb"));
-      states.push([v, active && r.bottom > -500 && r.top < innerHeight + 500,
-        active && r.bottom > 0 && r.top < innerHeight]);
+  const loops = new Set(), visible = new Set(), bound = new WeakSet();
+  const panel = document.getElementById("project-detail");
+  const covered = v => document.body.classList.contains("detail-open") && !!v.closest(".work-thumb");
+  const active = v => !document.hidden && !covered(v) && v.isConnected;
+  function update(v) {
+    if (!active(v) || !visible.has(v)) {
+      if (!v.paused) v.pause();
+      return;
     }
-    for (const [v, near, visible] of states) {
-      if (near && !v.hasAttribute("src") && v.dataset.src) v.src = v.dataset.src;
-      if (visible && v.paused && v.hasAttribute("src")) {
-        v.play().catch(err => { if (err.name !== "AbortError") v.dataset.playback = "blocked"; });
-      } else if (!visible && !v.paused) v.pause();
+    if (!v.hasAttribute("src") && v.dataset.src) v.src = v.dataset.src;
+    if (v.paused && v.hasAttribute("src")) {
+      v.play().catch(err => { if (err.name !== "AbortError") v.dataset.playback = "blocked"; });
     }
   }
-  const observer = new IntersectionObserver(schedule, {rootMargin:"500px 0px"});
+  const nearby = new IntersectionObserver(entries => {
+    for (const {target:v,isIntersecting} of entries) {
+      if (!isIntersecting || !active(v)) continue;
+      if (v.dataset.poster) v.poster = v.dataset.poster;
+      if (v.matches("[data-loop-video]") && !v.hasAttribute("src") && v.dataset.src) v.src = v.dataset.src;
+      nearby.unobserve(v);
+    }
+  }, {rootMargin:"500px 0px"});
+  const viewport = new IntersectionObserver(entries => {
+    for (const {target:v,isIntersecting,intersectionRect:r} of entries) {
+      if (isIntersecting && r.width && r.height && loops.has(v)) visible.add(v);
+      else visible.delete(v);
+      update(v);
+    }
+  });
   function register() {
+    for (const v of loops) {
+      if (v.isConnected) continue;
+      viewport.unobserve(v);
+      nearby.unobserve(v);
+      visible.delete(v);
+      loops.delete(v);
+      if (!v.paused) v.pause();
+    }
     for (const v of document.querySelectorAll("video[data-loop-video]")) {
       if (loops.has(v)) continue;
       loops.add(v);
-      observer.observe(v);
+      nearby.observe(v);
+      viewport.observe(v);
       if (bound.has(v)) continue;
       bound.add(v);
       v.autoplay = false;
@@ -42,27 +51,30 @@
       v.playbackRate = v.defaultPlaybackRate = rate > 0 ? Math.min(2,Math.max(.5,rate)) : 1;
       v.addEventListener("playing", () => v.dataset.playback = "playing");
       v.addEventListener("pause", () => v.dataset.playback = "paused");
-      v.addEventListener("loadeddata", schedule);
+      v.addEventListener("loadeddata", () => update(v));
     }
-    schedule();
   }
-  const posters = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) if (isIntersecting) {
-      target.poster = target.dataset.poster;
-      posters.unobserve(target);
+  const refresh = () => {
+    for (const v of loops) {
+      if (active(v) && !v.hasAttribute("src")) {
+        nearby.unobserve(v);
+        nearby.observe(v);
+      }
+      update(v);
     }
-  }, {rootMargin:"500px 0px"});
-  document.querySelectorAll("video[data-poster]").forEach(v => posters.observe(v));
-  const panel = document.getElementById("project-detail");
+  };
+  document.querySelectorAll("video[data-poster]:not([data-loop-video])").forEach(v => nearby.observe(v));
   if (panel) new MutationObserver(register).observe(panel,{childList:true});
-  new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class"]});
-  document.addEventListener("scroll",schedule,{passive:true,capture:true});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden) {
-    for (const v of loops) if (!v.paused) v.pause();
-  } else schedule();});
-  document.addEventListener("pointerdown",schedule,{passive:true});
-  addEventListener("resize",schedule);
-  addEventListener("hashchange",register);
-  addEventListener("pageshow",schedule);
+  let wasCovered = document.body.classList.contains("detail-open");
+  new MutationObserver(() => {
+    const now = document.body.classList.contains("detail-open");
+    if (wasCovered !== now) {
+      wasCovered = now;
+      refresh();
+    }
+  }).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  document.addEventListener("visibilitychange",refresh);
+  document.addEventListener("pointerdown",() => visible.forEach(update),{passive:true});
+  addEventListener("pageshow",refresh);
   register();
 })();
