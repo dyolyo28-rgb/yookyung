@@ -7,9 +7,12 @@ function controller(root){
  const e=document.createElement("p");e.className="neo-banner-letter";e.textContent=n.text;const v=D.poses[0][i];Object.assign(e.style,{color:n.color,fontWeight:String(n.weight),fontSize:v[4]+"px",width:v[2]+"px",height:v[3]+"px",lineHeight:String(n.lh),letterSpacing:n.ls});root.append(e);return e;});
  let elapsed=0,last=0,raf=0,shown=false,destroyed=false;
  function spring(p,d){const t=p*d/1000,k=99.95,c=7.5,w=Math.sqrt(k-c*c),f=t=>1-Math.exp(-c*t)*(Math.cos(w*t)+c/w*Math.sin(w*t));return p>=1?1:f(t)/f(d/1000);}
- function paint(time){let t=time%total,i=0;while(t>=D.hold+D.durations[i]){t-=D.hold+D.durations[i];i=(i+1)%D.poses.length;}const f=t<=D.hold?0:spring((t-D.hold)/D.durations[i],D.durations[i]),a=D.poses[i],b=D.poses[(i+1)%D.poses.length];
+ let heldPose=-1;
+ function paint(time){let t=time%total,i=0;while(t>=D.hold+D.durations[i]){t-=D.hold+D.durations[i];i=(i+1)%D.poses.length;}if(t<=D.hold&&heldPose===i)return;
+  heldPose=t<=D.hold?i:-1;
+  const f=t<=D.hold?0:spring((t-D.hold)/D.durations[i],D.durations[i]),a=D.poses[i],b=D.poses[(i+1)%D.poses.length];
   root.dataset.bannerState=String(i);
-  for(let j=0;j<els.length;j++){const e=els[j],v=a[j].map((x,k)=>x+(b[j][k]-x)*f);if(D.nodes[j].t==="l"){for(let k=0;k<4;k++)e.setAttribute(["x1","y1","x2","y2"][k],v[k]);}else e.style.transform="translate("+v[0]+"px,"+v[1]+"px)";}
+  for(let j=0;j<els.length;j++){const e=els[j];if(a[j].every((x,k)=>x===b[j][k])&&e.lastPose===i)continue;e.lastPose=i;const v=a[j].map((x,k)=>x+(b[j][k]-x)*f);if(D.nodes[j].t==="l"){for(let k=0;k<4;k++)e.setAttribute(["x1","y1","x2","y2"][k],v[k]);}else e.style.transform="translate("+v[0]+"px,"+v[1]+"px)";}
  }
  function tick(t){raf=0;if(destroyed)return;if(last)elapsed+=t-last;last=t;paint(elapsed);raf=requestAnimationFrame(tick);}
  function refresh(){const run=shown&&!panel.hidden&&!document.hidden&&!reduce.matches&&!destroyed;root.dataset.bannerPlaying=String(run);if(reduce.matches){elapsed=0;paint(0);}if(run&&!raf){last=0;raf=requestAnimationFrame(tick);}else if(!run&&raf){cancelAnimationFrame(raf);raf=0;last=0;}}
