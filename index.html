@@ -160,8 +160,20 @@
 }
 .about-awards .award-project { text-transform:none; }
 .about-page {
-  --about-row:calc(3.2 * clamp(13px,.833333vw,16px) + 2 * clamp(10px,.65vw,12.5px) + 1px);
+  --about-gap:clamp(32px,3.125vw,60px);
+  --about-row:calc(3.2em + 2 * clamp(10px,.65vw,12.5px) + 1px);
+  min-height:100svh;
 }
+.about-page .about-content { padding-bottom:var(--about-gap); }
+.about-page :is(.about-intro-block,.about-info-block) {
+  min-height:0;
+  padding:0 0 var(--about-gap);
+  margin:0;
+  align-items:start;
+}
+.about-page .about-info-block { padding-top:var(--about-gap); }
+.about-page .about-expertise { padding-bottom:0; }
+.about-intro-text p:last-child { margin-bottom:0; }
 .about-info-block .about-table {
   display:grid;
   grid-auto-rows:1fr;
@@ -177,18 +189,28 @@
 }
 .about-info-block .about-table dt { word-break:keep-all; }
 .about-info-block .about-table dd { line-height:1.6; }
+.about-expertise .expertise-copy-line { white-space:normal; }
+.about-contact > a {
+  box-sizing:border-box;
+  height:var(--work-nav-row);
+  min-height:0;
+  padding:0 clamp(12px,1.041667vw,20px);
+  border-top:1px solid #0000004d;
+  font-size:clamp(11px,.833333vw,16px);
+}
 @media (min-width:761px) {
   .about-info-block .about-table > div { grid-template-columns:61.9% minmax(0,1fr); }
-  .about-contact > a { min-height:var(--about-row); }
-}
-@media (max-width:760px) {
-  .about-page { --about-row:calc(3.2 * 13px + 21px); }
-  .about-contact > a { min-height:var(--about-row); }
-  .about-expertise .expertise-copy-line { white-space:normal; }
 }
 @media (min-width:761px) and (max-width:1100px) {
   .about-info-block .about-table > div { grid-template-columns:1fr 1fr; }
-  .about-expertise .expertise-copy-line { white-space:normal; }
+}
+@media (max-width:760px) {
+  .about-page { --about-gap:32px; }
+  .about-page .about-content { padding-bottom:0; }
+  .about-page .about-rail { padding-top:var(--about-gap); }
+  .about-contact { margin-bottom:var(--about-gap); }
+  .about-contact > a { height:32px; padding:0 12px; }
+  .about-info-block .about-table > div { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
 }
 body .site-footer .connect-title {
   font-family:Portfolio Helvetica Light,Helvetica Neue,Manrope,Arial,sans-serif;
