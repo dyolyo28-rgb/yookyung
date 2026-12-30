@@ -160,11 +160,11 @@
 }
 .about-awards .award-project { text-transform:none; }
 .about-page {
-  --about-gap:clamp(32px,3.125vw,60px);
+  --about-gap:clamp(64px,6.25vw,120px);
   --about-row:calc(3.2em + 2 * clamp(10px,.65vw,12.5px) + 1px);
   min-height:100svh;
 }
-.about-page .about-content { padding-bottom:var(--about-gap); }
+.about-page .about-content { padding-bottom:clamp(32px,3.125vw,60px); }
 .about-page :is(.about-intro-block,.about-info-block) {
   min-height:0;
   padding:0 0 var(--about-gap);
@@ -205,10 +205,10 @@
   .about-info-block .about-table > div { grid-template-columns:1fr 1fr; }
 }
 @media (max-width:760px) {
-  .about-page { --about-gap:32px; }
+  .about-page { --about-gap:56px; }
   .about-page .about-content { padding-bottom:0; }
-  .about-page .about-rail { padding-top:var(--about-gap); }
-  .about-contact { margin-bottom:var(--about-gap); }
+  .about-page .about-rail { padding-top:32px; }
+  .about-contact { margin-bottom:32px; }
   .about-contact > a { height:32px; padding:0 12px; }
   .about-info-block .about-table > div { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
 }
